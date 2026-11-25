@@ -1,0 +1,26 @@
+# Abaqus working files (large or temporary) - not stored in this repository
+*.odb
+*.cae
+*.jnl
+*.rpy
+*.rpy.*
+*.rec
+*.lck
+*.com
+*.prt
+*.sim
+*.sta
+*.msg
+*.dat
+*.inp
+*.ipm
+*.log
+*.mdl
+*.stt
+*.res
+*.abq
+*.pac
+*.sel
+*.SMABulk
+__pycache__/
+*.pyc
