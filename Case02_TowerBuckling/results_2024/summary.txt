@@ -1,0 +1,11 @@
+8-MW tower benchmark (Sadowski & Seidel 2023) - LA and LBA
+
+LA  mesh 0.50 LC1: tip U1 266.751 mm (paper 267.0, -0.093 %), base RM3 9.61101e+10 (0.010 %), RF2 4.66164e+06 (0.035 %), mass 67.4456 t (paper 67.4136)
+LA  mesh 0.50 LC2: tip U1 242.501 mm (paper 242.0, 0.207 %), base RM3 8.73728e+10 (-0.031 %), RF2 4.66164e+06 (0.035 %), mass 67.4456 t (paper 67.4136)
+LA  mesh 1.00 LC1: tip U1 266.605 mm (paper 267.0, -0.148 %), base RM3 9.61101e+10 (0.010 %), RF2 4.66169e+06 (0.036 %), mass 67.4508 t (paper 67.4136)
+LA  mesh 1.00 LC2: tip U1 242.368 mm (paper 242.0, 0.152 %), base RM3 8.73728e+10 (-0.031 %), RF2 4.66169e+06 (0.036 %), mass 67.4508 t (paper 67.4136)
+
+LBA mesh 0.50 LC1: R_cr 2.9272 (paper 2.901, 0.903 %), buckle at y = 8159.2 mm in S112
+LBA mesh 0.50 LC2: R_cr 1.4128 (paper 1.401, 0.842 %), buckle at y = 22468.5 mm in S107
+LBA mesh 1.00 LC1: R_cr 2.9009 (paper 2.901, -0.003 %), buckle at y = 8138.2 mm in S112
+LBA mesh 1.00 LC2: R_cr 1.4018 (paper 1.401, 0.057 %), buckle at y = 23881.4 mm in S106

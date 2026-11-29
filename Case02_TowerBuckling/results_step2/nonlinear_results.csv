@@ -1,0 +1,10 @@
+run,job,analysis,load_case,imperfection_sign,FTQC,SF_used_mm,SF_paper_mm,n_increments,LPF_max,LPF_last,tip_U1_at_max_mm,LPF_ref,err_pct,wall_time_s,status
+1,MNA_LC1,MNA,LC1,,-,,,100,1.8092,1.8092,2414.7,1.807,0.124,7218,OK
+2,GMNA_LC1,GMNA,LC1,,-,,,72,1.1675,1.1675,316.5,1.167,0.039,5687,ENDED EARLY (normal after buckling - check)
+3,GMNIA_LC1_pA,GMNIA,LC1,1,A,2.776,2.79,69,1.0611,1.0611,287.9,1.061,0.014,6458,ENDED EARLY (normal after buckling - check)
+4,GMNIA_LC1_mA,GMNIA,LC1,-1,A,-2.630,-2.63,138,1.0544,-1.4046,285.8,1.056,-0.155,12342,ENDED EARLY (normal after buckling - check)
+5,GMNIA_LC1_pB,GMNIA,LC1,1,B,4.628,4.65,41,0.9267,0.9267,251.8,0.928,-0.140,4329,ENDED EARLY (normal after buckling - check)
+6,GMNIA_LC1_pC,GMNIA,LC1,1,C,7.410,7.44,300,0.8201,0.1045,224.1,0.823,-0.348,29143,OK
+7,MNA_LC2,MNA,LC2,,-,,,100,1.8700,1.8700,1905.4,1.868,0.107,7168,OK
+8,GMNA_LC2,GMNA,LC2,,-,,,40,1.2555,1.2555,309.7,1.256,-0.041,3555,ENDED EARLY (normal after buckling - check)
+9,GMNIA_LC2_pA,GMNIA,LC2,1,A,2.776,2.79,194,1.1326,-1.4044,279.5,1.131,0.139,12099,ENDED EARLY (normal after buckling - check)

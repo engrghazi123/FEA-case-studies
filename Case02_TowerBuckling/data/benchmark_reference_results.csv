@@ -1,0 +1,15 @@
+# Sadowski & Seidel (2023), Eng. Failure Analysis 148, 107133 (CC BY 4.0). Load proportionality factors (LPF) from Tables 4, 8, 9 - checked against the PDF text 2026-11-26
+analysis,imperfection,FTQC,LC1_LPF,LC2_LPF,note
+LA,none,-,-,-,"tip U1 = 267 mm (LC1), 242 mm (LC2); base RF1 = -1.76e6 N (LC1); RF2 = 4.66e6 N (vertical incl. self-weight)"
+LBA,none,-,2.901,1.401,"critical eigenvalue R_cr; LC1 mode at 8138 mm in Strake 112; LC2 mode in Strake 106"
+MNA,none,-,1.807,1.868,"plastic reference resistance R_pl (Riks, geometric nonlinearity off)"
+GMNA,none,-,1.167,1.256,"C2 bifurcation criterion of prEN 1993-1-6"
+GMNIA,LC1 LBA1 eigenmode +1,A,1.061,1.131,"SF about 2.79"
+GMNIA,LC1 LBA1 eigenmode +1,B,0.928,0.989,"SF about 4.65"
+GMNIA,LC1 LBA1 eigenmode +1,C,0.823,0.880,"SF about 7.44"
+GMNIA,LC1 LBA1 eigenmode -1,A,1.056,1.123,
+GMNIA,LC1 LBA1 eigenmode -1,B,0.916,0.979,
+GMNIA,LC1 LBA1 eigenmode -1,C,0.812,0.867,
+GMNIA,weld depressions (gauge l_gx),A,1.040,1.121,
+GMNIA,weld depressions (gauge l_gx),B,0.930,1.002,
+GMNIA,weld depressions (gauge l_gx),C,0.803,0.862,

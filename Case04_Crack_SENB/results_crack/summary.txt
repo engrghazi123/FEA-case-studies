@@ -1,0 +1,14 @@
+SENB crack, ASTM E399 geometry (S/W = 4), plane strain. K in MPa*sqrt(mm).
+
+mesh  CPE8  a/W 0.50  tip 0.5      2074 el.  K_from_J   596.20  K1   595.00  handbook   602.45  err -1.039 % / -1.238 %  OK
+mesh  CPE8  a/W 0.50  tip 0.2      3036 el.  K_from_J   597.39  K1   596.91  handbook   602.45  err -0.840 % / -0.920 %  OK
+mesh  CPE8  a/W 0.50  tip 0.1      3976 el.  K_from_J   597.79  K1   597.56  handbook   602.45  err -0.774 % / -0.813 %  OK
+mesh  CPE8  a/W 0.50  tip 0.05     4864 el.  K_from_J   597.99  K1   597.88  handbook   602.45  err -0.740 % / -0.760 %  OK
+mesh  CPE8  a/W 0.50  tip 0.025    5994 el.  K_from_J   598.10  K1   598.04  handbook   602.45  err -0.724 % / -0.733 %  OK
+aw    CPE8  a/W 0.10  tip 0.05     4712 el.  K_from_J   186.38  K1   186.40  handbook   191.65  err -2.745 % / -2.739 %  OK
+aw    CPE8  a/W 0.20  tip 0.05     4940 el.  K_from_J   262.87  K1   262.85  handbook   265.84  err -1.120 % / -1.126 %  OK
+aw    CPE8  a/W 0.30  tip 0.05     4940 el.  K_from_J   342.46  K1   342.42  handbook   344.22  err -0.510 % / -0.522 %  OK
+aw    CPE8  a/W 0.40  tip 0.05     4940 el.  K_from_J   445.89  K1   445.82  handbook   448.43  err -0.567 % / -0.583 %  OK
+aw    CPE8  a/W 0.60  tip 0.05     4940 el.  K_from_J   847.86  K1   847.64  handbook   853.42  err -0.651 % / -0.677 %  OK
+aw    CPE8  a/W 0.70  tip 0.05     4940 el.  K_from_J  1321.15  K1  1320.68  handbook  1323.78  err -0.199 % / -0.234 %  OK
+elem  CPE8R a/W 0.50  tip 0.05     4864 el.  K_from_J   598.03  K1   597.93  handbook   602.45  err -0.735 % / -0.752 %  OK

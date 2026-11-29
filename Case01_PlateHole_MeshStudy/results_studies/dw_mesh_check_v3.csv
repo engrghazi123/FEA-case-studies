@@ -1,0 +1,3 @@
+job,n_elem_on_quarter_hole,L_over_W,d_over_W,n_radial,n_elements,S22_peak_MPa,Kt_gross_FE,Kt_net_FE,Kt_net_Peterson,Kt_net_Heywood,err_vs_Peterson_pct,err_vs_Heywood_pct,S11_side_over_sigma,RF_error_pct,wall_time_s,status
+PH3_chk_01_d030_n64,64,9.00,0.300,64,12288,337.486,3.3749,2.3624,2.3491,2.3430,0.567,0.828,-1.2544,-0.0000,22.0,OK
+PH3_chk_02_d050_n64,64,9.00,0.500,64,12288,434.891,4.3489,2.1745,2.1587,2.1250,0.728,2.327,-1.6156,-0.0000,20.4,OK

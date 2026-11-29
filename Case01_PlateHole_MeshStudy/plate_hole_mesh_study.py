@@ -31,6 +31,9 @@ import time
 
 from abaqus import mdb, session
 from abaqusConstants import *
+from caeModules import *          # loads part, material, step, load, mesh, job, ... modules
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
 import mesh
 
 # =====================================================================
@@ -53,7 +56,7 @@ N45_LIST = [2, 3, 4, 6, 8, 12, 16, 24]
 
 RADIAL_FACTOR = 2     # elements in the radial direction = RADIAL_FACTOR * n45
 BIAS_RATIO = 8.0      # radial elements: largest / smallest size (small at hole)
-CONV_TOL_PCT = 1.0    # mesh is "converged" when Kt changes less than this (%)
+CONV_TOL_PCT = 0.5    # mesh is "converged" when Kt is within this (%) of the finest mesh
 
 NUM_CPUS = 1
 WORK_DIR = 'results'          # results go into a 'results' sub-folder next to this script
@@ -425,15 +428,15 @@ def main():
         rows.append(row)
         write_csv(rows)    # write after every run, so nothing is lost
 
-    # Convergence: first run after which the change stays below the tolerance
+    # Convergence: first (coarsest) mesh whose Kt is within the tolerance of the finest mesh
     conv = None
     ok_rows = [r for r in rows if r.get('status') == 'OK']
-    for k in range(1, len(ok_rows)):
-        rest = ok_rows[k:]
-        if all([abs(float(r['change_vs_prev_pct'])) < CONV_TOL_PCT
-                for r in rest if r['change_vs_prev_pct'] != '']):
-            conv = ok_rows[k]
-            break
+    if len(ok_rows) > 1:
+        kt_fine = float(ok_rows[-1]['Kt_net_FE'])
+        for r in ok_rows[:-1]:
+            if abs(float(r['Kt_net_FE']) - kt_fine) / kt_fine * 100.0 < CONV_TOL_PCT:
+                conv = r
+                break
 
     with open('summary.txt', 'w') as f:
         f.write('Plate with a central hole - mesh study summary\n')
@@ -449,7 +452,7 @@ def main():
                     'equilibrium error %s %%\n'
                     % (last['Kt_net_FE'], last['err_vs_Peterson_pct'], last['RF_error_pct']))
         if conv:
-            f.write('Converged (change < %.1f %%) from run %d: %d elements on quarter hole, '
+            f.write('Converged (within %.1f %% of finest mesh) from run %d: %d elements on quarter hole, '
                     '%s elements, Kt_net = %s\n'
                     % (CONV_TOL_PCT, conv['run'], conv['n_elem_on_quarter_hole'],
                        conv['n_elements'], conv['Kt_net_FE']))

@@ -6,7 +6,7 @@ What is in this folder
   run_case01.bat             Starts the script (Windows)
   README_HOW_TO_RUN.txt      This file
 
-How to run on the Linnaeus computer
+How to run on a Windows computer with Abaqus
   1. Copy this whole folder to the computer.
   2. Double-click run_case01.bat
      (or open the Abaqus Command window, cd into this folder and type:

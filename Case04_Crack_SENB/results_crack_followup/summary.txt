@@ -1,0 +1,10 @@
+Follow-up: difference of K_I (from J) to the ASTM E399 / Srawley formula, CPE8, tip element 0.05 mm
+
+base      a/W 0.10    4712 el.  K   186.38  handbook   191.65  -2.745 %
+base      a/W 0.50    4864 el.  K   597.99  handbook   602.45  -0.740 %
+patch     a/W 0.10    6076 el.  K   185.47  handbook   191.65  -3.224 %
+patch     a/W 0.50    6272 el.  K   590.17  handbook   602.45  -2.040 %
+fine      a/W 0.10   12555 el.  K   186.38  handbook   191.65  -2.745 %
+fine      a/W 0.50   12690 el.  K   598.00  handbook   602.45  -0.740 %
+overhang  a/W 0.10    5890 el.  K   186.39  handbook   191.65  -2.745 %
+overhang  a/W 0.50    6080 el.  K   598.00  handbook   602.45  -0.740 %
