@@ -24,3 +24,13 @@
 *.SMABulk
 __pycache__/
 *.pyc
+
+*.env
+*.exception
+*.odb_f
+*.guiState
+*.023
+# copyrighted papers are cited, never uploaded
+*.pdf
+# example input file that is kept on purpose
+!Case04_Crack_SENB/results_crack/SENB_aw050_h0050.inp
