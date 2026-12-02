@@ -39,13 +39,13 @@ ax.axhspan(-0.5, 0.5, color='#eef4fc', zorder=0)
 ax.axhline(0, color=INK2, lw=1.2, zorder=1)
 ax.plot(x, d_s, '-o', color=GREY, lw=3, ms=11, mec='white', mew=2, zorder=3)
 ax.plot(x, d_b, '-o', color=BLUE, lw=3, ms=11, mec='white', mew=2, zorder=4)
-ax.annotate('vs ASTM E399 handbook formula\n(Srawley 1976)', (x[0], d_s[0]), xytext=(18, -6), textcoords='offset points',
+ax.annotate('vs ASTM E399 formula\n(Srawley 1976)', (x[0], d_s[0]), xytext=(18, -6), textcoords='offset points',
             fontsize=15, color=INK, va='top')
 ax.annotate('%s %%' % sgn(d_s[0]), (x[0], d_s[0]), xytext=(-12, 0), textcoords='offset points',
             fontsize=15, color=INK, ha='right', va='center', fontweight='bold')
 ax.annotate('vs Bakker (1995): within 0.07 %\nfor every crack length', (x[-1], d_b[-1]), xytext=(0, 22),
             textcoords='offset points', fontsize=15, color=INK, ha='right', va='bottom', fontweight='bold')
-ax.text(0.07, 0.44, '\u00b10.5 % band = accuracy stated for the handbook formula', fontsize=13, color=BLUE, va='top')
+ax.text(0.07, 0.44, '\u00b10.5 % band = accuracy stated for the ASTM E399 formula', fontsize=13, color=BLUE, va='top')
 ax.set_xlim(0.05, 0.75)
 ax.set_ylim(-3.2, 0.9)
 ax.set_xticks([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
@@ -53,12 +53,12 @@ ax.set_xlabel('Crack length  a / W', fontsize=16)
 ax.set_ylabel('My K$_I$ minus published K$_I$  (%)', fontsize=16)
 ax.grid(axis='y', color=GRID, lw=1)
 ax.set_axisbelow(True)
-fig.text(0.04, 0.955, 'My crack model disagreed with the handbook.', fontsize=25, fontweight='bold', color=INK)
-fig.text(0.04, 0.917, 'The handbook was the problem.', fontsize=25, fontweight='bold', color=BLUE)
+fig.text(0.04, 0.955, 'My crack model disagreed with the ASTM formula.', fontsize=25, fontweight='bold', color=INK)
+fig.text(0.04, 0.917, 'A 1995 paper explained the gap.', fontsize=25, fontweight='bold', color=BLUE)
 fig.text(0.04, 0.87, 'Stress intensity K$_I$ of a cracked 3-point bend specimen (ASTM E399), Abaqus,\n'
          'J-integral (10 contours), converged mesh', fontsize=15, color=INK2)
-fig.text(0.04, 0.035, 'The handbook formula ignores how the point load disturbs the bending stresses, so it gives too\n'
-         'high K for short cracks (Bakker 1995, Int. J. Fracture 71). Mesh, beam length and supports were tested:\nnone of them changes my result.',
+fig.text(0.04, 0.035, 'The ASTM formula ignores how the point load disturbs the bending stresses, so for short cracks it gives\n'
+         'a higher K than the more exact solution (Bakker 1995, Int. J. Fracture 71). Mesh, beam length and supports\nwere tested: none of them changes my result.',
          fontsize=12.5, color=INK2)
 fig.savefig(os.path.join(out, 'chart_crack_vs_handbooks.png'))
 plt.close(fig)
@@ -89,9 +89,9 @@ ax.spines['left'].set_visible(False)
 ax.tick_params(axis='y', length=0)
 ax.grid(axis='x', color=GRID, lw=1)
 ax.set_axisbelow(True)
-fig.text(0.04, 0.955, 'Before blaming the handbook,', fontsize=25, fontweight='bold', color=INK)
+fig.text(0.04, 0.955, 'Before blaming the formula,', fontsize=25, fontweight='bold', color=INK)
 fig.text(0.04, 0.917, 'I tried to break my own model', fontsize=25, fontweight='bold', color=INK)
-fig.text(0.04, 0.87, 'Short crack (a/W = 0.1): my K$_I$ was 2.7 % below the handbook. Three tests,\nthen a better reference.', fontsize=15, color=INK2)
+fig.text(0.04, 0.87, 'Short crack (a/W = 0.1): my K$_I$ was 2.7 % below the ASTM formula. Three tests,\nthen a better reference.', fontsize=15, color=INK2)
 fig.text(0.04, 0.05, 'Finer mesh and longer beam: no change at all (to 3 decimals). Spreading the supports over a\n'
          'flat 2 mm pad makes it worse: the pad stops the beam from rotating like a roller would.\n'
          'Against Bakker (1995), who includes the effect of the point load: '+sgn(float(b01['FE_vs_Bakker_pct']))+' %.',

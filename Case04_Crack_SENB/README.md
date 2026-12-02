@@ -1,6 +1,6 @@
-# Case 04: When the handbook formula is the problem: K<sub>I</sub> of a cracked 3-point bend specimen
+# Case 04: When the reference formula is the less accurate one: K<sub>I</sub> of a cracked 3-point bend specimen
 
-**Short version:** my Abaqus model of a cracked bend test specimen gave a stress intensity factor up to **2.7 % lower** than the ASTM E399 handbook formula. I tested the model three ways, and none of the tests changed the result. Then I compared it with a more exact published solution (Bakker, 1995). The model agrees with that solution to within **0.07 %** for every crack length from a/W = 0.1 to 0.7.
+**Short version:** my Abaqus model of a cracked bend test specimen gave a stress intensity factor up to **2.7 % lower** than the formula in the ASTM E399 test standard (Srawley 1976). I tested the model three ways, and none of the tests changed the result. Then I compared it with a more exact published solution (Bakker, 1995). The model agrees with that solution to within **0.07 %** for every crack length from a/W = 0.1 to 0.7.
 
 ![FE vs the two published solutions](figures/chart_crack_vs_handbooks.png)
 
@@ -102,9 +102,9 @@ Before blaming the formula, I changed the three things that most often cause err
 
 ## 5. What it means
 
-- The FE model is not the problem. The handbook formula gives a K that is slightly too high for this geometry, by up to 2.7 % for short cracks. Bakker (1995) explains why: the point load disturbs the bending stresses near the crack, and the older formula ignores this.
+- The FE model is not the problem. Compared with the more exact solution, the formula in the test standard gives a K that is slightly too high for this geometry, by up to 2.7 % for short cracks. Bakker (1995) explains why: the point load disturbs the bending stresses near the crack, and the older formula ignores this.
 - For a toughness test, a formula that gives a K that is too high also gives a toughness value that is slightly too high. So the error is not on the safe side. In the crack range that ASTM E399 allows for a valid test (a/W = 0.45–0.55) it is only about 0.7 %. It grows to 2.7 % for short cracks, where the same formula is often used outside the standard, for example for fatigue-crack and shallow-crack specimens or to check FE models.
-- **The general lesson:** when your model disagrees with a handbook, first try to break your own model. If it survives, look for a better reference before you "fix" the model to match.
+- **The general lesson:** when your model disagrees with a reference formula, first try to break your own model. If it survives, look for a better reference before you "fix" the model to match.
 
 ## 6. Files
 
