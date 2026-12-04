@@ -1,7 +1,7 @@
 # Case 13 – Ship impact on a 10 m monopile: local denting in LS-DYNA against the DNV curve
 
-**Status (3 Dec 2026): analysis and pictures done.** Step 1 (plain tubes), the length study (S10b, S10c) and step 2
-(ship impact on the real IEA 15 MW monopile) are done. Still to do: the LinkedIn version of the charts.
+**Status (4 Dec 2026): done.** Step 1 (plain tubes), the length study (S10b, S10c) and step 2 (ship impact on the
+real IEA 15 MW monopile) are done; the strain-rate check is in [Case 13c](../Case13c_Impact_StrainRate/).
 
 **In one sentence:** I pushed a rigid flat plate (a ship side) into 10 m steel tubes in LS-DYNA and compared the force
 and the dent with the denting curve of DNV-RP-C204. A short tube (4 D, ends 2 D from the dent) agrees with the curve
