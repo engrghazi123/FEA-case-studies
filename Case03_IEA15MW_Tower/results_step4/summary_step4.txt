@@ -1,0 +1,73 @@
+IEA 15 MW - STEP 4: natural frequencies. Models ['TOWER', 'MONOPILE'], meshes [0.5, 0.75], 6 cores
+Rotor bands: 1P 0.083-0.126 Hz, 3P 0.250-0.378 Hz; report: first tower-monopile mode 0.170 Hz
+TOWER model: 10 sections, base at z = 15.0 m, height 129.4 m
+    beam model (129 elements): f1 = 0.2413 Hz, f2 = 1.4071 Hz
+    mesh technique per section: S01 SWEEP, S02 SWEEP, S03 SWEEP, S04 SWEEP, S05 SWEEP, S06 SWEEP, S07 SWEEP, S08 SWEEP, S09 SWEEP, S10 SWEEP
+    shell elements: 129224 (structured target 129224), N around = 116
+FREQ_TOWER_m050: 129224 shell elements
+    (job FREQ_TOWER_m050 already finished - results reused)
+    mode  1: 0.2401 Hz  global bending, fore-aft (x) 
+    mode  2: 0.2444 Hz  global bending, side-side (z) 
+    mode  3: 0.8351 Hz  local shell (ovalling) 
+    mode  4: 1.3886 Hz  local shell (ovalling) 
+    mode  5: 1.4542 Hz  local shell (ovalling) 
+    mode  6: 1.4542 Hz  local shell (ovalling) 
+    mode  7: 2.1515 Hz  global (higher) / mixed 
+    mode  8: 2.8059 Hz  local shell (ovalling) 
+    mode  9: 2.8059 Hz  local shell (ovalling) 
+    mode 10: 3.0753 Hz  local shell (ovalling) 
+    mode 11: 3.0753 Hz  local shell (ovalling) 
+    mode 12: 3.2986 Hz  global (higher) / mixed 
+    first global bending: 0.2401 Hz (beam model 0.2413 Hz, -0.511 %), margin to 1P max 91 %, to 3P min 4 %
+    mesh technique per section: S01 SWEEP, S02 SWEEP, S03 SWEEP, S04 SWEEP, S05 SWEEP, S06 SWEEP, S07 SWEEP, S08 SWEEP, S09 SWEEP, S10 SWEEP
+    shell elements: 294096 (structured target 294096), N around = 176
+FREQ_TOWER_m075: 294096 shell elements
+    (job FREQ_TOWER_m075 already finished - results reused)
+    mode  1: 0.2401 Hz  global bending, fore-aft (x) 
+    mode  2: 0.2445 Hz  global bending, side-side (z) 
+    mode  3: 0.8353 Hz  local shell (ovalling) 
+    mode  4: 1.3889 Hz  local shell (ovalling) 
+    mode  5: 1.4534 Hz  local shell (ovalling) 
+    mode  6: 1.4534 Hz  local shell (ovalling) 
+    mode  7: 2.1519 Hz  global (higher) / mixed 
+    mode  8: 2.8056 Hz  local shell (ovalling) 
+    mode  9: 2.8056 Hz  local shell (ovalling) 
+    mode 10: 3.0704 Hz  local shell (ovalling) 
+    mode 11: 3.0704 Hz  local shell (ovalling) 
+    mode 12: 3.2993 Hz  global (higher) / mixed 
+    first global bending: 0.2401 Hz (beam model 0.2413 Hz, -0.486 %), margin to 1P max 91 %, to 3P min 4 %
+MONOPILE model: 19 sections, base at z = -30.0 m, height 174.4 m
+    beam model (174 elements): f1 = 0.1799 Hz, f2 = 1.0568 Hz
+    mesh technique per section: S01 SWEEP, S02 SWEEP, S03 SWEEP, S04 SWEEP, S05 SWEEP, S06 SWEEP, S07 SWEEP, S08 SWEEP, S09 SWEEP, S10 SWEEP, S11 SWEEP, S12 SWEEP, S13 SWEEP, S14 SWEEP, S15 SWEEP, S16 SWEEP, S17 SWEEP, S18 SWEEP, S19 SWEEP
+    shell elements: 161008 (structured target 161008), N around = 116
+FREQ_MONO_m050: 161008 shell elements
+    (job FREQ_MONO_m050 already finished - results reused)
+    mode  1: 0.1792 Hz  global bending, fore-aft (x) 
+    mode  2: 0.1809 Hz  global bending, side-side (z) 
+    mode  3: 0.7980 Hz  local shell (ovalling) 
+    mode  4: 1.0445 Hz  global (higher) / mixed 
+    mode  5: 1.2428 Hz  local shell (ovalling) 
+    mode  6: 1.2428 Hz  local shell (ovalling) 
+    mode  7: 1.2888 Hz  global (higher) / mixed 
+    mode  8: 1.8873 Hz  local shell (ovalling) 
+    mode  9: 1.8873 Hz  local shell (ovalling) 
+    mode 10: 2.2008 Hz  global (higher) / mixed 
+    mode 11: 2.8874 Hz  local shell (ovalling) 
+    mode 12: 2.8874 Hz  local shell (ovalling) 
+    first global bending: 0.1792 Hz (beam model 0.1799 Hz, -0.385 %), report 0.170 Hz (5.394 %), margin to 1P max 42 %, to 3P min 28 %
+    mesh technique per section: S01 SWEEP, S02 SWEEP, S03 SWEEP, S04 SWEEP, S05 SWEEP, S06 SWEEP, S07 SWEEP, S08 SWEEP, S09 SWEEP, S10 SWEEP, S11 SWEEP, S12 SWEEP, S13 SWEEP, S14 SWEEP, S15 SWEEP, S16 SWEEP, S17 SWEEP, S18 SWEEP, S19 SWEEP
+    shell elements: 233100 (structured target 233100), N around = 140
+FREQ_MONO_m060: 233100 shell elements
+    mode  1: 0.1792 Hz  global bending, fore-aft (x) 
+    mode  2: 0.1809 Hz  global bending, side-side (z) 
+    mode  3: 0.7981 Hz  local shell (ovalling) 
+    mode  4: 1.0447 Hz  global (higher) / mixed 
+    mode  5: 1.2424 Hz  local shell (ovalling) 
+    mode  6: 1.2424 Hz  local shell (ovalling) 
+    mode  7: 1.2889 Hz  global (higher) / mixed 
+    mode  8: 1.8870 Hz  local shell (ovalling) 
+    mode  9: 1.8870 Hz  local shell (ovalling) 
+    mode 10: 2.2010 Hz  global (higher) / mixed 
+    mode 11: 2.8847 Hz  local shell (ovalling) 
+    mode 12: 2.8847 Hz  local shell (ovalling) 
+    first global bending: 0.1792 Hz (beam model 0.1799 Hz, -0.368 %), report 0.170 Hz (5.412 %), margin to 1P max 42 %, to 3P min 28 %

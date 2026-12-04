@@ -1,0 +1,13 @@
+# IEA 15 MW tower (monopile version) - simplified ULS load case at the tower top (characteristic values)
+# Built from published maxima in NREL/TP-5000-75698 (2020), read from charts (about +/-5 % reading accuracy):
+#   max tower-base moment about 415 MNm (side-side, DLC 6.3, Fig. 6-1); peak rotor thrust about 2.8 MN (Fig. 3-1b);
+#   rotor-nacelle mass 1017 t (Table 1-1). M_top is chosen so that the tower-base moment is 415 MNm:
+#   M_base = M_top + F * H with H = 129.386 m -> 52.7 + 2.8 * 129.386 = 415.0 MNm.
+# Label in all texts: "simplified load case based on published maxima" (not a full design load set).
+# Units: N and N*mm (the Abaqus model works in mm)
+name,value,unit,note
+F_top_N,2.8e6,N,horizontal force at tower top (peak rotor thrust)
+M_top_Nmm,52.7e9,Nmm,moment at tower top (same sense as the moment of F)
+V_top_N,9.98e6,N,rotor-nacelle weight 1017 t x 9.81 m/s2 (downward)
+gamma_F,1.35,-,partial factor on loads (used in the design check)
+gamma_M1,1.1,-,partial factor on buckling resistance EN 1993-1-6

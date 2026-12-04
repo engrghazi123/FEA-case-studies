@@ -1,0 +1,3 @@
+IEA 15 MW tower - nonlinear buckling (mesh 1.00). Design check: LPF >= 1.485
+
+LBA_DIST_m100  LBA   dent         -  SF          mm  LPF max   5.8908  last                OK

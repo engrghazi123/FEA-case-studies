@@ -1,0 +1,4 @@
+run,C_per_s,energy_MJ,dent_max_mm,dent_no_rate_mm,change_vs_no_rate_pct,dent_DNV_mm,FE_over_DNV,time_dent_max_s,force_max_MN,ship_stops_s,energy_ratio_0_1s,HG_IE_at_1s
+IMP_BOW_11MJ_C40,40.4,11.0,966,1006.0,-4.0,937,1.03,0.85,21.9,0.79,0.983-1.000,0.0034
+IMP_BOW_11MJ_C3200,3200.0,11.0,987,1006.0,-1.9,937,1.05,0.85,21.4,0.81,0.986-1.000,0.0027
+IMP_BOW_25MJ_C3200,3200.0,24.75,1438,1486.0,-3.2,1620,0.89,0.86,30.5,0.81,0.984-1.000,0.0017

@@ -1,0 +1,2 @@
+run,job,analysis,dent_shape,sign,FTQC,SF_mm,n_increments,LPF_max,LPF_last,U1_top_at_max_mm,check_needs,passes,wall_time_s,status
+1,DOORFR_W_ALL_C_DIST,GMNIA,W_ALL,1,C,37.870,129,1.3587,-2.1136,1727.6,1.485,NO,10551,ENDED EARLY (normal after buckling - check)

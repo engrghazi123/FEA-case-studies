@@ -1,0 +1,4 @@
+IEA 15 MW tower - nonlinear buckling (mesh 0.75). Design check: LPF >= 1.485
+
+DOOR_W_ALL_A_DIST GMNIA dent W_ALL  1 A  SF          mm  LPF max           last                GEOM only
+DOORFR_W_ALL_A_DIST GMNIA dent W_ALL  1 A  SF          mm  LPF max           last                GEOM only

@@ -1,0 +1,4 @@
+run,case,energy_MJ,dent_max_FE_mm,dent_DNV_mm,FE_over_DNV,time_dent_max_s,force_max_MN,ship_stops_s,energy_ratio_during_impact,note
+IMP_BOW_11MJ,"Bow, 11 MJ (5500 t, 2 m/s)",11.0,1006,937,1.07,0.85,21.2,0.82,1.000 (0-1.0 s),after about 1.2 s (free vibration) the energy balance drifts: end state not used
+IMP_SIDE_14MJ,"Sideways, 14 MJ (7000 t, 2 m/s)",14.0,1124,1103,1.02,0.86,23.7,0.93,1.000 (0-1.0 s),after about 1.2 s (free vibration) the energy balance drifts: end state not used
+IMP_BOW_25MJ,"Bow, 24.75 MJ (5500 t, 3 m/s)",24.75,1486,1620,0.92,0.87,29.7,0.84,1.000 (0-1.0 s),after about 1.2 s (free vibration) the energy balance drifts: end state not used

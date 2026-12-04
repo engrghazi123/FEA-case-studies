@@ -1,0 +1,2 @@
+run,job,analysis,dent_shape,sign,FTQC,SF_mm,n_increments,LPF_max,LPF_last,U1_top_at_max_mm,check_needs,passes,wall_time_s,status
+1,DOOR_W_ALL_A_DIST,GMNIA,W_ALL,1,A,14.201,150,1.6170,1.1698,2108.4,1.485,yes,15640,OK

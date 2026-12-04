@@ -1,0 +1,14 @@
+Dent calibration (prEN 1993-1-6, meridional gauge l_gx = 4 sqrt(r t)), mesh 0.75
+
+M1: mode 1, R_cr = 4.1424, buckle at z = 120.02 m (S09), r = 3355.9 mm, t = 20.826 mm, l_gx = 1057.5 mm
+   sign +1: gauge depth 1.844 (peak = 1)  c_delta = 0.542
+   sign -1: gauge depth 1.880 (peak = 1)  c_delta = 0.532
+   class A: delta_0 = 6.34 mm, SF(+1) = +3.441 mm, SF(-1) = -3.375 mm
+   class B: delta_0 = 10.57 mm, SF(+1) = +5.735 mm, SF(-1) = -5.626 mm
+   class C: delta_0 = 16.92 mm, SF(+1) = +9.176 mm, SF(-1) = -9.001 mm
+S08: mode 7, R_cr = 4.3645, buckle at z = 106.13 m (S08), r = 3440.9 mm, t = 24.009 mm, l_gx = 1149.7 mm
+   sign +1: gauge depth 0.346 (peak = 1)  c_delta = 2.887
+   sign -1: gauge depth 0.536 (peak = 1)  c_delta = 1.866
+   class A: delta_0 = 6.90 mm, SF(+1) = +19.914 mm, SF(-1) = -12.874 mm
+   class B: delta_0 = 11.50 mm, SF(+1) = +33.190 mm, SF(-1) = -21.456 mm
+   class C: delta_0 = 18.40 mm, SF(+1) = +53.104 mm, SF(-1) = -34.330 mm

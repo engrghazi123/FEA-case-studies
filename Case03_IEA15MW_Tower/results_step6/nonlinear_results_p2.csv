@@ -1,0 +1,4 @@
+run,job,analysis,dent_shape,sign,FTQC,SF_mm,n_increments,LPF_max,LPF_last,U1_top_at_max_mm,check_needs,passes,wall_time_s,status
+1,GMNIA_W_ALL_A_DIST,GMNIA,W_ALL,1,A,14.201,51,1.6704,1.6704,2114.7,1.485,yes,4240,ENDED EARLY (normal after buckling - check)
+2,GMNIA_W_CRIT_A_DIST,GMNIA,W_CRIT,1,A,9.606,52,1.6882,1.6882,2131.8,1.485,yes,4504,ENDED EARLY (normal after buckling - check)
+3,GMNIA_W_ALL_C_DIST,GMNIA,W_ALL,1,C,37.870,74,1.3586,0.1009,1724.1,1.485,NO,5302,ENDED EARLY (normal after buckling - check)

@@ -1,0 +1,4 @@
+IEA 15 MW tower - nonlinear buckling (mesh 0.75). Design check: LPF >= 1.485
+
+GMNA           GMNA  dent         -  SF          mm  LPF max   1.4861  last   1.4861       OK
+MNA            MNA   dent         -  SF          mm  LPF max   2.4280  last   2.4280       OK

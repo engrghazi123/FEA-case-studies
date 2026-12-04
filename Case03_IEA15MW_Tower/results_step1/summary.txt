@@ -1,0 +1,11 @@
+IEA 15 MW reference tower - LA and LBA
+Loads: F = 2.8e+06 N, M_top = 5.27e+10 Nmm, V = 9.98e+06 N, plus self-weight
+Hand: mass 853.5 t (report 860 t), base moment 4.1498e+11 Nmm, base axial 1.8352e+07 N, beam top deflection 1336.6 mm, rough LBA 3.902 at z = 119.0 m
+
+LA  mesh 0.50 (129224 el.): top U1 1347.5 mm (beam 1336.6, 0.813 %), base RM3 4.14981e+11 (0.000 %), RF2 1.83527e+07 (0.001 %), max Mises 213.2 MPa at z = 106.05 m, mass 853.48 t
+LA  mesh 0.75 (294096 el.): top U1 1346.9 mm (beam 1336.6, 0.765 %), base RM3 4.14981e+11 (0.000 %), RF2 1.83533e+07 (0.004 %), max Mises 216.0 MPa at z = 106.03 m, mass 853.54 t
+LA  mesh 1.00 (516200 el.): top U1 1346.7 mm (beam 1336.6, 0.749 %), base RM3 4.14981e+11 (0.000 %), RF2 1.83534e+07 (0.005 %), max Mises 217.7 MPa at z = 106.02 m, mass 853.56 t
+
+LBA mesh 0.50 (129224 el.): R_cr 4.1733 (1.048 % vs finest), buckle at z = 120.53 m in S09
+LBA mesh 0.75 (294096 el.): R_cr 4.1424 (0.300 % vs finest), buckle at z = 120.02 m in S09
+LBA mesh 1.00 (516200 el.): R_cr 4.1300 (0.000 % vs finest), buckle at z = 120.04 m in S09
