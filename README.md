@@ -22,6 +22,7 @@ written with Python. Every case follows the same steps:
 | 04 | [Crack in a 3-point bend specimen](Case04_Crack_SENB/) | J-integral K<sub>I</sub> vs. the ASTM E399 formula and Bakker (1995) | Within 0.07 % of Bakker; explains a 2.7 % gap to the ASTM formula |
 | 14 | [Surface crack in a plate](Case14_SurfaceCrack/) | K along the crack front (3D contour integrals) vs. Newman–Raju (1981), tension and bending, 9 crack shapes, 3 meshes | Tension within ±5 % for 6 of 9 cracks (Newman–Raju conservative at the deepest point); bending of long, deep cracks up to 16 % higher (open point) |
 | 15 | [Burst pressure of a corroded pipe](Case15_CorrodedPipe/) | Elastic-plastic burst (Riks) of an X65 pipe with a corrosion patch vs. DNV-RP-F101; hand check; mesh check | FE 12–16 % above DNV for most patches (25 % for the deepest): DNV is on the safe side; plain pipe within 0.7 % of theory |
+| 16 | [Stress around a hole in a composite laminate](Case16_OpenHole/) | Hoop stress along the hole edge vs. the Lekhnitskii solution for 5 carbon/epoxy ply stacks (laminate theory), real ply stack check, mesh and width check | K<sub>t</sub> from 2.4 to 6.8 depending on the ply stack; Abaqus within 0.5 % of Lekhnitskii for every laminate, including the 55° peak of the ±45° laminate |
 
 ### LS-DYNA
 
@@ -32,8 +33,8 @@ written with Python. Every case follows the same steps:
 | 13 | [Ship impact on a 10 m monopile](Case13_Monopile_Dent/) | Dent depth vs. the DNV-RP-C204 denting curve; tube length; the real IEA 15 MW monopile | Short tube within about 15 % of DNV; a long free tube dents up to 2 times deeper; real monopile −8 % to +7 % for 11–25 MJ |
 | 13c | [Ship impact: strain-rate effect](Case13c_Impact_StrainRate/) | Same impact with Cowper–Symonds strain-rate hardening | Dent only 2–4 % smaller: the results without it are slightly on the safe side |
 
-Coming next: tube crushing with a steel curve that keeps hardening after the tensile strength (12c), a mesh check of
-the monopile dent (13b), and the stress around a hole in a composite laminate vs. the Lekhnitskii solution (16).
+Coming next: tube crushing with a steel curve that keeps hardening after the tensile strength (12c) and a mesh check of
+the monopile dent (13b).
 
 ## How the cases are run
 
