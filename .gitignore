@@ -34,3 +34,32 @@ __pycache__/
 *.pdf
 # example input file that is kept on purpose
 !Case04_Crack_SENB/results_crack/SENB_aw050_h0050.inp
+
+# LS-DYNA run folders and working files (large) - not stored in this repository
+runs/
+d3plot*
+d3dump*
+d3hsp
+binout*
+runrsf*
+adptmp
+mes[0-9]*
+glstat
+matsum
+rcforc
+nodout
+spcforc
+bndout
+sleout
+status.out
+group_file
+cont_profile.*
+load_profile.*
+full_profile.*
+*.k
+*_console.txt
+run_log*.txt
+# helpers for moving files from the servers, and archived old files
+collect_*.bat
+_archive/
+_to_server/
