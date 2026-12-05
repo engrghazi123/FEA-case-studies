@@ -12,7 +12,7 @@ How to run on a Windows computer with Abaqus
      (or open the Abaqus Command window, cd into this folder and type:
       abaqus cae noGUI=plate_hole_mesh_study.py)
   3. Wait until it says "Finished" (a few minutes).
-  4. Copy the whole folder back to D:\Linkedin Portfolio Runs.
+  4. Copy the whole folder back to the case folder on the laptop.
 
 What appears after the run
   results\mesh_study_results.csv   one row per mesh (Kt, error vs textbook, equilibrium check)

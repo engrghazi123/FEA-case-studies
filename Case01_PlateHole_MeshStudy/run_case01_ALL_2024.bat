@@ -20,5 +20,5 @@ call %ABQ% cae noGUI=plate_hole_param_studies_v3.py
 echo [4/4] Pictures ...
 call %ABQ% cae noGUI=make_pictures.py
 echo.
-echo Finished. Copy ONLY the folders "results" and "results_studies" back to D:\Linkedin Portfolio Runs\Case01_PlateHole_MeshStudy\results_2024\
+echo Finished. Copy ONLY the folders "results" and "results_studies" back to the case folder on the laptop
 pause

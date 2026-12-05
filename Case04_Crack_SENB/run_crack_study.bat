@@ -10,5 +10,5 @@ if not exist "%ABQ_CMD%" (
 )
 call "%ABQ_CMD%" python crack_senb_study.py
 echo.
-echo Finished. Copy ONLY the folder results_crack back to D:\Linkedin Portfolio Runs\Case04_Crack_SENB
+echo Finished. Copy ONLY the folder results_crack back to the case folder on the laptop
 pause

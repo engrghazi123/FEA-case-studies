@@ -9,5 +9,5 @@ if not exist %ABQ% (
 )
 call %ABQ% cae noGUI=plate_hole_length_study.py
 echo.
-echo Finished. Copy ONLY the folder "results_length" back to D:\Linkedin Portfolio Runs\Case01_PlateHole_MeshStudy
+echo Finished. Copy ONLY the folder "results_length" back to the case folder on the laptop
 pause

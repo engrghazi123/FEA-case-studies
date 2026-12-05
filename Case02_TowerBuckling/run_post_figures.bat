@@ -9,5 +9,5 @@ if not exist %ABQ% (
 )
 call %ABQ% cae noGUI=make_post_figures.py
 echo.
-echo Finished. Copy ONLY the folder "post_figures" back to D:\Linkedin Portfolio Runs\Case02_TowerBuckling
+echo Finished. Copy ONLY the folder "post_figures" back to the case folder on the laptop
 pause
