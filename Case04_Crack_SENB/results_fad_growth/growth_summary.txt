@@ -1,0 +1,25 @@
+L2  Fatigue crack growth, SENB W = 50, B = 25, S = 200 mm, S355
+Load cycle 10 -> 20 kN (R = 0.5), start crack a0 = 5.0 mm (a/W = 0.1)
+Growth law: BS 7910 two-stage mean curve, air, R >= 0.5 (mm/cycle, N/mm^1.5):
+  stage A: 4.80e-18 dK^5.10  for dK < 196 ;  stage B: 5.86e-13 dK^2.88
+  the two stages meet at dK = 196: A gives 2.354e-06, B gives 2.342e-06 mm/cycle (should be about equal)
+  exact meeting point: dK = 195.6 N/mm^1.5
+
+Integrator check (centre crack, ds = 100 MPa, 2 -> 20 mm, stage B law): exact 608677.0, numeric 608677.0 cycles, diff 1.90e-09 %
+dK at the start = 186.4 N/mm^1.5 (5.89 MPa*sqrt(m)) -> stage A; da/dN = 1.821e-06 mm/cycle
+Stage A -> B when the crack reaches a = 5.58 mm (a/W = 0.112)
+
+Life from a/W = 0.1 to the critical crack (critical crack from L1 at P_max, lower limit load C = 1.155)
+  Kmat  50, K FE  : a_crit 26.53 mm, life    2617109 cycles  (step 0.02/0.01/0.005 mm: 2617133 / 2617114 / 2617109)
+  Kmat  50, K ASTM: a_crit 26.46 mm, life    2498030 cycles  (step 0.02/0.01/0.005 mm: 2498003 / 2498027 / 2498030)
+  Kmat 100, K FE  : a_crit 30.03 mm, life    2649543 cycles  (step 0.02/0.01/0.005 mm: 2649566 / 2649548 / 2649543)
+  Kmat 100, K ASTM: a_crit 30.02 mm, life    2530565 cycles  (step 0.02/0.01/0.005 mm: 2530537 / 2530561 / 2530565)
+  Kmat 150, K FE  : a_crit 30.64 mm, life    2653103 cycles  (step 0.02/0.01/0.005 mm: 2653126 / 2653107 / 2653103)
+  Kmat 150, K ASTM: a_crit 30.63 mm, life    2534072 cycles  (step 0.02/0.01/0.005 mm: 2534045 / 2534069 / 2534072)
+
+  Kmat  50: ASTM-K life is 95.4 % of FE-K life (-4.6 %)
+  Kmat 100: ASTM-K life is 95.5 % of FE-K life (-4.5 %)
+  Kmat 150: ASTM-K life is 95.5 % of FE-K life (-4.5 %)
+  Same crack range 0.1 -> 0.6 W: FE 2649376, ASTM 2530462 cycles -> ASTM -4.5 %
+  Short-crack part 0.1 -> 0.2 W: FE 1518884, ASTM 1422136 cycles -> ASTM -6.4 %
+  Fraction of the life spent growing from 0.1 W to 0.2 W (FE, Kmat 100): 57 %

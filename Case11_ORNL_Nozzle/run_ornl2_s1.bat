@@ -1,0 +1,22 @@
+@echo off
+REM Case 11 (L11) - ORNL Model 2 nozzle under internal pressure (server, 2 cores): normal mesh (junction elements 0.035 in.)
+cd /d "%~dp0"
+set ABQ="C:\SIMULIA\Commands\abq2024hf9.bat"
+if not exist %ABQ% set ABQ="C:\SIMULIA\Commands\abq2024.bat"
+if not exist %ABQ% (
+  echo Abaqus 2024 not found
+  pause
+  exit /b 1
+)
+if not exist ornl_model2_measured.csv (
+  echo Missing file: ornl_model2_measured.csv
+  pause
+  exit /b 1
+)
+set ORNL_STAGE=RUN
+set ORNL_REFINE=1
+set ORNL_CPUS=2
+call %ABQ% cae noGUI=ornl_model2.py
+echo.
+echo Finished the normal-mesh run. Results: results_ornl2
+pause

@@ -1,0 +1,5 @@
+run,job,analysis,load_case,imperfection_sign,FTQC,SF_used_mm,SF_paper_mm,n_increments,LPF_max,LPF_last,tip_U1_at_max_mm,LPF_ref,err_pct,wall_time_s,status
+1,GMNA_LC1,GMNA,LC1,,-,,,45,1.1789,1.1789,319.8,1.167,1.019,779,ENDED EARLY (normal after buckling - check)
+2,GMNIA_LC1_pA,GMNIA,LC1,1,A,2.776,2.79,43,1.0568,1.0568,286.9,1.061,-0.399,827,ENDED EARLY (normal after buckling - check)
+3,GMNIA_LC1_pC,GMNIA,LC1,1,C,7.410,7.44,72,0.8059,-1.4125,221.6,0.823,-2.073,1319,ENDED EARLY (normal after buckling - check)
+4,GMNIA_LC1_pB,GMNIA,LC1,1,B,4.628,4.65,120,0.9158,-0.9302,249.2,0.928,-1.314,1461,OK

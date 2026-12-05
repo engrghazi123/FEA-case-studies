@@ -1,0 +1,14 @@
+Case 07 cylinder LBA - FE critical stress vs classical (sigma_cl = 0.605 E t / r)
+
+CYL_rt100_N04_CL       r/t  100  N  4  CLAMPED S4   sigma_cr  1289.400 MPa  = 1.01449 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 3.761 %
+CYL_rt100_N06_CL       r/t  100  N  6  CLAMPED S4   sigma_cr  1281.000 MPa  = 1.00789 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 3.677 %
+CYL_rt100_N08_CL       r/t  100  N  8  CLAMPED S4   sigma_cr  1278.000 MPa  = 1.00553 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 3.646 %
+CYL_rt100_N12_CL       r/t  100  N 12  CLAMPED S4   sigma_cr  1275.800 MPa  = 1.00379 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 3.637 %
+CYL_rt100_N08_CL_S4R   r/t  100  N  8  CLAMPED S4R  sigma_cr  1278.500 MPa  = 1.00592 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 3.481 %
+CYL_rt100_N08_SS       r/t  100  N  8  SIMPLE  S4   sigma_cr  1252.300 MPa  = 0.98530 x classical   mode 1: n = 9, axial half-waves 3   20 modes within 1.948 %
+CYL_rt050_N08_CL       r/t   50  N  8  CLAMPED S4   sigma_cr  2512.400 MPa  = 0.98837 x classical   mode 1: n = 6, axial half-waves 3   20 modes within 5.564 %
+CYL_rt050_N08_SS       r/t   50  N  8  SIMPLE  S4   sigma_cr  2478.000 MPa  = 0.97484 x classical   mode 1: n = 6, axial half-waves 4   20 modes within 2.595 %
+CYL_rt200_N08_CL       r/t  200  N  8  CLAMPED S4   sigma_cr   641.190 MPa  = 1.00897 x classical   mode 1: n = 12, axial half-waves 3   20 modes within 3.001 %
+CYL_rt200_N08_SS       r/t  200  N  8  SIMPLE  S4   sigma_cr   630.750 MPa  = 0.99254 x classical   mode 1: n = 12, axial half-waves 4   20 modes within 1.070 %
+CYL_rt400_N08_CL       r/t  400  N  8  CLAMPED S4   sigma_cr   321.630 MPa  = 1.01223 x classical   mode 1: n = 17, axial half-waves 3   20 modes within 2.273 %
+CYL_rt400_N08_SS       r/t  400  N  8  SIMPLE  S4   sigma_cr   316.310 MPa  = 0.99549 x classical   mode 1: n = 17, axial half-waves 4   20 modes within 0.816 %

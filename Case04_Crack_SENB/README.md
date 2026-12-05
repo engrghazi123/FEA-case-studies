@@ -4,6 +4,8 @@
 
 ![FE vs the two published solutions](figures/chart_crack_vs_handbooks.png)
 
+**Part 2 (Sections 6–9)** uses these FE values of K for two engineering questions, with Python only: is a crack safe (BS 7910 failure assessment diagram), and how long does it take to grow (BS 7910 fatigue crack growth)? For an assumed S355 bar loaded 10 → 20 kN, a 5 mm crack takes about **2.65 million cycles** to reach the critical length of about 30 mm; with the handbook K the life is **4.5 % shorter**.
+
 ---
 
 ## 1. The problem
@@ -106,7 +108,101 @@ Before blaming the formula, I changed the three things that most often cause err
 - For a toughness test, a formula that gives a K that is too high also gives a toughness value that is slightly too high. So the error is not on the safe side. In the crack range that ASTM E399 allows for a valid test (a/W = 0.45–0.55) it is only about 0.7 %. It grows to 2.7 % for short cracks, where the same formula is often used outside the standard, for example for fatigue-crack and shallow-crack specimens or to check FE models.
 - **The general lesson:** when your model disagrees with a reference formula, first try to break your own model. If it survives, look for a better reference before you "fix" the model to match.
 
-## 6. Files
+---
+
+# Part 2: From K to "is it safe?" and "how long does it last?"
+
+Part 1 answered one question: **how big is K?** Part 2 uses those FE values of K to answer the next two questions an integrity engineer asks. It needs no new FE runs, only Python.
+
+![Failure assessment diagram](figures/chart_crack_fad.png)
+
+![Crack growth](figures/chart_crack_growth.png)
+
+## 6. Inputs (each one checked against a source)
+
+| Input | Value | Source |
+|---|---|---|
+| Specimen | same as Part 1: W = 50, B = 25, S = 200 mm | Case 04 FE model |
+| K for any crack length | the FE values; between the 7 FE crack lengths, the shape of Bakker's formula, scaled to pass through the FE points | Part 1 (FE agrees with Bakker within 0.07 %) |
+| Steel | S355, **yield 345 MPa**, **tensile 470 MPa** | EN 10025-2 minimum values for plates 16 < t ≤ 40 mm (the bar is 25 mm thick) |
+| Toughness K<sub>mat</sub> | 50, 100, 150 MPa√m | **Not a property of S355.** A sensitivity sweep, because toughness depends on temperature, delivery condition and welding |
+| Crack growth law | BS 7910 two-stage **mean** curve, steel in air, R ≥ 0.5 | Constants as listed in TWI's paper on S355 crack growth (Table 1) |
+| Load cycle | 10 → 20 kN, R = 0.5 (matches the R ≥ 0.5 law) | chosen |
+| Start crack | a = 5 mm (a/W = 0.1) | chosen; the shortest crack the FE checked |
+
+## 7. L1: Is the crack safe? (failure assessment diagram)
+
+A crack can fail in two ways: it can **break** (fracture, controlled by K and the toughness), or the remaining steel can **yield through** (plastic collapse). The failure assessment diagram (FAD) checks both at once:
+
+$$K_r = \frac{K_I}{K_{mat}}, \qquad L_r = \frac{P}{P_L}$$
+
+The point $(L_r, K_r)$ must stay **inside** the failure line. I used the BS 7910 / R6 **Option 1** line, which needs only the yield and tensile strength:
+
+$$f(L_r) = \left(1+\tfrac{1}{2}L_r^2\right)^{-1/2}\left[0.3+0.7\,e^{-\mu L_r^6}\right] \quad (L_r \le 1)$$
+
+$$f(L_r) = f(1)\,L_r^{(N-1)/(2N)} \quad (1 < L_r < L_{r,max}), \qquad f = 0 \quad (L_r \ge L_{r,max})$$
+
+$$\mu = \min\!\left(\frac{0.001E}{\sigma_y}, 0.6\right) = 0.6, \qquad N = 0.3\left(1-\frac{\sigma_y}{\sigma_u}\right) = 0.0798, \qquad L_{r,max} = \frac{\sigma_y+\sigma_u}{2\sigma_y} = 1.181$$
+
+**Plastic collapse load of the cracked beam.** For 3-point bending, $P_L = 4M_L/S$. For a plane-strain ligament $b = W - a$ (von Mises):
+
+$$P_L = C\,\frac{\sigma_y\,B\,(W-a)^2}{S}$$
+
+- $C = 2/\sqrt{3} = 1.155$: the plastic moment of the plain ligament. This is the **lower, safer value** and is used for the main results.
+- $C = 1.455$: a deep, sharp crack, which carries more because of constraint (Green and Hundy's factor 1.26 × 1.155). It is shown as a sensitivity.
+
+**Checks:** $f(0) = 1.000$; $f(1)$ by hand $= 1.5^{-1/2}(0.3 + 0.7e^{-0.6}) = 0.5586$, the same as the code; the line is continuous at $L_r = 1$; $P_L$ at a/W = 0.5 by hand = 31 123 N, the same as the code.
+
+**Results at P = 20 kN (critical crack, where the point reaches the line):**
+
+| K<sub>mat</sub> (MPa√m) | Critical crack, C = 1.155 | Critical crack, C = 1.455 | What decides it |
+|---|---|---|---|
+| 50 | 26.5 mm (a/W = 0.53) | 27.5 mm | fracture (L<sub>r</sub> = 0.73) |
+| 100 | 30.0 mm (a/W = 0.60) | 31.7 mm | mostly collapse (L<sub>r</sub> = 1.01) |
+| 150 | 30.6 mm (a/W = 0.61) | 32.5 mm | collapse (L<sub>r</sub> = 1.07) |
+
+**What it means:**
+- For a tough steel, **toughness hardly matters.** Going from 100 to 150 MPa√m moves the critical crack by only 0.6 mm, because the remaining ligament is close to plastic collapse. The choice of collapse load (C) moves it by 1 to 2 mm, so it matters more than the toughness.
+- With the handbook K instead of the FE K, the critical crack changes by less than 0.1 mm. The 2.7 % difference of Part 1 does not matter here, because the critical cracks are long (a/W ≈ 0.5 to 0.6), where the difference is under 0.7 %.
+
+## 8. L2: How long does it last? (fatigue crack growth)
+
+The crack grows a little in every load cycle. BS 7910 gives a two-stage law (da/dN in mm/cycle, ΔK in N/mm<sup>1.5</sup>):
+
+$$\frac{da}{dN} = 4.80\times10^{-18}\,\Delta K^{5.10} \quad (\Delta K < 196), \qquad \frac{da}{dN} = 5.86\times10^{-13}\,\Delta K^{2.88} \quad (\Delta K \ge 196)$$
+
+The number of cycles from the start crack $a_0$ to the critical crack $a_c$ (from L1) is
+
+$$N = \int_{a_0}^{a_c} \frac{da}{\dfrac{da}{dN}\big(\Delta K(a)\big)}, \qquad \Delta K(a) = K(a, \Delta P), \quad \Delta P = 10\ \text{kN}$$
+
+solved with Simpson's rule.
+
+**Checks:**
+- **Units of the law:** the two stages must meet at ΔK = 196. They give 2.354 × 10<sup>-6</sup> and 2.342 × 10<sup>-6</sup> mm/cycle there (exact meeting point 195.6), so the constants and units are consistent.
+- **The integrator on a case with an exact answer** (crack in a wide plate, $K = \Delta\sigma\sqrt{\pi a}$): exact 608 677 cycles, code 608 677 cycles (difference 2 × 10<sup>-9</sup> %).
+- **Step size:** steps of 0.02 / 0.01 / 0.005 mm change the life by less than 0.001 %.
+- **Hand check of the start:** ΔK = 186.4 N/mm<sup>1.5</sup> (stage A), so da/dN = 1.8 × 10<sup>-6</sup> mm/cycle. Growing the first 5 mm at a few × 10<sup>-6</sup> mm/cycle takes about 1.5 million cycles; the code gives 1.52 million.
+
+**Results (toughness 100 MPa√m):**
+
+| K used | Life to the critical crack | Difference |
+|---|---|---|
+| FE (Abaqus) | 2.65 million cycles | – |
+| Handbook (ASTM E399) | 2.53 million cycles | −4.5 % |
+
+- **57 % of the life is spent growing from 5 to 10 mm.** The crack grows slowly while it is small, and very fast near the end.
+- **Toughness hardly changes the life:** 2.62 / 2.65 / 2.65 million cycles for 50 / 100 / 150 MPa√m. The last few millimetres take very few cycles, so a different critical crack length barely matters.
+- **The handbook error now matters**, because the life is decided at short cracks, exactly where the handbook K is most wrong (2.7 % at a/W = 0.1). The life for 0.1 → 0.2 W is 6.4 % shorter with the handbook K, and the total life 4.5 % shorter. For fatigue this is on the **safe** side. For toughness testing (Part 1) the same error is on the **unsafe** side.
+
+## 9. Limits (what this is not)
+
+- It is a demonstration on a test specimen, not the assessment of a real component. The toughness values are a sweep, not measured data.
+- The crack growth law is the BS 7910 **mean** curve. A design assessment would use the upper-bound curve (mean + 2 standard deviations), which gives shorter lives.
+- The Option 1 line used here is the one for steels **without** a yield plateau. S355 can show a yield plateau (Lüders band). BS 7910 then uses a different, more severe line, which is not included here.
+- Near the end of the life the ligament is close to yield, so the linear-elastic ΔK is only approximate there. This affects only the last few per cent of the life.
+- ΔK at the start (5.9 MPa√m) is well above the threshold where cracks stop growing in steel, so no threshold was used.
+
+## 10. Files
 
 | File | What it does |
 |---|---|
@@ -117,15 +213,27 @@ Before blaming the formula, I changed the three things that most often cause err
 | `run_crack_study.bat`, `run_crack_followup.bat`, `README_HOW_TO_RUN.txt` | How to run on Windows |
 | `results_crack/` | `crack_results.csv`, `contours.csv`, `comparison_bakker.csv`, `summary.txt`, one example input file |
 | `results_crack_followup/` | `followup_results.csv`, `summary.txt` |
+| `crack_inputs.py` | All inputs with their sources: geometry, S355 values, K from the FE results, limit load, the FAD line, the crack growth law |
+| `crack_fad.py` | L1: checks of the FAD line, assessment points, critical crack lengths → `results_fad_growth/fad_*.csv`, `fad_summary.txt` |
+| `crack_growth.py` | L2: integrator check, lives, handbook-vs-FE comparison → `results_fad_growth/growth_*.csv`, `growth_summary.txt` |
+| `make_crack_part2_charts.py` | The two charts |
+| `results_fad_growth/` | `fad_summary.txt`, `fad_critical.csv`, `fad_points.csv`, `fad_curve.csv`, `growth_summary.txt`, `growth_lives.csv`, `growth_curve.csv` |
 
 Abaqus 2024, Abaqus/Standard, linear elastic. Each run takes a few seconds on one core.
 
-## 7. References
+Part 2 needs no Abaqus. Run in this order (Python 3 + matplotlib): `python crack_fad.py`, `python crack_growth.py`, `python make_crack_part2_charts.py`.
+
+## 11. References
 
 - ASTM E399, *Standard Test Method for Linear-Elastic Plane-Strain Fracture Toughness of Metallic Materials* (SENB K-calibration).
 - J.E. Srawley, *Wide range stress intensity factor expressions for ASTM E399 standard fracture toughness specimens*, Int. J. Fracture 12 (1976) 475–476.
 - A.D. Bakker, *Evaluation of elastic fracture mechanics parameters for bend specimens*, Int. J. Fracture 71 (1995) 323–343. https://doi.org/10.1007/BF00037813
+- BS 7910:2019, *Guide to methods for assessing the acceptability of flaws in metallic structures*, BSI (Option 1 failure assessment line; fatigue crack growth laws).
+- EN 10025-2, *Hot rolled products of structural steels – Part 2: Non-alloy structural steels* (S355 minimum properties).
+- C. Johnston (TWI), *Fatigue crack growth rate of modern grade S355 steel*, TWI published paper, Table 1 (BS 7910 mean-curve constants). https://www.twi-global.com/technical-knowledge/published-papers/fatigue-crack-growth-rate-of-modern-grade-s355-steel
+- A.G. Miller, *Review of limit loads of structures containing defects*, Int. J. Pres. Ves. & Piping 32 (1988) 197–327.
+- A.P. Green and B.B. Hundy, *Initial plastic yielding in notch bend tests*, J. Mech. Phys. Solids 4 (1956) 128–144.
 
-## 8. How this was made
+## 12. How this was made
 
-The scripts, the checks and this report were written with an AI assistant (Claude), working from my instructions. I decided what to test, ran every analysis in Abaqus myself, and checked the numbers against the hand calculation and the two published solutions.
+The scripts, the checks and this report were written with an AI assistant (Claude), working from my instructions. I decided what to test, ran every analysis in Abaqus myself, and checked the numbers against the hand calculation and the two published solutions. For Part 2 I chose the inputs and checked every formula, number and chart against the sources and hand calculations in Sections 6–8.

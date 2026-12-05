@@ -1,0 +1,6 @@
+job,bolt_force_Z1500_kN,increase_0_to_1500_kN,increase_vs_perfect_pct
+FL_GAP_OUT_2,2741.1,1061.1,16.3
+FL_GAP_OUT_1,2667.0,987.0,8.1
+FL_TENSION,2592.8,912.8,0.0
+FL_GAP_IN_1,2518.3,838.3,-8.2
+FL_GAP_IN_2,2443.9,763.9,-16.3

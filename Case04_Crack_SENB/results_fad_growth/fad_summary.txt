@@ -1,0 +1,38 @@
+L1  BS 7910 / R6 Option 1 failure assessment, SENB W = 50, B = 25, S = 200 mm
+Material S355 (EN 10025-2 minimum, 16 < t <= 40 mm): yield 345 MPa, tensile 470 MPa, E = 210000 MPa
+mu = min(0.001E/sy, 0.6) = min(0.6087, 0.6) = 0.6000
+N  = 0.3(1 - sy/su) = 0.07979
+Lr,max = (sy + su)/(2 sy) = 1.1812
+Check f(0) = 1.000000 (must be 1)
+Check f(1) by hand = 1.5^-0.5 (0.3 + 0.7 e^-mu) = 0.55862 ; code = 0.55862
+Check continuity just above Lr = 1: f(1.000001) = 0.55862
+f just below Lr,max = 0.2139 ; at Lr,max = 0.0000 (cut-off)
+
+Limit load P_L = C * sy * B * (W - a)^2 / S   (3-point bend, plane strain, von Mises)
+  lower (C = 1.155)        a/W = 0.5: P_L = 31122.8 N
+  deep crack (C = 1.455)   a/W = 0.5: P_L = 39216.8 N
+  hand check, C = 1.155: 1.1547 x 345 x 25 x 25^2 / 200 = 31122.8 N
+
+Assessment points at P = 20 kN (K from FE; Lr with the lower limit load C = 1.155)
+a/W   a(mm)  K(MPa*sqrt(m))   Lr     f(Lr)   Kr@50  Kr@100  Kr@150
+0.1    5.0       11.79       0.198   0.990   0.236 ok    0.118 ok    0.079 ok  
+0.2   10.0       16.63       0.251   0.985   0.333 ok    0.166 ok    0.111 ok  
+0.3   15.0       21.66       0.328   0.974   0.433 ok    0.217 ok    0.144 ok  
+0.4   20.0       28.20       0.446   0.950   0.564 ok    0.282 ok    0.188 ok  
+0.5   25.0       37.82       0.643   0.884   0.756 ok    0.378 ok    0.252 ok  
+0.6   30.0       53.62       1.004   0.546   1.072 FAIL  0.536 ok    0.357 ok  
+0.7   35.0       83.56       1.785   0.000   1.671 FAIL  0.836 FAIL  0.557 FAIL
+
+Critical crack length at P = 20 kN
+  Kmat  50, lower (C = 1.155)        K FE  : a_crit =  26.53 mm (a/W = 0.5305)  Kr meets f(Lr), Lr = 0.729
+  Kmat  50, lower (C = 1.155)        K ASTM: a_crit =  26.46 mm (a/W = 0.5292)  Kr meets f(Lr), Lr = 0.725
+  Kmat  50, deep crack (C = 1.455)   K FE  : a_crit =  27.47 mm (a/W = 0.5494)  Kr meets f(Lr), Lr = 0.628
+  Kmat  50, deep crack (C = 1.455)   K ASTM: a_crit =  27.39 mm (a/W = 0.5479)  Kr meets f(Lr), Lr = 0.624
+  Kmat 100, lower (C = 1.155)        K FE  : a_crit =  30.03 mm (a/W = 0.6005)  Kr meets f(Lr), Lr = 1.007
+  Kmat 100, lower (C = 1.155)        K ASTM: a_crit =  30.02 mm (a/W = 0.6003)  Kr meets f(Lr), Lr = 1.006
+  Kmat 100, deep crack (C = 1.455)   K FE  : a_crit =  31.73 mm (a/W = 0.6346)  Kr meets f(Lr), Lr = 0.955
+  Kmat 100, deep crack (C = 1.455)   K ASTM: a_crit =  31.71 mm (a/W = 0.6342)  Kr meets f(Lr), Lr = 0.953
+  Kmat 150, lower (C = 1.155)        K FE  : a_crit =  30.64 mm (a/W = 0.6127)  Kr meets f(Lr), Lr = 1.071
+  Kmat 150, lower (C = 1.155)        K ASTM: a_crit =  30.63 mm (a/W = 0.6125)  Kr meets f(Lr), Lr = 1.070
+  Kmat 150, deep crack (C = 1.455)   K FE  : a_crit =  32.51 mm (a/W = 0.6503)  Kr meets f(Lr), Lr = 1.042
+  Kmat 150, deep crack (C = 1.455)   K ASTM: a_crit =  32.51 mm (a/W = 0.6501)  Kr meets f(Lr), Lr = 1.042

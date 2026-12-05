@@ -1,0 +1,3 @@
+job,n,A,n_through,time_end_h,max_err_hoop_pct_of_pa_t,max_err_radial_pct_of_pa_t,max_err_axial_pct_of_pa_t,hoop_in_FE,hoop_in_exact,hoop_out_FE,hoop_out_exact,mises_max_FE,ceeq_in_end,ceeq_out_end,wall_s,status
+CREEP_P91,8.462,1.0900e-20,20,100000.0,0.008,0.010,0.009,22.8998,22.8974,35.5364,35.5358,34.1619,1.0492e-02,4.2110e-03,25,OK
+CREEP_P91_fine,8.462,1.0900e-20,40,100000.0,0.002,0.003,0.003,22.8981,22.8974,35.5357,35.5358,34.1623,1.0495e-02,4.2115e-03,23,OK

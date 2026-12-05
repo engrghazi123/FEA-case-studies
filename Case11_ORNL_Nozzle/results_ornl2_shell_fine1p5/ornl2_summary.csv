@@ -1,0 +1,10 @@
+group,rosettes,mean_abs_error_x_nominal,largest_error_x_nominal,mean_abs_error_normal_mesh
+0-C,22,0.375,1.759,0.378
+0-N,21,0.376,2.127,0.377
+180-C,2,0.227,0.341,0.226
+270-C,23,0.295,0.749,0.295
+270-N,24,0.484,1.528,0.484
+crotch-C,27,0.647,1.963,0.648
+crotch-N,28,0.585,2.997,0.583
+all (without the 2 junction-line rosettes),147,0.468,2.997,0.469
+peak: measured 9.02 at O-crotch180-N-A; model 6.57 there (27 % lower)

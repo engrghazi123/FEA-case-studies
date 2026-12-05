@@ -1,0 +1,5 @@
+8-MW tower benchmark - nonlinear analyses (paper values in brackets)
+GMNA_LC1                 LPF_max 1.1789  LPF_last 1.1789  (paper 1.167, 1.019 %)  [ENDED EARLY (normal after buckling - check)]
+GMNIA_LC1_pA             LPF_max 1.0568  LPF_last 1.0568  (paper 1.061, -0.399 %)  [ENDED EARLY (normal after buckling - check)]
+GMNIA_LC1_pC             LPF_max 0.8059  LPF_last -1.4125  (paper 0.823, -2.073 %)  [ENDED EARLY (normal after buckling - check)]
+GMNIA_LC1_pB             LPF_max 0.9158  LPF_last -0.9302  (paper 0.928, -1.314 %)  [OK]

@@ -1,0 +1,13 @@
+Kmat_MPa_sqrt_m,limit_load,K_source,a_crit_mm,a_crit_over_W,mode
+50,lower (C = 1.155),FE,26.526,0.53052,Kr meets f(Lr), Lr = 0.729
+50,lower (C = 1.155),ASTM,26.461,0.52921,Kr meets f(Lr), Lr = 0.725
+50,deep crack (C = 1.455),FE,27.470,0.54940,Kr meets f(Lr), Lr = 0.628
+50,deep crack (C = 1.455),ASTM,27.393,0.54786,Kr meets f(Lr), Lr = 0.624
+100,lower (C = 1.155),FE,30.027,0.60053,Kr meets f(Lr), Lr = 1.007
+100,lower (C = 1.155),ASTM,30.017,0.60033,Kr meets f(Lr), Lr = 1.006
+100,deep crack (C = 1.455),FE,31.730,0.63459,Kr meets f(Lr), Lr = 0.955
+100,deep crack (C = 1.455),ASTM,31.711,0.63423,Kr meets f(Lr), Lr = 0.953
+150,lower (C = 1.155),FE,30.636,0.61272,Kr meets f(Lr), Lr = 1.071
+150,lower (C = 1.155),ASTM,30.627,0.61254,Kr meets f(Lr), Lr = 1.070
+150,deep crack (C = 1.455),FE,32.513,0.65025,Kr meets f(Lr), Lr = 1.042
+150,deep crack (C = 1.455),ASTM,32.506,0.65013,Kr meets f(Lr), Lr = 1.042

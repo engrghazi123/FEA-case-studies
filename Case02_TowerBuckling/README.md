@@ -49,7 +49,7 @@ Loads at the top (design values), plus self-weight. In every analysis **all load
 ## 3. The model (Abaqus/Standard 2024, fully scripted in Python)
 
 - **Shell of revolution**, 266,513 **S4R** shell elements – the same mesh as the paper
-  (247 elements around the tower, 58–89 along each strake). A second mesh with half the elements is used as a check.
+  (247 elements around the tower, 58–89 along each strake). A coarser mesh with half the elements in each direction (67,208, four times fewer) is used as a check (Section 4.3).
 - **Top flange** as one pipe beam element (B31), tied to the top edge of the shell.
 - **Base** tied to one fully fixed point (kinematic coupling).
 - Strake joints where the radius does not change (the 4 cylinders at the bottom) are cut with a datum plane,
@@ -125,6 +125,29 @@ The class C run was followed far past the peak: the load drops in steps as the w
 (the arc-length method can trace this "snap-back").
 The load–deflection data of every run is in `post_figures/curve_<run>.csv`.
 
+### 4.3 Coarse mesh (load case LC1)
+
+The same GMNA and GMNIA runs were repeated on the coarser mesh (67,208 elements instead of 266,513).
+The dent shape is the first buckling mode of the coarse mesh (LBA 2.927, buckle at 8.16 m, Strake 112), scaled with
+the same rule: 2.776 / 4.628 / 7.410 mm for class A / B / C.
+
+| Analysis | Paper | Paper mesh (266,513) | Coarse mesh (67,208) | Run time paper mesh → coarse mesh |
+|---|---:|---:|---:|---|
+| GMNA – perfect | 1.167 | 1.1675 (+0.04 %) | 1.1789 (+1.02 %) | 95 → 13 min |
+| GMNIA, class A | 1.061 | 1.0611 (+0.01 %) | 1.0568 (−0.40 %) | 108 → 14 min |
+| GMNIA, class B | 0.928 | 0.9267 (−0.14 %) | 0.9158 (−1.31 %) | 72 → 24 min |
+| GMNIA, class C | 0.823 | 0.8201 (−0.35 %) | 0.8059 (−2.07 %) | 486 * → 22 min |
+
+\* The paper-mesh class C run was followed far past the peak for the video; the coarse runs were stopped at the peak.
+
+- **Four times fewer elements, 3 to 8 times faster per run, and at most 2.1 % away from the paper.**
+- Perfect tower: the coarse mesh is a little too strong (+1.0 %).
+- Dented tower: the coarse mesh is a little too weak, and the error grows with the dent (−0.4 % A, −1.3 % B,
+  −2.1 % C). There are fewer elements across the dent and across the fold that forms.
+- **The design conclusion does not change:** class A gives 1.057 (coarse) and 1.061 (paper mesh); both are below
+  the 1.1 the check needs.
+- So a coarse mesh is good for quick studies, but the final numbers need the fine mesh.
+
 ## 5. What the results mean
 
 1. **Linear buckling hugely overestimates the strength.** The perfect elastic shell would buckle at 2.90 × the
@@ -144,7 +167,7 @@ The load–deflection data of every run is in `post_figures/curve_<run>.csv`.
 | Check | Result |
 |---|---|
 | Same mesh as the paper | 266,513 elements, exactly the paper's count |
-| Mesh with half the elements in each direction (67,208) | LBA +0.90 % (LC1), +0.84 % (LC2) – the paper mesh is needed for sub-0.1 % agreement |
+| Mesh with half the elements in each direction (67,208) | LBA +0.90 % (LC1), +0.84 % (LC2); GMNA and GMNIA (LC1) within 2.1 % of the paper – the paper mesh is needed for sub-0.4 % agreement (Section 4.3) |
 | Base reactions against the applied loads | moment +0.01 %, vertical force +0.04 % |
 | Mass against the paper | 67.45 t vs 67.41 t (+0.05 %) |
 | Abaqus 2024 against Abaqus 2025 | LA and LBA identical to all printed digits |
@@ -167,6 +190,7 @@ The load–deflection data of every run is in `post_figures/curve_<run>.csv`.
 |---|---|---|---|
 | 1 | `tower_benchmark_LA_LBA.py`, `run_step1_LA_LBA.bat` | LA + LBA, two meshes, two load cases → `results_2024/` | about 30 min |
 | 2 | `tower_benchmark_step2_nonlinear.py`, `run_step2_nonlinear.bat` | MNA, GMNA, 5 × GMNIA → `results_step2/` (needs Step 1) | 1–8 h per run, about 25 h in total |
+| 2b | `tower_benchmark_mesh050_nonlinear.py`, `run_mesh050_ALL.bat` (runs + watcher) | coarse-mesh check: GMNA + GMNIA A, B, C, LC1, 67,208 elements → `results_mesh050/` (needs Step 1) | 13–24 min per run |
 | 3 | `make_post_figures.py`, `run_post_figures.bat` | pictures and load–deflection curves from the result files | a few minutes |
 | 4a | `make_tower_picture.py` | combines three Abaqus pictures into `figures/tower_buckle_and_collapse.png`: `python make_tower_picture.py post_figures figures/tower_buckle_and_collapse.png` | seconds |
 | 4b | `make_charts.py` | the three charts in `figures/` from the result tables and curves (Python with matplotlib): `python make_charts.py . figures` | seconds |

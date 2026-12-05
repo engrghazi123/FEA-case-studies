@@ -1,0 +1,2 @@
+joint,beta,gamma,tau,elements,h_weld_mm,chord_saddle_Eft,chord_saddle_FE,chord_crown_Eft,chord_crown_FE,brace_saddle_Eft,brace_saddle_FE,brace_crown_Eft,brace_crown_FE,wall_s
+J2_b06_g12_t05,0.60,12.0,0.50,575631,6.94,6.1065,5.0880,2.4882,1.5963,6.1978,9.0920,2.5252,2.1876,652
