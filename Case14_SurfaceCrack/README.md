@@ -1,13 +1,15 @@
 # Case 14 – Surface crack in a plate: K along the crack front, Abaqus vs Newman–Raju
 
-**Status (4 Dec 2026): done** (9 crack shapes, 2 loads, mesh check). One open point: the bending difference for deep
-cracks (Section 5).
+**Status (5 Dec 2026): done** (9 crack shapes, 2 loads, mesh check, and a second check against the original NASA
+3D finite-element results, Section 4.4).
 
 **In one sentence:** I modelled a half-elliptical surface crack in a 20 mm steel plate in Abaqus and compared the stress
 intensity factor K at every point of the crack front with the Newman–Raju (1981) equation, the formula behind the
 surface-crack solutions in BS 7910 and API 579. Under tension Abaqus agrees within about ±5 % (deepest point of the
 deepest cracks −3 to −8 %); under bending it agrees for shallow cracks, but for deep cracks Abaqus is up to 16 % (of the
-peak K) higher in the middle of the front.
+peak K) higher in the middle of the front. A second check against the original NASA finite-element results (the data
+the formula was fitted to) shows that this gap belongs to one shape, the long, deep crack ($a/c$ = 0.2, $a/t$ = 0.8),
+under both loads; for the other shapes Abaqus and NASA agree within 0.3–3.5 %.
 
 ![K along the crack front, tension](figures/chart_sc_tension.png)
 
@@ -96,15 +98,51 @@ K in MPa·√mm (divide by 31.6 for MPa·√m). NR = Newman–Raju.
   (saw-tooth), because the front curves strongly there compared with the element size. Even the fine mesh shows a small
   ripple (about ±3 %) there.
 
+### 4.4 Second check: the original NASA finite-element results
+
+The Newman–Raju equation was fitted to 3D finite-element results that Newman and Raju published in NASA Technical
+Paper 1578 (1979). Its Table I gives $F = K/(S\sqrt{\pi a/Q})$ at 9 points along the front, for tension and bending,
+for a plate with **the same proportions as here** ($c/b$ = 0.2, $c/h$ = 0.2, $\nu$ = 0.3). Four of the nine crack shapes
+of this case are in that table. I typed the values in from the report (`nasa_tp1578_table1.csv`) and checked them
+against the page image; the NASA report is a US Government work and free to use.
+
+![Abaqus against the NASA finite-element results](figures/chart_sc_nasa_fe.png)
+
+Largest difference between the 7 inner points of the front, as % of the peak K (the two end points are left out
+because K at the free surface is not well defined in any model):
+
+| Crack | Load | Abaqus − NASA FE | Newman–Raju equation − NASA FE |
+|---|---|---:|---:|
+| a/c 0.2, a/t 0.2 | tension | 1.7 % | 4.4 % |
+| a/c 0.2, a/t 0.2 | bending | 3.5 % | 4.3 % |
+| a/c 1.0, a/t 0.2 | tension | 0.3 % | 1.2 % |
+| a/c 1.0, a/t 0.2 | bending | 0.4 % | 2.5 % |
+| a/c 1.0, a/t 0.8 | tension | 1.3 % | 2.1 % |
+| a/c 1.0, a/t 0.8 | bending | 2.5 % | 3.7 % |
+| **a/c 0.2, a/t 0.8** | **tension** | **+7.3 %** | 6.2 % |
+| **a/c 0.2, a/t 0.8** | **bending** | **+12.9 %** | 5.8 % |
+
+- For three of the four shapes, Abaqus is closer to the NASA finite-element results than the equation is.
+- For the long, deep crack, Abaqus is **higher** than the NASA results in the middle of the front, under **tension
+  and bending** alike (by up to 7 % and 13 % of the peak K). So the bending gap in Section 4.2 is not a weakness of the
+  bending part of the formula alone: about 6 points of it are the fit of the equation, and the rest is a difference
+  between the two finite-element models for this one shape.
+- Which of the two models is closer to the truth for this shape cannot be decided from these two sources alone. Two
+  facts point to the NASA model: it had only 4 300–4 800 degrees of freedom (the computers of 1979), and the report
+  itself says that published solutions for exactly this shape differed by 50–100 % at the time. This model has about
+  300 000 degrees of freedom and gives the same values on the normal and the fine mesh. A third, modern solution for this
+  shape (for example the tabulated 3D results behind API 579, Annex 9B) would settle it.
+
 ## 5. What it means
 
 1. **The scripted 3D crack model works**: under tension it reproduces Newman–Raju within the formula's own accuracy
    (about ±5 %) for most cracks.
 2. **Deep cracks under tension:** at the deepest point Newman–Raju gives 3–8 % more than Abaqus, so it is conservative.
-3. **Deep cracks under bending** are the weak spot of the formula in this comparison: up to 16 % (of the peak K) less
-   than Abaqus in the middle of the front, at the edge of the formula's range ($a/t$ = 0.8). Open point: compare with a
-   second, independent solution (for example the tabulated 3D results used in BS 7910 / API 579) before drawing a
-   firm conclusion.
+3. **Long, deep cracks** ($a/c$ = 0.2, $a/t$ = 0.8, the edge of the formula's range) are the one place where the
+   results disagree: Abaqus is up to 16 % (of the peak K) above the formula under bending. The check against the
+   original NASA finite-element results (Section 4.4) shows that this is a difference between the two 3D models for this
+   one shape, under tension and bending alike, and not a bending problem; for the other shapes Abaqus agrees with the
+   NASA results within 0.3–3.5 %. For an assessment of a long, deep crack I would not rely on the formula alone.
 4. **Long cracks need a fine mesh** near the surface; a mesh check on the hardest shape is essential.
 
 ## 6. Checks
@@ -130,6 +168,8 @@ K in MPa·√mm (divide by 31.6 for MPa·√m). NR = Newman–Raju.
 | `surface_crack_study.py` | writes the mesh and the input files, runs Abaqus, reads J and K, compares with Newman–Raju (`abaqus python surface_crack_study.py`) |
 | `run_L14_TEST.bat`, `run_L14_ALL.bat` | one quick test run / all runs (skips finished runs) |
 | `make_L14_charts.py` | the three charts (normal Python 3 with matplotlib) |
+| `compare_nasa_tp1578.py` | second check against the NASA TP-1578 Table I results; writes `results_crack3d/nasa_tp1578_comparison.csv` and `figures/chart_sc_nasa_fe.png` |
+| `nasa_tp1578_table1.csv` | the NASA Table I values used (4 crack shapes × tension and bending, typed in from the report) |
 | `results_crack3d/front_results.csv` | J, K and Newman–Raju at every front point of every run |
 | `results_crack3d/summary.csv` | one line per run |
 | `figures/` | the charts |
@@ -145,5 +185,7 @@ the case, ran every analysis on my laptop and checked the results.
 
 1. J.C. Newman Jr., I.S. Raju (1981). *An empirical stress-intensity factor equation for the surface crack.*
    Engineering Fracture Mechanics 15(1–2), 185–192.
-2. BS 7910:2019, *Guide to methods for assessing the acceptability of flaws in metallic structures* (Annex M).
-3. API 579-1/ASME FFS-1, *Fitness-For-Service* (Annex 9B).
+2. J.C. Newman Jr., I.S. Raju (1979). *Analyses of surface cracks in finite plates under tension or bending loads.*
+   NASA Technical Paper 1578 (Table I). https://ntrs.nasa.gov/citations/19800005257
+3. BS 7910:2019, *Guide to methods for assessing the acceptability of flaws in metallic structures* (Annex M).
+4. API 579-1/ASME FFS-1, *Fitness-For-Service* (Annex 9B).
