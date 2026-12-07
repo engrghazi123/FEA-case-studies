@@ -35,13 +35,15 @@ written with Python. Every case follows the same steps:
 
 | # | Case | What is checked | Result |
 |---|------|-----------------|--------|
+| 10b | [Case 10 axial tubes in LS-DYNA](Case10b_Tube_Axial_LSDYNA/) | The 15 axially compressed tubes of Case 10 (D/t 80–240, perfect and with weld dents) with a second solver, against Abaqus and EN 1993-1-6:2007 | Peak force within −0.1 % to +1.1 % of Abaqus for all 15 tubes; class C dent at D/t 80 again exactly at the code value |
 | 12 | [Axial crushing of square steel tubes](Case12_Tube_Crush/) | Peak and mean crushing force vs. 6 published tests (Park, Cho & Kim 2022); corner rounding and cold-formed corner strength | Mean force 6–17 % below the tests with the realistic model; the simple model matched better partly because errors cancel |
 | 12b | [Tube crushing with a top trigger](Case12b_Tube_Crush_Trigger/) | Where the folds start, compared with the test photos | Folds now start at the top as in the tests, peak force within 4 %; mean force still 6–21 % low |
+| 12c | [Tube crushing: steel curve after the tensile strength](Case12c_Tube_Crush_SteelCurve/) | Steel that keeps hardening at large strains instead of a flat curve (4 of the 6 tubes) | Mean force changes by only −0.2 % to +1.0 %: the steel curve is not the cause of the 6–18 % gap to the tests |
 | 13 | [Ship impact on a 10 m monopile](Case13_Monopile_Dent/) | Dent depth vs. the DNV-RP-C204 denting curve; tube length; the real IEA 15 MW monopile | Short tube within about 15 % of DNV; a long free tube dents up to 2 times deeper; real monopile −8 % to +7 % for 11–25 MJ |
+| 13b | [Mesh check of the monopile dent](Case13b_Dent_MeshCheck/) | Case 13 dent with elements of half and a quarter of the size | The 11 MJ dent changes by only 0.2–0.3 %; the finest mesh shows an inward snap just beyond the design dent (open point) |
 | 13c | [Ship impact: strain-rate effect](Case13c_Impact_StrainRate/) | Same impact with Cowper–Symonds strain-rate hardening | Dent only 2–4 % smaller: the results without it are slightly on the safe side |
-
-Coming next: tube crushing with a steel curve that keeps hardening after the tensile strength (12c) and a mesh check of
-the monopile dent (13b).
+| 17 | [Ship impact with a bow that can crumple](Case17_Monopile_DeformableBow/) | Rigid, strong and soft steel bow against the IEA 15 MW monopile, 11 and 24.75 MJ (shared-energy design, DNV-RP-C204) | A soft bow takes 47–69 % of the energy and caps the force at about 10–11 MN: the dent is 25 % (11 MJ) to 49 % (24.75 MJ) smaller; a strong bow acts as a rigid one |
+| 18 | [Dropped object on a brace tube](Case18_Brace_DroppedObject/) | Container bottom and pipe dropped on a 1 m tube (D/t 40 and 80) vs. the DNV-RP-C204 denting curve | Tube 4 D long: dent within −12 % to +6 % of DNV in all 12 runs; a 12 D tube dents 9–29 % deeper |
 
 ## How the cases are run
 

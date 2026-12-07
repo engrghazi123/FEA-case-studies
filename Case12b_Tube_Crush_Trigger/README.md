@@ -49,6 +49,8 @@ All 6 tubes after 295 mm:
    start does not explain the low mean force. What is left: the steel curve after the tensile strength (the model's
    curve is built only from the yield strength, tensile strength and uniform elongation; the folds strain the steel far
    beyond that), the real corner radius and the weld seam. US4, the thickest tube, stays the furthest off.
+   **Follow-up (7 Dec):** [Case 12c](../Case12c_Tube_Crush_SteelCurve/) tested the steel curve: it changes the mean
+   force by at most 1 %, so it is not the cause either.
 
 ## Checks
 

@@ -1,0 +1,6 @@
+job,bow,energy_MJ,DNV_dent_mm,case13_rigid_plate_dent_mm,dent_max_mm,time_dent_max_s,dent_end_mm,bow_crush_max_mm,bow_crush_end_mm,peak_force_MN,ship_stops_s,IE_monopile_MJ,IE_bow_MJ,IE_tower_MJ,bow_share_pct,monopile_share_pct,energy_balance_end,HG_over_IE_end,added_mass_t,dent_vs_DNV,dent_vs_case13
+BOW_RIGID_11MJ,RIGID,11.0,937.0,1006.0,1460,1.201,1342,0,0,13.6,1.149,10.94,0.0,0.007,0.0,99.9,1.0,0.0003,0.0,1.56,1.45
+BOW_SOFT_11MJ,SOFT,11.0,937.0,1006.0,1091,0.678,997,514,514,10.4,1.476,5.74,5.03,0.01,46.7,53.3,0.9999,0.0115,3.19,1.16,1.08
+BOW_STRONG_11MJ,STRONG,11.0,937.0,1006.0,1457,1.201,1340,1,0,13.6,1.153,10.91,0.03,0.007,0.3,99.6,0.9999,0.0004,5.18,1.55,1.45
+BOW_SOFT_25MJ,SOFT,24.75,1620.0,1486.0,1164,0.526,1080,2599,2599,10.9,2.0,7.15,16.05,0.007,69.2,30.8,0.9999,0.0142,3.23,0.72,0.78
+BOW_STRONG_25MJ,STRONG,24.75,1620.0,1486.0,2271,1.208,2077,3,0,20.7,1.194,24.45,0.14,0.017,0.6,99.4,1.017,0.0021,5.19,1.4,1.53

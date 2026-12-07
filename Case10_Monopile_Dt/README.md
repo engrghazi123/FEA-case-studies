@@ -230,6 +230,9 @@ value and stops if it differs from the run file).
   which may be one reason why the code and Abaqus agree so well here.
 - The mesh check of section 7 was done in bending only; its ±3 % is assumed to hold here too.
 
+**Second solver (7 Dec):** the same 15 axial tubes were run again in LS-DYNA in
+[Case 10b](../Case10b_Tube_Axial_LSDYNA/): the peak force agrees with Abaqus within −0.1 % to +1.1 % for every tube.
+
 ## 9. Files
 
 | File | What it does |
