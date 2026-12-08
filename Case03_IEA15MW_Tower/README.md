@@ -278,7 +278,22 @@ with the door (339 399 elements), Riks, 2 cores on the server:
 
 - With class A dents a bare door costs 3.2 % of the buckling strength, and the frame gives all of it back.
 - With class C dents the door makes no difference (0.0 % with a frame, +0.2 % without): the large weld dents control
-  the strength, not the door. (Where exactly the tower buckles in these runs was not checked in pictures.)
+  the strength, not the door.
+- **Where the tower buckles** (pictures made on 8 Dec from the result files, class A, end of each run):
+  - **Bare door:** the collapse goes right through the door. The wall folds on both sides of the opening, at the
+    door height (largest plastic strain about 3.5 m above the base, at the door edge).
+  - **Door with frame:** the door area stays clean (almost no plastic strain). The plastic strain starts higher up,
+    at about 78 m (the last saved step of this run is increment 40, just before the peak at increment 44). The class C
+    run with the frame, saved well past its peak, also has its largest plastic strain at about 78 m. That is why the
+    strength with a frame is the same as without a door.
+  - With class C dents the bare door again has its largest plastic strain at the door edge at the end of the run,
+    but the peak load is the same as without a door: the weld dents decide the peak.
+
+| Bare door, class A (end of run, deformation × 3) | Door with frame, class A (just before the peak, deformation × 10) |
+|---|---|
+| ![Bare door collapse](figures/pic_C03_door_A_end.png) | ![Door with frame](figures/pic_C03_doorframe_A_end.png) |
+
+  *Plastic strain (PEEQ, 0–0.02), lower part of the tower seen from the door side.*
 - The pass/fail answer is set by the dent class, not by the door: class A passes, class C fails, door or no door.
 - The class C runs reached their peak at increment 33-34 and then followed the collapse until the solver stopped
   (door with frame) or the watcher stopped the run 15 % below the peak (bare door). Both are normal after the peak.

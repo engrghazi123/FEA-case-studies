@@ -123,10 +123,22 @@ value is a true maximum. All numbers are in `results_dt/dt_summary.csv`.
 - **Short tube with rigid ends** (L = 2D). Checked in section 7: a tube twice as long is up to 8 % weaker.
 - **Mesh.** The mesh follows the rule that matched the 8-MW benchmark in Case 02. Checked in section 7: a 1.5 × finer
   mesh changes the peak by 0.2–0.3 % at D/t 160 and by −1.2 % (perfect) / +3.2 % (class A) at D/t 240.
-- **The perfect tube at D/t 240** (0.820) is almost the same as at D/t 200 (0.826). The peaks of both runs happen at the
-  same end rotation (6.9 mrad). Section 7 shows the same with the longer tube and the finer mesh (0.80–0.83): a
-  property of perfect tubes in this range. The perfect-tube results are the least certain ones (the long D/t 240 run
-  stopped before a drop twice). The dented tubes, which are the design-relevant ones, follow a smooth trend.
+- **The perfect tube at D/t 240** (0.820) is almost the same as at D/t 200 (0.826). The pictures below (made on 8 Dec
+  from the result files) show why: at D/t 240 the perfect tube does **not** buckle in the middle. Its wrinkles form
+  **at the two ends**, about 0.7 m from the rigid end plates (largest plastic strain at 19.3 m of the 20 m tube). The
+  rigid ends stop the tube from going oval there, and this disturbance is enough to start the wrinkle in the thin
+  D/t 240 wall. At D/t 200 (and 160) the wrinkle forms in the middle (10.0 m and 11.3 m), as it should.
+  So the **perfect D/t 240 value is set by the end condition of the model**, not by the tube, and it should be read as
+  a lower bound of the perfect-tube strength. The **dented tubes are not affected**: with a class C dent the wrinkle
+  forms at the dent in the middle (10.0 m) at D/t 200 and 240. These are the design-relevant results.
+
+| Perfect tube, D/t 200 | Perfect tube, D/t 240 | Class C dent, D/t 240 |
+|---|---|---|
+| ![D/t 200 perfect](figures/pic_C10_DT200_perfect_after_peak.png) | ![D/t 240 perfect](figures/pic_C10_DT240_perfect_after_peak.png) | ![D/t 240 class C](figures/pic_C10_DT240_classC_after_peak.png) |
+| wrinkle in the middle | wrinkles at both rigid ends | wrinkle at the dent (middle) |
+
+  *Plastic strain (PEEQ, 0–0.02) on the compressed side, saved step just after the peak (increment 30 for the perfect
+  tubes, 20 for class C), deformation × 5. Made with `make_pictures_buckles.py` (Abaqus/CAE without the window).*
 - **Only the 2007 code.** The second-generation EN 1993-1-6 has separate rules for bending. I did not check them in
   this case; that is a good next step.
 - After the peak, Riks can follow the curve backwards (snap-back), which is the hook at the end of the dented curves in
@@ -182,9 +194,9 @@ All four runs passed their peak (the moment fell 5–23 % after it).
    the thinnest tube with a class A dent changes more (+3.2 %).
 5. **Class A dents cost little and their numbers scatter:** 3–13 % depending on D/t, length and mesh, with no clear
    trend. Read them as "about 3–13 %"; the class C numbers are the robust ones.
-6. **Perfect tubes at D/t 200–240** reach about 0.80–0.83 $M_{pl}$ with both lengths and both meshes. This is a
-   property of the perfect tube in this range, not a mesh or length effect; the dent, not the wall thickness, then
-   decides the strength.
+6. **Perfect tubes at D/t 200–240** reach about 0.80–0.83 $M_{pl}$ with both lengths and both meshes. It is not a mesh
+   effect. The pictures in section 6 (8 Dec) show that at D/t 240 the perfect short tube wrinkles next to the rigid
+   ends, so this value is limited by the end condition; with a dent, the dent decides the strength.
 
 ## 8. Axial compression (S8, 2 Dec)
 
