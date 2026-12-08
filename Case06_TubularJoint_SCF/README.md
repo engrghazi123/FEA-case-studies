@@ -128,6 +128,16 @@ again as **solids with the weld**:
 
 ![Shell against solid](figures/chart_tjoint_shell_vs_solid.png)
 
+| Solid model with the weld, J2 (quarter model shown mirrored) | Close-up at the brace saddle |
+|---|---|
+| ![J2 solid model](figures/pic_C06_J2_whole_maxp.png) | ![J2 saddle](figures/pic_C06_J2_saddle_maxp.png) |
+
+*Brace pulled with 100 MPa nominal stress; largest principal stress (MPa, colour scale 0–1000, values above 1000 in
+red). The highest value, about 1500–1600 MPa, is in the weld at the brace saddle (1502 MPa at the element points,
+1601 MPa after averaging to the nodes). This local peak is higher than the hot-spot stress: the hot-spot method reads
+the stress a little away from the weld and extends it back to the weld toe, which gives SCF 10.1 at the brace saddle
+(about 1010 MPa).*
+
 | Joint | Chord saddle | Chord crown | Brace saddle | Brace crown | Weld leg at the saddle | Elements (quarter) |
 |---|---|---|---|---|---|---|
 | J1 (β 0.4) | 0.77 | 0.88 | 1.36 | 0.95 | 13.1 mm | 114 834 |
