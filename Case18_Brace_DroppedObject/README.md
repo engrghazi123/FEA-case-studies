@@ -83,6 +83,16 @@ it for a **brace-size tube** and for **two object shapes**.
 
 ![Force against dent](figures/chart_S19_force_dent.png)
 
+**What the dent looks like** (LS-DYNA, tube D/t 80, 0.2 MJ, at the output frame nearest to the deepest dent; the
+quarter model is mirrored to the whole tube; colour = plastic strain; the object is see-through blue):
+
+| Container bottom (box): dent 175 mm | Falling pipe: dent 226 mm |
+|---|---|
+| ![Box](figures/pic_S19_DT80_box_0p2MJ.png) | ![Pipe](figures/pic_S19_DT80_pipe_0p2MJ.png) |
+
+The box flattens the top of the tube over its whole width; the pipe makes a narrow, deeper dent across the tube. Both
+spread plastic strain in an X shape towards the fixed ends.
+
 ## 4. Checks
 
 | Check | Result |
@@ -116,6 +126,7 @@ it for a **brace-size tube** and for **two object shapes**.
 | `collect_S19_results.bat`, `collect_S19_d3plot.bat` | copy only the result files from the server |
 | `post/post_S19.py` | reads the `binout` files; writes `results_S19/S19_results.csv` and one history file per run |
 | `post/make_S19_charts.py` | draws the two charts in `figures/` |
+| `post/make_S19_pictures.py`, `post/dyna_pics.py` | pictures straight from the `d3plot` files (lasso-python + pyvista, no LS-PrePost); colour = plastic strain |
 
 ```
 python post/post_S19.py

@@ -67,6 +67,10 @@ reaches its tensile strength.
    gives only nominal sizes), the weld seam, and how the test mean force was taken (the paper does not give the crush
    length). These need data from the test tubes, not another model change, so this series stops here.
 
+![US1 and US4 after 235 mm](figures/pic_S17_folds_S16_vs_S17.png)
+*Tubes US1 and US4 after 235 mm of crushing: flat steel curve after the tensile strength (Case 12b) next to the curve
+that keeps hardening (Case 12c). The folds are the same; only the colours (plastic strain, 0 to 0.5) differ a little.*
+
 ## Checks
 
 | Check | Result |
@@ -85,6 +89,7 @@ reaches its tensile strength.
 | `collect_S17_results.bat`, `collect_S17_d3plot.bat` | copy only the result files from the server |
 | `post/post_S17.py` | mean and peak forces from the `binout` files (also reads the Case 12b runs) -> `results_S17/S17_results.csv` |
 | `post/make_S17_charts.py` | draws `figures/chart_S17_force_crush.png` |
+| `post/make_S17_pictures.py`, `post/dyna_pics.py` | pictures straight from the `d3plot` files (lasso-python + pyvista, no LS-PrePost); colour = plastic strain |
 
 ```
 python post/post_S17.py

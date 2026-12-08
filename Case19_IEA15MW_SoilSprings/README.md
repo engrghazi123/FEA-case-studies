@@ -62,6 +62,14 @@ foundations.
    stiffness is 3.4 times larger.
 4. **The water changes the frequency by 0.1 % (clamped) and 0.6 % (p-y)**, even as an upper bound. In the first
    bending mode the bottom of the structure hardly moves; the heavy rotor and nacelle at the top dominate.
+![First mode shape along the tower and monopile](figures/chart_S20_mode_shapes.png)
+
+**The mode shape shows why** (chart above, read from the Abaqus results): with the seabed springs of the report the
+monopile hardly moves at the seabed (0.01 % of the tower-top movement) – it behaves like a clamp. With the p-y springs
+the pile moves 0.8–1.3 % of the top movement at the seabed and bends in the soil down to about 20–30 m below the
+seabed; at the sea surface it moves about twice as much as with the seabed springs. This extra flexibility at the
+bottom is what lowers the frequency.
+
 5. **The shell model and the beam check agree within 0.4–1.7 %.** The shell model is always a little lower,
    probably because the thin shell cross-sections can ovalize a little, which a beam cannot.
 
@@ -96,12 +104,16 @@ foundations.
 | `beam_soil_check.py` | the beam check → `results_soil/beam_frequencies.csv` |
 | `data/` | tower and monopile geometry of the IEA 15 MW turbine |
 | `run_S20_TEST.bat`, `run_S20_A.bat`, `run_S20_B.bat`, `run_S20_ALL.bat` | run the jobs on Windows (2 chains × 4 cores) |
-| `post/make_S20_charts.py` | draws the chart in `figures/` |
+| `post/make_S20_charts.py` | draws the frequency chart in `figures/` |
+| `read_mode_shapes.py`, `run_mode_shapes_S20.bat` | read mode 1 along one line of nodes from the `.odb` files → `results_soil/mode1_shape_<job>.csv` (no new analysis) |
+| `post/make_S20_mode_chart.py` | draws the mode shape chart in `figures/` |
 
 ```
 abaqus python iea15mw_soil_frequency.py
 python beam_soil_check.py
 python post/make_S20_charts.py
+abaqus python read_mode_shapes.py
+python post/make_S20_mode_chart.py
 ```
 
 ## 8. What AI did and what I did

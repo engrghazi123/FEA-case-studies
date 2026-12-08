@@ -61,6 +61,16 @@ the same quantity as in Abaqus.
 
 ![Load against end shortening](figures/chart_S22_curves.png)
 
+**What the collapse looks like** (Abaqus, end of the run, bow towards the stiffeners, deformation × 3, colour =
+plastic strain PEEQ, largest value through the thickness):
+
+![P1 after collapse](figures/pic_S22_P1_BS_after_peeq.png)
+*P1 (T stiffeners): one buckle across all three stiffeners at the same place along the span; the webs fold sideways
+and the plate yields around each fold (largest plastic strain 0.116).*
+
+![P3 after collapse](figures/pic_S22_P3_BS_after_peeq.png)
+*P3 (flat bars): the same kind of buckle; the flat bars bend sideways with less yielding (largest plastic strain 0.045).*
+
 **What this shows:**
 
 1. **DNV and Abaqus agree within 8 %.** The DNV curves are a little on the unsafe side for these panels: the weaker
@@ -105,6 +115,7 @@ the same quantity as in Abaqus.
 | `dnv_panel_check.py` | the DNV-CG-0128 App. E hand check → `results_panel/dnv_check.csv` |
 | `run_S22_TEST.bat`, `run_S22_A.bat`, `run_S22_B.bat`, `run_S22_ALL.bat` | run the jobs on Windows (2 chains × 2 cores) |
 | `post/make_S22_charts.py` | draws the two charts in `figures/` |
+| `make_pictures.py`, `run_pictures_S22.bat` | Abaqus/CAE without the window: pictures of the panels at the peak and after collapse from the `.odb` files (no new analysis) |
 
 ```
 abaqus python stiffened_panel.py

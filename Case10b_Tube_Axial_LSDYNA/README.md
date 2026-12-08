@@ -82,6 +82,15 @@ These are the Case 10 numbers within 0.01 (Abaqus: class C 1.00 → 1.13, class 
 4. For D/t 80 the force after the peak (beyond about 40 mm) is 5–10 % lower in LS-DYNA than in Abaqus. The peak is not
    affected; I did not study this part further.
 
+**What the tubes look like at the end of the push (70 mm)** (LS-DYNA; colour = plastic strain, largest value through
+the thickness, 0 to 0.05):
+
+![D/t 160 at the end](figures/pic_S11_DT160_end.png)
+![D/t 240 at the end](figures/pic_S11_DT240_end.png)
+*Top: D/t 160. Bottom: D/t 240. Perfect tube, class A dent, class C dent. The perfect tubes buckle in a ring next to
+an end ring (at the top for D/t 160, at the bottom for D/t 240); the tubes with a weld dent buckle at the dent, at
+mid-length.*
+
 ## 5. Checks
 
 | Check | Result |
@@ -111,6 +120,7 @@ These are the Case 10 numbers within 0.01 (Abaqus: class C 1.00 → 1.13, class 
 | `abaqus_case10/` | the Case 10 Abaqus results (axial peak table, code summary and force–shortening curves) |
 | `post/post_S11.py` | reads the `binout` files; writes `results_S11/S11_results.csv` and one curve per run |
 | `post/make_S11_charts.py` | draws the two charts in `figures/` |
+| `post/make_S11_pictures.py`, `post/dyna_pics.py` | pictures straight from the `d3plot` files (lasso-python + pyvista, no LS-PrePost); colour = plastic strain |
 
 ```
 python post/post_S11.py

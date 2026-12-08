@@ -58,6 +58,10 @@ of the normal mesh.
 
 So the Case 13 conclusions (a short tube is close to DNV, a long tube dents much deeper) do not depend on the mesh.
 
+![Finest mesh at 11 MJ](figures/pic_S14_M4_11MJ.png)
+*Finest mesh (elements h/4), D/t 160, at the output frame nearest to 11 MJ (11.4 MJ, dent 747 mm); quarter model
+mirrored to the whole tube; colour = plastic strain; the rigid plate is see-through blue.*
+
 ## 4. The snap of the finest mesh
 
 With h / 4 the force falls suddenly from about 32 MN to 11 MN at a dent of about 0.09 D (time 0.43–0.51 s). In the same
@@ -96,6 +100,7 @@ Nothing in these runs. The snap of the h / 4 run is an open point (Section 4), n
 | `run_S14_A.bat`, `run_S14_B.bat`, `run_S14_ALL.bat`, `run_one.bat`, `find_lsdyna.bat` | run the jobs on Windows (12 cores per job) |
 | `post/post_S14.py` | reads the `binout` files and writes `results_S14/S14_mesh_check.csv` |
 | `post/make_S14_charts.py` | draws `figures/chart_S14_force_dent.png` (needs the Case 13 `binout` files for the normal mesh) |
+| `post/make_S14_pictures.py`, `post/dyna_pics.py` | pictures straight from the `d3plot` files (lasso-python + pyvista, no LS-PrePost); colour = plastic strain |
 
 ```
 python post/post_S14.py

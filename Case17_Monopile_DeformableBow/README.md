@@ -73,6 +73,17 @@ S355 perfectly plastic, seabed fixed, a stiff flange, tower beams and the rotor-
 (11 MJ: 1460 against 1091 mm, rigid against soft). For a real design, the bow force must come from the real ship, not
 from my simplified bow.
 
+**What the impact looks like** (LS-DYNA, the monopile ±12 m around the impact height; colour = plastic strain, largest
+value through the thickness; rigid parts see-through blue):
+
+| Rigid bow, 11 MJ: deepest dent 1460 mm | Soft bow, 11 MJ: deepest dent 1091 mm |
+|---|---|
+| ![Rigid bow](figures/pic_S18_rigid_11MJ.png) | ![Soft bow](figures/pic_S18_soft_11MJ.png) |
+
+![Soft bow, 24.75 MJ](figures/pic_S18_soft_25MJ.png)
+*Soft bow, 24.75 MJ, at the end of the impact: the bow has crumpled by 2.6 m and taken 69 % of the energy; the
+monopile keeps a dent of 1.08 m.*
+
 ## 4. Checks
 
 | Check | Result |
@@ -107,6 +118,7 @@ from my simplified bow.
 | `collect_S18_results.bat`, `collect_S18_d3plot.bat` | copy only the result files from the server |
 | `post/post_S18.py` | reads the `binout` files; writes `results_S18/S18_results.csv` and one history file per run |
 | `post/make_S18_charts.py` | draws the two charts in `figures/` |
+| `post/make_S18_pictures.py`, `post/dyna_pics.py` | pictures straight from the `d3plot` files (lasso-python + pyvista, no LS-PrePost); colour = plastic strain |
 
 ```
 python post/post_S18.py
