@@ -1,0 +1,23 @@
+# IEA Wind 15 MW reference turbine - monopile above the seabed (water depth 30 m), from IEAWindTask37/IEA-15-240-RWT,
+# WT_Ontology/IEA-15-240-RWT.yaml (components: monopile). Embedded part below z = -30 m is not modelled (clamped at the seabed,
+# as in the OpenFAST SubDyn model of the monopile version). Transition piece mass 100 t at z = 15 m. Outfitting factor 1.07.
+z_m,outer_diameter_m,wall_thickness_mm
+-30.000,10.000,55.341
+-29.999,10.000,55.341
+-25.000,10.000,55.341
+-24.999,10.000,53.449
+-20.000,10.000,53.449
+-19.999,10.000,51.509
+-15.000,10.000,51.509
+-14.999,10.000,49.527
+-10.000,10.000,49.527
+-9.999,10.000,47.517
+-5.000,10.000,47.517
+-4.999,10.000,45.517
+0.000,10.000,45.517
+0.001,10.000,43.527
+5.000,10.000,43.527
+5.001,10.000,42.242
+10.000,10.000,42.242
+10.001,10.000,41.058
+15.000,10.000,41.058

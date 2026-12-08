@@ -1,0 +1,3 @@
+job,foundation,phi_deg,water,shells,f1_Hz,f2_Hz,f1_vs_report_pct
+SOIL_CLAMP_WATER,CLAMP,,yes,161008,0.1790,0.1808,5.31
+SOIL_PY38_WATER,PY,38,yes,190008,0.1598,0.1610,-5.99

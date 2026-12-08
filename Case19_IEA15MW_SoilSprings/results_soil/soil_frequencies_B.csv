@@ -1,0 +1,4 @@
+job,foundation,phi_deg,water,shells,f1_Hz,f2_Hz,f1_vs_report_pct
+SOIL_PY35,PY,35,no,190008,0.1580,0.1592,-7.07
+SOIL_PY38,PY,38,no,190008,0.1607,0.1619,-5.47
+SOIL_PY40,PY,40,no,190008,0.1618,0.1630,-4.85
