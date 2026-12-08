@@ -13,7 +13,7 @@ axial load, chord ends fixed).
 - in-plane bending, chord crown: **1.00** (0.73–1.33);
 - out-of-plane bending, chord saddle: **0.80** (0.63–1.03) – here the equation gives more than the FE.
 
-The brace side comes out much too high in a shell model (2.0–2.8 × the equations). A **solid model with the weld**
+The brace side comes out much too high in a shell model (2.0–2.7 × the equations on average, 1.3–3.1 for single values). A **solid model with the weld**
 (Section 7) brings the brace crown to **0.93–0.95** (J1, J2) and the brace saddle from 2.6–2.8 down to **1.36–2.10**.
 
 ![FE against Efthymiou](figures/chart_tjoint_scf_vs_efthymiou.png)
@@ -108,7 +108,7 @@ For out-of-plane bending, J2 and J8 were run again in the same way: the chord sa
 4. **Out-of-plane bending, chord saddle: the FE gives about 20 % less than the equation** (0.80 on average; mesh
    checked). The equations are curve fits meant for design; for these joints the out-of-plane equation is on the
    safe side. The largest gap (0.63) is for the widest brace (β = 0.8, γ = 12).
-5. **Brace side: the shell model is not good enough.** The FE values are 1.4–3.1 × the equations (about 1.3–1.6 × on average with
+5. **Brace side: the shell model is not good enough.** The FE values are 1.3–3.1 × the equations (about 1.3–1.6 × on average with
    the toe on the chord's outer surface). In a shell model the brace is joined to the middle of the chord wall and
    there is no weld to spread the load, so the stress at the brace side of the junction is overestimated.
    For the brace side, a solid model with the weld is the right tool (Section 7).

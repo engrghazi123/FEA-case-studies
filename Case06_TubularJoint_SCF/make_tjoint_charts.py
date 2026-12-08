@@ -69,7 +69,11 @@ pts = sorted((float(x['s_mm']), float(x['s1_outer_MPa'])) for x in csv.DictReade
              if x['joint'] == j and x['line'] == 'chord_saddle')
 xs = np.array([p[0] for p in pts]); ys = np.array([p[1] for p in pts]) / 100.0
 def val(s):
-    w = 12.0; m = np.abs(xs - s) <= w
+    # same read-out rule as hotspot.py (value_at), so the chart gives the same SCF as the tables
+    w = max(0.5 * (xs[1:] - xs[:-1]).mean() * 3.0, 1.0) if len(xs) > 3 else 5.0
+    m = np.abs(xs - s) <= w
+    while m.sum() < 3 and w < 200:
+        w *= 1.5; m = np.abs(xs - s) <= w
     c = np.polyfit(xs[m], ys[m], 1); return np.polyval(c, s)
 sa, sb = val(a), val(b); hsv = sa + (sa - sb) * a / (b - a)
 fig, ax = plt.subplots(figsize=(9, 5.6))
