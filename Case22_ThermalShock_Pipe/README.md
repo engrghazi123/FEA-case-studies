@@ -10,6 +10,13 @@ in the cooling – the **time step**, not the mesh, was the problem.
 
 ![Stress at the inside surface against time](figures/chart_S21_inside_stress.png)
 
+![Temperature and hoop stress in the pipe wall after 10 s and 50 s](figures/pic_C22_rings_temperature_hoop.png)
+
+*Run SHOCK_N60, the axisymmetric model shown as a full ring. After 10 s only a thin layer at the inside has cooled;
+it wants to shrink, the hot wall behind it holds it, and the hoop stress at the inside is 722 MPa (tension), with
+up to 254 MPa compression further out. After 50 s the cold layer is thicker and the inside hoop stress has dropped
+to 364 MPa.*
+
 ---
 
 ## 1. Why this problem

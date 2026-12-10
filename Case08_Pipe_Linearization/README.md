@@ -10,6 +10,13 @@
 
 ![The split](figures/chart_pipe_linearization.png)
 
+![Hoop stress with 1 and with 16 elements through the wall](figures/pic_C08_hoop_1el_vs_16el.png)
+
+*Hoop stress (MPa) for b/a = 1.5 (a 100 mm, b 150 mm, p 100 MPa), the axisymmetric model shown as a 270° ring.
+One 4-node element gives 200 MPa everywhere: that is exactly the membrane value $p\,a/t$, but there is no change
+through the wall, so the bending part is missed. 16 eight-node elements give 260.1 MPa inside and 160 MPa outside,
+as Lamé.*
+
 ---
 
 ## 1. The exact answer (Lamé)
