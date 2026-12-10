@@ -133,8 +133,8 @@ fig.text(0.05, 0.175, 'Numbers after the bars: peak stress / mean stress at the 
          'so the peak at the bare door edge is not yet mesh-independent.'
          % (nominal, red, 100 * (S['DOOR_LA_fine'] / S['DOOR_LA'] - 1)), fontsize=13, color=INK2, linespacing=1.45)
 fig.text(0.05, 0.065, 'Door and frame are ASSUMED (the IEA reference design has no door). Linear analysis only:\n'
-         'stresses above yield mean local yielding in reality. The buckling (GMNIA) runs with the door are\n'
-         'built but not run yet.', fontsize=12, color=INK2, linespacing=1.45)
+         'stresses above yield mean local yielding in reality. Buckling (GMNIA, spread wind, class A weld dents):\n'
+         'bare door -3.2 %, door with a frame 0.0 % compared with no door.', fontsize=12, color=INK2, linespacing=1.45)
 fig.savefig(os.path.join(out, 'chart_iea_door.png'))
 plt.close(fig)
 
