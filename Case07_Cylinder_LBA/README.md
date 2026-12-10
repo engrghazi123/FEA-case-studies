@@ -6,6 +6,14 @@
 
 ![Mode cluster](figures/chart_cyl_mode_cluster.png)
 
+| Mode 1: checkerboard buckle, 1252.3 MPa | Mode 13: ring-shaped buckle, 1271.4 MPa (1.0003 × classical) |
+|---|---|
+| ![Mode 1](figures/pic_C07_rt100_SS_mode01_checkerboard.png) | ![Mode 13](figures/pic_C07_rt100_SS_mode13_ring.png) |
+
+*r/t = 100, simply supported ends. Red = outward, blue = inward; a buckling shape has no real size, so the shape is
+enlarged. Two completely different buckles only 1.5 % apart in load: this is why real cylinders are so sensitive to
+small dents.*
+
 ---
 
 ## 1. The textbook answer

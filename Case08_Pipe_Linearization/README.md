@@ -45,7 +45,7 @@ The code limits are checked with the von Mises stress of the membrane part ($P_m
 | Line | at mid-height; nodal stresses averaged between the elements, then integrated exactly along the line (quadratic per element for CAX8, linear for CAX4) |
 
 **Checks before the runs:**
-- A second solver (CalculiX) gave the inner-wall radial movement within 0.005 % of the exact value, so loads and supports are right.
+- A second solver (CalculiX) gave the inner-wall radial movement within 0.01 % of the exact value (0.12666 vs 0.12667 mm, 0.0053 %), so loads and supports are right.
 - The split code was fed the exact Lamé stresses: membrane 200.000 (exact 200.000), bending 48.391 (exact 48.391) MPa.
 
 ## 4. Results

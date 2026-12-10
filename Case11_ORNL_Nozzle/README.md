@@ -18,6 +18,16 @@ cleanest data sets for this question: **does my model give the stresses that wer
 
 ![chart](figures/chart_ornl2_crotch.png)
 
+| Shell model, internal pressure 60 psi | Close-up of the junction |
+|---|---|
+| ![Whole model](figures/pic_C11_whole_mises.png) | ![Junction](figures/pic_C11_junction_mises.png) |
+
+*Von Mises stress in psi (colour scale 0–12 000 psi, largest value through the wall), half model shown mirrored. Away
+from the junction the stress is about 3000 psi, as the hand value $p R_m / t$ = 2970 psi. The highest value
+(26 464 psi, about 8.9 × nominal, at the crotch) sits on the line where the two shell mid-surfaces meet; a shell model
+has no weld or fillet there, so this peak depends on the mesh. The comparison with the strain gauges, a little away from
+that line, is the result of this case.*
+
 ## 1. The test (ORNL-5021, Model 2)
 
 | Item | Value (inches, as in the report) |

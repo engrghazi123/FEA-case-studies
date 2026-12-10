@@ -1,6 +1,6 @@
 # Case 09: Creep of a thick P91 steam pipe, checked against the textbook
 
-**Short version:** a P91 steam pipe at 650 °C under constant pressure. At first the highest hoop stress is at the **inside** of the wall. As the steel creeps, the stress moves to the **outside**: after about 3 000 hours the inner stress has dropped from 39.9 to 22.9 MPa and the outer stress has risen from 23.3 to 35.5 MPa. The final (steady-state) stresses from Abaqus match the textbook solution within **0.04 %**. There is also one point in the wall, the **skeleton point**, where the stress hardly depends on the creep law at all.
+**Short version:** a P91 steam pipe at 650 °C under constant pressure. At first the highest hoop stress is at the **inside** of the wall. As the steel creeps, the stress moves to the **outside**: after about 3 000 hours the inner stress has dropped from 39.9 to 23.0 MPa and the outer stress has risen from 23.3 to 35.0 MPa (final steady state 22.9 and 35.5 MPa). The final (steady-state) stresses from Abaqus match the textbook solution within **0.04 %**. There is also one point in the wall, the **skeleton point**, where the stress hardly depends on the creep law at all.
 
 ![Stress moves through the wall](figures/chart_creep_redistribution.png)
 
@@ -47,7 +47,7 @@ For $n = 1$ this is exactly the elastic (Lamé) solution.
 
 (Errors as % of the mean hoop stress $p\,a/t$ = 29.79 MPa. Stresses in MPa.)
 
-A second solver (CalculiX) gave the same steady state within 0.01 MPa.
+A second solver (CalculiX 2.21, same mesh and creep law) gave the same steady state: its hoop stresses are within 0.006 MPa of the closed form at every integration point, for n = 1, 3 and 8.462. Input files, check script and results: [`calculix_check/`](calculix_check/) (`calculix_vs_closed_form.csv`).
 
 ### 4.2 How the stress moves (P91)
 

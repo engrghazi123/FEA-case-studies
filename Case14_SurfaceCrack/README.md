@@ -13,6 +13,15 @@ under both loads; for the other shapes Abaqus and NASA agree within 0.3–3.5 %.
 
 ![K along the crack front, tension](figures/chart_sc_tension.png)
 
+| Crack plane with the mesh (a/c 0.5, a/t 0.5, tension) | Crack opened (movement × 300, mirrored to the full crack) |
+|---|---|
+| ![Crack plane mesh](figures/pic_C14_crackplane_mesh_maxp.png) | ![Crack opened](figures/pic_C14_crack_open_x300_maxp.png) |
+
+*Largest principal stress (MPa, colour scale 0–400 for 100 MPa remote tension). Left: the crack face (dark blue, no
+stress) and the rings of small elements around the crack front, with the stress peak right on the front. At a crack
+tip the stress is in theory infinite, so the peak value in the picture (about 1100–1500 MPa) depends on the mesh and
+means nothing on its own; the result is K along the front, compared below with Newman–Raju and the NASA FE results.*
+
 ---
 
 ## 1. Why this problem

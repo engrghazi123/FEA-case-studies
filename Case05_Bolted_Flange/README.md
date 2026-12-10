@@ -10,6 +10,15 @@ At the highest load, Z = 1500 kN, the FE bolt force is **19 % lower**.
 
 ![Load transfer function](figures/chart_flange_ltf.png)
 
+| Perfect flange, wall pulled (Z = 1500 kN) | 2 mm gap open at the shell side, same load |
+|---|---|
+| ![Flange under tension](figures/pic_C05_tension_flange_mises.png) | ![Flange with a 2 mm gap](figures/pic_C05_gap_out_2mm_flange_mises.png) |
+
+*Von Mises stress (MPa, colour scale 0–400), movement enlarged 30 times. Under tension the flanges open on the shell
+side and stay pressed together at the inner edge (prying): the flange pivots about that edge, so the bolt is pulled and
+bent. The bolt (a beam in the model, inside the flange) is red because its stress is above the scale: 929 MPa at the
+highest load (pull + bending), 518 MPa from the preload alone (1680 kN / 3217 mm² = 522 MPa by hand).*
+
 ## 1. Model
 
 One bolt segment (360°/140) of an L-flange is modelled in Abaqus/Standard.

@@ -10,6 +10,15 @@ side for every case here, and it follows the Abaqus trends with patch length and
 
 ![Burst pressure, Abaqus vs DNV-RP-F101](figures/chart_bp_vs_dnv.png)
 
+| Patch 50 % of the wall, 200 mm long: burst at 22.25 MPa | Patch 75 % of the wall, 200 mm long: burst at 15.19 MPa |
+|---|---|
+| ![d/t 0.5](figures/pic_C15_D50_L200_patch_peak_peeq.png) | ![d/t 0.75](figures/pic_C15_D75_L200_patch_peak_peeq.png) |
+
+*Plastic strain (PEEQ, colour scale 0–0.10) at the burst pressure (the peak of the pressure curve), quarter model shown
+mirrored. With the 50 % patch the thin wall under the patch yields in two bands along its long edges; with the 75 %
+patch almost the whole floor yields. The highest values sit at the sharp corners of the model patch (a real corrosion
+pit is rounded), so they are local; the burst comes from the whole thin ligament yielding.*
+
 ---
 
 ## 1. Why this problem
