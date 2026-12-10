@@ -54,6 +54,13 @@ Optional extras after the mesh study:
 
 ![Convergence of the stress concentration factor](results/case01_convergence.png)
 
+![Stress along the load around the hole, mesh with 32 elements on the quarter hole](figures/pic_C01_hole_mesh_s22.png)
+
+*Stress along the load (S22, MPa), quarter model mirrored to the full hole, mesh with 32 elements on the quarter hole.
+The highest stress is at the sides of the hole, across the load; above and below the hole the stress is close to zero.
+The colours use the values inside the elements (up to 309.5 MPa, 0.2 mm from the edge); the $K_t$ in the table uses
+the value at the hole edge (315.2 MPa).*
+
 | Elements on quarter hole | Elements in model | $K_{t,\text{net}}$ (FE) | Difference to finest mesh |
 |---:|---:|---:|---:|
 | 4  | 24   | 2.562 | +1.60 % |

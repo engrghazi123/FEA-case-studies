@@ -66,6 +66,13 @@ $G_{12}$ = 7.17 GPa, ply thickness 0.125 mm, 8 plies (1 mm).
 
 ![Kt per laminate](figures/chart_oh_kt.png)
 
+![Stress around the hole for four plates](figures/pic_C16_hole_four_plates_s11.png)
+
+*Stress along the load (S11) around the hole, same colour scale (0–700 MPa) for all four plates, normal mesh.
+Steel and the quasi-isotropic laminate look the same (both $K_t$ = 3.01). With the fibres along the load the high
+stress sits in a very thin band at the hole edge ($K_t$ 6.68 on this mesh, 6.76 on the fine mesh in the table). For
+[45/−45]2s the highest hoop stress is at 56° from the load direction, not at the side of the hole.*
+
 | Plate | Abaqus $K_t$ | Lekhnitskii $K_t$ | Difference | Largest difference along the hole (% of $K_t$) |
 |---|---:|---:|---:|---:|
 | steel (check) | 3.010 | 3.000 | +0.32 % | 0.3 |
