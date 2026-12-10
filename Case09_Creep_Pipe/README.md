@@ -47,7 +47,7 @@ For $n = 1$ this is exactly the elastic (Lamé) solution.
 
 (Errors as % of the mean hoop stress $p\,a/t$ = 29.79 MPa. Stresses in MPa.)
 
-A second solver (CalculiX 2.21, same mesh and creep law) gave the same steady state: its hoop stresses are within 0.006 MPa of the closed form at every integration point, for n = 1, 3 and 8.462. Input files, check script and results: [`calculix_check/`](calculix_check/) (`calculix_vs_closed_form.csv`).
+A second solver (CalculiX 2.21, same creep law and loads, a coarser mesh of 10 elements through the wall) gave the same steady state: its hoop stresses are within 0.006 MPa of the closed form at every integration point, for n = 1, 3 and 8.462. Input files, check script and results: [`calculix_check/`](calculix_check/) (`calculix_vs_closed_form.csv`).
 
 ### 4.2 How the stress moves (P91)
 

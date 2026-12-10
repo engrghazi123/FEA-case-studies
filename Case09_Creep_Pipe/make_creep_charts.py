@@ -60,7 +60,7 @@ fig.text(0.04, 0.917, 'Creep shifts it from the inside to the outside.', fontsiz
 fig.text(0.04, 0.85, 'P91 steam pipe at 650 °C (outer diameter 355.6 mm, wall 63.5 mm, 16.55 MPa, closed ends).\n'
          'Abaqus, axisymmetric, Norton creep law. Hoop stress through the wall at different times.', fontsize=14,
          color=INK2)
-fig.text(0.04, 0.035, 'After about 3 000 hours the stresses stop changing (steady state). The final values match the\n'
+fig.text(0.04, 0.035, 'By about 10 000 hours the stresses stop changing (steady state). The final values match the\n'
          'textbook steady-state solution within 0.01 % of p a/t. Creep data: Hyde et al. (2014); pipe: Zhao et al. (2016).',
          fontsize=12.5, color=INK2)
 fig.savefig(os.path.join(OUT, 'chart_creep_redistribution.png'))
