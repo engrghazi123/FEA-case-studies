@@ -63,3 +63,6 @@ run_log*.txt
 collect_*.bat
 _archive/
 _to_server/
+
+# CalculiX check inputs are small and part of the report
+!Case09_Creep_Pipe/calculix_check/*.inp
