@@ -88,7 +88,7 @@ for _ in range(80):
 rs = 0.5 * (lo + hi)
 ss = closed(rs, 8.462)
 ax.plot(rs, ss, 'o', ms=22, mfc='none', mec=RED, mew=2.5, zorder=4)
-ax.annotate('Skeleton point: r = %.1f mm (%.0f %% into the wall)\nhoop stress about %.1f MPa for EVERY n'
+ax.annotate('Skeleton point: r = %.1f mm (%.0f %% into the wall)\nhoop stress about %.1f MPa for all n tried'
             % (rs, 100 * (rs - A_IN) / (B_OUT - A_IN), ss), (rs, ss), xytext=(118, 20.5), fontsize=14, color=RED,
             fontweight='bold', arrowprops=dict(arrowstyle='-', color=RED, lw=1.2))
 ax.text(118, 41.0, 'Lines: textbook steady-state solution\nDots: Abaqus at 100 000 h', fontsize=14, color=INK2)
@@ -98,11 +98,11 @@ ax.set_xlabel('Radius r (mm)', fontsize=15)
 ax.set_ylabel('Steady-state hoop stress (MPa)', fontsize=15)
 ax.grid(axis='y', color=GRID, lw=1); ax.set_axisbelow(True)
 fig.text(0.04, 0.955, 'Abaqus vs the textbook creep solution:', fontsize=25, fontweight='bold', color=INK)
-fig.text(0.04, 0.917, 'all within 0.04 % - and one point never moves.', fontsize=25, fontweight='bold', color=BLUE)
+fig.text(0.04, 0.917, 'within 0.04 %; one point barely depends on n.', fontsize=25, fontweight='bold', color=BLUE)
 fig.text(0.04, 0.85, 'Same pipe, Norton creep  ε̇ = A σ$^n$.  n = 1, 3, 5 are what-if materials (same creep rate as P91\n'
          'at 30 MPa); n = 8.46 is P91 at 650 °C. Steady-state hoop stress through the wall.', fontsize=14, color=INK2)
-fig.text(0.04, 0.035, 'Engineers use the skeleton-point stress as a representative stress in creep life checks, because it\n'
-         'hardly depends on the creep exponent n - the material constant that is hardest to know exactly.',
+fig.text(0.04, 0.035, 'The skeleton-point stress is used as a representative stress in some creep assessments, because it\n'
+         'hardly depends on the creep exponent n, which is often uncertain.',
          fontsize=12.5, color=INK2)
 fig.savefig(os.path.join(OUT, 'chart_creep_vs_closed_form.png'))
 plt.close(fig)
