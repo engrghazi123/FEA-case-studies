@@ -6,6 +6,12 @@
 
 ![FE vs closed form](figures/chart_creep_vs_closed_form.png)
 
+![Hoop stress in the pipe wall at the start and after 100 000 h](figures/pic_C09_hoop_start_vs_100000h.png)
+
+*Hoop stress (MPa) from the Abaqus run CREEP_P91, the axisymmetric model shown as a full ring, same colour scale.
+At the start (elastic) the highest stress is at the inside (39.9 MPa); after 100 000 h it is at the outside
+(35.5 MPa), and the inside has dropped to 22.9 MPa.*
+
 ---
 
 ## 1. The problem

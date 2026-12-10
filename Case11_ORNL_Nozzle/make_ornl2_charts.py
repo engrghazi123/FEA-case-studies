@@ -133,7 +133,7 @@ axs[1].annotate('model %.1f' % N(pkr, 'FE_TRANS'), xy=(180, N(pkr, 'FE_TRANS')),
                 fontsize=12.5, fontweight='bold', color=BLUE, va='center',
                 arrowprops=dict(arrowstyle='-', color=BLUE, lw=1))
 fig.text(0.04, 0.955, 'My model agrees with the 1975 analysis,', fontsize=23, fontweight='bold', color=INK)
-fig.text(0.04, 0.918, 'and both miss the measured peak.', fontsize=23, fontweight='bold', color=BLUE)
+fig.text(0.04, 0.918, 'and both stay below the measured peak.', fontsize=23, fontweight='bold', color=BLUE)
 fig.text(0.04, 0.835, 'Nozzle on a cylinder (d/D = 1, D/t = 100), internal pressure 60 psi. Dots: strain gauges\n'
          '(ORNL-5021, 1975). Lines: Abaqus shell model. Peak at 180 deg: test %.1f, my model %.1f,\n'
          'ORNL\'s 1975 shell model about 6.2 (read from their Fig. 12).'

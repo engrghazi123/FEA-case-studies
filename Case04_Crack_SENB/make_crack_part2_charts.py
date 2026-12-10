@@ -102,7 +102,7 @@ fig.text(0.04, 0.917, 'Most of the life is spent while the crack is small.', fon
 fig.text(0.04, 0.845, 'Same bar, load cycle 10 \u2192 20 kN (R = 0.5), S355 in air, toughness 100 MPa\u221am.\n'
          'Crack growth law: BS 7910 two-stage mean curve. \u2716 = crack reaches the failure line.',
          fontsize=14, color=INK2)
-fig.text(0.04, 0.035, 'The handbook K is up to 2.7 %% too high for short cracks. Because the life is spent mostly at\n'
+fig.text(0.04, 0.035, 'The handbook K is up to 2.7 %% higher than the Abaqus K for short cracks. Because the life is spent mostly at\n'
          'short cracks, this makes the predicted life %.1f %% shorter (on the safe side for fatigue).\n'
          'The toughness hardly changes the life (50 \u2192 150 MPa\u221am: %.2f \u2192 %.2f million cycles).'
          % (100 * (n_fe - n_as) / n_fe, lives[(50.0, 'FE')][1] / 1e6, lives[(150.0, 'FE')][1] / 1e6),
