@@ -1,0 +1,3 @@
+job,ring,imperfection_shape,imperfection_mm,LBA_p1_MPa,GMNIA_collapse_MPa,peak_clear,increments
+RC_FLAT_180x20_OVAL20,FLAT_180x20,OVAL,20.0,nan,1.7330,yes,39
+RC_TEE_300_OVAL20,TEE_300,OVAL,20.0,nan,1.7260,no,38

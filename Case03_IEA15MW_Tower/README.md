@@ -15,8 +15,9 @@ along the tower, a dent at the welds and a door opening change the buckling stre
   (−5.3 % and +1.4 % for class A, −3.4 % for class C).
 - **Mesh and dent direction change the answer by less than 1 %.**
 - **First natural frequency:** 0.179 Hz for tower + monopile clamped at the seabed (NREL report: 0.170 Hz).
-- **Door opening:** the peak stress at a bare door is 2.8 times the stress without a door, and an assumed door
-  frame lowers it by 24 %. In the buckling check (spread wind, class A dent at every weld) the bare door lowers the
+- **Door opening:** the peak stress at a bare door is about 3 times the stress without a door (3.04 with the finest
+  mesh; it still rises a little with mesh refinement), and an assumed door frame lowers it by about a quarter
+  (24-26 % on the same mesh). In the buckling check (spread wind, class A dent at every weld) the bare door lowers the
   strength by 3.2 % (still passes); with the frame the strength is the same as without a door. With class C dents the
   door, with or without a frame, gives the same strength as no door (fails, like the tower without a door).
 
@@ -255,13 +256,21 @@ Linear analysis (LA) at the characteristic load, spread wind, mesh 0.75 with sma
 |---|---:|---:|---:|
 | No door | 294 096 | 156.7 MPa | 1.11 |
 | Door, no frame | 313 529 | 395.9 MPa | 2.79 |
-| Door, no frame, finer mesh at the edge | 385 321 | 415.6 MPa | 2.93 |
+| Door, no frame, edge elements 20 mm | 385 321 | 415.6 MPa | 2.93 |
+| Door, no frame, edge elements 10 mm (L21, 14 Dec) | 646 951 | 430.7 MPa | 3.04 |
 | Door with a frame | 313 529 + 170 beams | 300.3 MPa | 2.12 |
+| Door with a frame, edge elements 20 mm (L21, 14 Dec) | 385 321 + 334 beams | 307.2 MPa | 2.17 |
 
 ![A door frame takes about a quarter off the peak stress](figures/chart_iea_door.png)
 
-- The frame lowers the peak stress by **24 %**.
-- The finer mesh raises the bare-door peak by 5 %, so this peak is **not yet mesh-independent**.
+- The frame lowers the peak stress by **24 %** (40 mm edge elements) and **26 %** (20 mm), each time compared on the
+  same mesh. This result does not depend on the mesh.
+- Mesh study of the bare door (14 Dec): each halving of the edge elements raises the peak, first by 5.0 % (40 → 20 mm)
+  and then by 3.6 % (20 → 10 mm). The rise gets smaller but has not stopped, so the peak stress concentration at the
+  bare door is **about 3** (3.04 with 10 mm elements) and **may still be a few percent higher**. The highest stress
+  sits where the straight side meets the round top of the door (about y = 4.2 m), where the edge curvature changes
+  suddenly. For a fatigue check one would use the hot-spot method (stresses read at fixed distances from the edge)
+  rather than this single peak value.
 - A linear analysis gives stresses above yield (345 MPa); in reality the steel yields locally at the door edge.
 
 **Buckling with the door (GMNIA).** Same tower, spread wind, a weld dent at every girth weld (as in step 6), mesh 0.75
@@ -330,7 +339,7 @@ with the door (339 399 elements), Riks, 2 cores on the server:
 | 4 | `iea15mw_step4_frequency.py` | natural frequencies, tower and tower + monopile | `results_step4/frequencies.csv` |
 | 5 | `iea15mw_step5_video.py` | re-runs with more frames; LBA spread wind on the finest mesh | `results_step5/` |
 | 6 | `iea15mw_step6_weld.py` | weld dents, 6 GMNIA runs | `results_step6/` (incl. `step6_buckle_location.csv`) |
-| 7 | `iea15mw_step7_door.py` | door with and without a frame: LA, and GMNIA with class A and class C weld dents | `results_step7_LA/`, `results_step7/`, `results_step7_C/` |
+| 7 | `iea15mw_step7_door.py` | door with and without a frame: LA (with the mesh study: `IEA_STAGE=LA`, jobs `DOOR_LA_fine4`, `DOORFR_LA_fine`; table `results_step7_LA/door_la_mesh_study.csv`), and GMNIA with class A and class C weld dents | `results_step7_LA/`, `results_step7/`, `results_step7_C/` |
 | charts | `make_iea_charts.py`, `make_load_shape_chart.py`, `make_freq_chart.py`, `make_iea_step3_6_7_charts.py` | charts in `figures/` from the result tables (Python + matplotlib) | `figures/` |
 | pictures | `make_iea_pictures_v4.py`, `make_iea_freq_pictures.py` | stress frames and mode shapes from the `.odb` files (`abaqus python`); the pictures and the video in `figures/` are made from these frames | `figures/` |
 

@@ -84,6 +84,10 @@ STEP1_DIR = 'results_step1'
 STEP1_LBA = ['LBA2_m%03d_sub.odb' % int(round(MESH_FACTOR * 100)), 'LBA2_m%03d.odb' % int(round(MESH_FACTOR * 100))]
 LOAD_MODE = os.environ.get('IEA_LOAD', 'DIST').strip().upper()
 STAGE = os.environ.get('IEA_STAGE', 'RUN').strip().upper()
+# L21 (14 Dec 2026): GEOM_LA = build + mesh the LA (linear) models only, no run (TEST)
+LA_MODE = STAGE in ('LA', 'GEOM_LA')
+if STAGE == 'GEOM_LA':
+    STAGE = 'GEOM'
 DOOR_W, DOOR_H, DOOR_YC = 1300.0, 2600.0, 3500.0      # mm (assumed)
 DOOR_FR_DEPTH, DOOR_FR_T = 300.0, 80.0                 # mm, radial depth x thickness of the frame (assumed)
 DOOR_H_EL = 40.0                                       # mm, element size on the door edge   # POINT = step 2 load, DIST = spread wind
@@ -105,9 +109,11 @@ RUNS = [                                            # all with IEA_LOAD=DIST (sp
     ('DOORFR_W_ALL_C_DIST', 'GMNIA', +1, 'C', 'W_ALL'),
     ('DOOR_W_ALL_A_DIST_fine', 'GMNIA', +1, 'A', 'W_ALL'),  # MESH CHECK: section S01 elements half as big (door edge 20 mm)
 ]
-if STAGE == 'LA':      # L6 (laptop): LINEAR stress around the door, perfect tower, characteristic load (LPF = 1)
+if LA_MODE:      # L6 (laptop): LINEAR stress around the door, perfect tower, characteristic load (LPF = 1)
     RUNS = [('NODOOR_LA', 'LA', 0, '-', ''), ('DOOR_LA', 'LA', 0, '-', ''), ('DOORFR_LA', 'LA', 0, '-', ''),
-            ('DOOR_LA_fine', 'LA', 0, '-', '')]
+            ('DOOR_LA_fine', 'LA', 0, '-', ''),
+            ('DOOR_LA_fine4', 'LA', 0, '-', ''),      # L21: door edge 10 mm (4 x finer than 40 mm)
+            ('DOORFR_LA_fine', 'LA', 0, '-', '')]     # L21: frame with the door edge 20 mm
 # ---- Parallel runs: a .bat file can choose a part of RUNS, the cores and a name for its own files ----
 #   IEA_RUNS = comma-separated job names (empty = all), IEA_CPUS = cores per job, IEA_PART = file-name tag
 _sel = [x.strip() for x in os.environ.get('IEA_RUNS', '').split(',') if x.strip()]
@@ -518,7 +524,7 @@ def build_model(name, mesh_factor):
 
     # --- Mesh ---
     n_circ, n_mer = mesh_numbers(mesh_factor)
-    fine = 2.0 if name.endswith('_fine') else 1.0     # mesh check: S01 (door section) twice as fine
+    fine = 2.0 if name.endswith('_fine') else (4.0 if name.endswith('_fine4') else 1.0)   # mesh check: S01 finer (L21: _fine4)
     techniques = {}
     for (nm, z0, z1, d0, d1, t) in SECTIONS:
         reg = p.sets[nm].faces

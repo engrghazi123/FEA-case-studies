@@ -100,14 +100,16 @@ fig.text(0.05, 0.035, 'Simplified load cases from published maxima (NREL/TP-5000
 fig.savefig(os.path.join(out, 'chart_iea_weld_depressions.png'))
 plt.close(fig)
 
-# ---------------- Chart 2: door opening (step 7, linear) ----------------
-log = open(os.path.join(root, 'results_step7_LA', 'run_log_la.txt')).read()
-S = {k: float(v) for k, v in re.findall(r'(\w+_LA\w*): linear run OK .*?Mises max ([\d.]+) MPa', log, re.S)}
-nominal = float(re.search(r'NODOOR_LA: .*?mean ([\d.]+) MPa', log, re.S).group(1))
+# ---------------- Chart 2: door opening (step 7, linear; mesh study L6 + L21) ----------------
+D = {r['job']: r for r in csv.DictReader(open(os.path.join(root, 'results_step7_LA', 'door_la_mesh_study.csv')))}
+S = {k: float(r['mises_max_MPa']) for k, r in D.items()}
+nominal = float(D['NODOOR_LA']['mean_no_door_MPa'])
 rows = [('No door', S['NODOOR_LA'], GREY),
-        ('Door, no frame', S['DOOR_LA'], RED),
-        ('Door, no frame,\nfiner mesh at the edge', S['DOOR_LA_fine'], '#f39a9a'),
-        ('Door with a frame\n(300 x 80 mm flat bar)', S['DOORFR_LA'], BLUE)]
+        ('Door, no frame\nedge elements 40 mm', S['DOOR_LA'], RED),
+        ('Door, no frame\n20 mm', S['DOOR_LA_fine'], '#f06e6e'),
+        ('Door, no frame\n10 mm', S['DOOR_LA_fine4'], '#f39a9a'),
+        ('Door with a frame\n40 mm', S['DOORFR_LA'], BLUE),
+        ('Door with a frame\n20 mm', S['DOORFR_LA_fine'], LBLUE)]
 fig = plt.figure(figsize=(10.8, 13.5), dpi=100)
 title(fig, 'A door frame takes about a quarter', 'off the peak stress at the door',
       'IEA 15 MW tower, door 1.3 m x 2.6 m at 3.5 m above the tower base, on the compressed side.\n'
@@ -122,16 +124,19 @@ ax.set_yticks(y)
 ax.set_yticklabels([r[0] for r in rows], fontsize=14, color=INK2)
 ax.tick_params(axis='y', length=0)
 ax.axvline(345, color=RED, lw=1.5, ls=(0, (6, 4)), zorder=0)
-ax.text(347, 3.45, 'yield 345 MPa', fontsize=13, color=RED)
-ax.set_xlim(0, 500)
+ax.text(347, len(rows) - 0.55, 'yield 345 MPa', fontsize=13, color=RED)
+ax.set_xlim(0, 520)
 ax.set_xlabel('Highest von Mises stress at the door (MPa)', fontsize=15, color=INK)
 ax.grid(axis='x', color=GRID, zorder=0)
 ax.set_axisbelow(True)
-red = 100 * (1 - S['DOORFR_LA'] / S['DOOR_LA'])
+red40 = 100 * (1 - S['DOORFR_LA'] / S['DOOR_LA'])
+red20 = 100 * (1 - S['DOORFR_LA_fine'] / S['DOOR_LA_fine'])
+red = red20
 fig.text(0.05, 0.175, 'Numbers after the bars: peak stress / mean stress at the same place without a door (%.1f MPa).\n'
-         'The frame lowers the peak by %.0f %%. The finer mesh raises the open-door peak by %.0f %%,\n'
-         'so the peak at the bare door edge is not yet mesh-independent.'
-         % (nominal, red, 100 * (S['DOOR_LA_fine'] / S['DOOR_LA'] - 1)), fontsize=13, color=INK2, linespacing=1.45)
+         'Same mesh, the frame lowers the peak by %.0f %% (40 mm) and %.0f %% (20 mm). Halving the edge elements\n'
+         'raises the bare-door peak by %.1f %% and then %.1f %%: it is still creeping up (SCF about 3).'
+         % (nominal, red40, red20, 100 * (S['DOOR_LA_fine'] / S['DOOR_LA'] - 1),
+            100 * (S['DOOR_LA_fine4'] / S['DOOR_LA_fine'] - 1)), fontsize=13, color=INK2, linespacing=1.45)
 fig.text(0.05, 0.065, 'Door and frame are ASSUMED (the IEA reference design has no door). Linear analysis only:\n'
          'stresses above yield mean local yielding in reality. Buckling (GMNIA, spread wind, class A weld dents):\n'
          'bare door -3.2 %, door with a frame 0.0 % compared with no door.', fontsize=12, color=INK2, linespacing=1.45)

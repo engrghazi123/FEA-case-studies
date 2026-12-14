@@ -1,0 +1,3 @@
+job,ring,imperfection_shape,imperfection_mm,LBA_p1_MPa,GMNIA_collapse_MPa,peak_clear,increments
+RC_TEE_300,TEE_300,LBA,20.0,1.8954,1.0500,yes,80
+RC_TEE_300_A5,TEE_300,LBA,5.0,1.8954,1.1490,yes,80

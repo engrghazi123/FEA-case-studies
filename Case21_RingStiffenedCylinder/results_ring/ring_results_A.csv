@@ -1,0 +1,4 @@
+job,ring,imperfection_mm,LBA_p1_MPa,GMNIA_collapse_MPa,peak_clear,increments
+RC_FLAT_180x20,FLAT_180x20,20.0,1.8182,0.7876,yes,80
+RC_TEE_300,TEE_300,20.0,1.8543,0.8200,yes,80
+RC_TEE_300_A10,TEE_300,10.0,1.8543,0.8728,yes,48

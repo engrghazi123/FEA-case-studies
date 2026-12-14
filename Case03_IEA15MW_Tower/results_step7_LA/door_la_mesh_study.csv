@@ -1,0 +1,7 @@
+job,model,door_edge_element_mm,shell_elements,mises_max_MPa,mean_no_door_MPa,scf,task
+NODOOR_LA,no door,-,294096,156.7,141.7,1.11,L6
+DOOR_LA,door no frame,40,313529,395.9,141.7,2.79,L6
+DOOR_LA_fine,door no frame,20,385321,415.6,141.7,2.93,L6
+DOOR_LA_fine4,door no frame,10,646951,430.7,141.7,3.04,L21 (14 Dec 2026)
+DOORFR_LA,door with frame,40,313529,300.3,141.7,2.12,L6
+DOORFR_LA_fine,door with frame,20,385321,307.2,141.7,2.17,L21 (14 Dec 2026)

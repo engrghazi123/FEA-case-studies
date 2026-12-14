@@ -78,6 +78,24 @@ Why I do not trust it yet:
 The way to decide is the same h / 4 run with fully integrated shells (ELFORM 16, no hourglass modes). This does not
 change the design result: the 11 MJ dent (0.073 D) comes **before** the snap in every mesh.
 
+**Follow-up S14b (8 Dec, ELFORM 16 = fully integrated shells, no hourglass modes):**
+
+| Run | Dent at 11 MJ | Force at 0.05 D | Force at 0.10 D | Force at 0.15 D | Force at 0.20 D | Hourglass / internal energy |
+|---|---:|---:|---:|---:|---:|---:|
+| Case 13 (h, ELFORM 2) | 731 mm | 18.9 MN | 39.5 MN | 55.2 MN | 72.5 MN | – |
+| h / 2, ELFORM 2 (S14) | 733 mm | 18.6 MN | 39.1 MN | 56.3 MN | 49.8 MN | 0.1 % |
+| **h / 2, ELFORM 16 (S14b)** | **720 mm** | 19.1 MN | 40.1 MN | 55.9 MN | 56.1 MN | 0 |
+| h / 4, ELFORM 2 (S14) | 733 mm | 18.4 MN | 14.3 MN | 7.7 MN | 10.9 MN | 8 % |
+| h / 4, ELFORM 16 (S14b) | not reached | 19.0 MN | – | – | – | 0 |
+
+- **h / 2 with ELFORM 16** gives the design dent within 1.5 % of Case 13 (720 against 731 mm), with no hourglass
+  energy at all. The design result does not depend on the element formulation.
+- **h / 4 with ELFORM 16 did not finish:** the server's MPI connection broke at t = 0.28 s, when the dent was 572 mm
+  (0.057 D), before the design dent and before the snap (0.09 D). Up to there it follows the other meshes (19.0 MN at
+  0.05 D). So the snap of the h / 4 ELFORM 2 run is **still an open point**; it would need the h / 4 ELFORM 16 run to
+  be restarted (about 9.5 h on 12 cores).
+- Results: `results_S14/S14b_EF16_check.csv` (`post/post_S14b.py`).
+
 ## 5. Checks
 
 | Check | Result |
