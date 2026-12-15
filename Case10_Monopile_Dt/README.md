@@ -1,4 +1,4 @@
-# Case 10 – Monopile-like tube in bending and axial compression: what happens when D/t grows?
+# Case 10 – Monopile tubes, D/t 80–240: bending and axial buckling strength with weld dents (EN 1993-1-6)
 
 **Question (from a LinkedIn comment on the tower post).** The comment said that design codes cover D/t up to about 120,
 practice uses about 130–150 for monopiles, and the IEA 15 MW reference monopile goes to about 180–240. How does the bending strength

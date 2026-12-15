@@ -1,4 +1,4 @@
-# Case 13b – Mesh check of the monopile dent (LS-DYNA)
+# Case 13b – Ship impact on a monopile in LS-DYNA: mesh convergence of the dent
 
 **Status (7 Dec 2026): done.** 4 runs on the server (S14), post-processing and chart on the laptop.
 

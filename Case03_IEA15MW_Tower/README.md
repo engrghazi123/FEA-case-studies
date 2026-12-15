@@ -1,4 +1,4 @@
-# Case 03 – Shell buckling of the IEA 15 MW reference wind turbine tower
+# Case 03 – IEA 15 MW wind turbine tower: shell buckling (EN 1993-1-6), door opening and weld fatigue (DNV-RP-C203)
 
 **In one sentence:** I used the method that I had checked against the 8-MW benchmark (Case 02, all load factors within
 0.35 %) on the public IEA 15 MW reference tower, and asked: how much do the code dent, the way the load is spread
@@ -15,6 +15,10 @@ along the tower, a dent at the welds and a door opening change the buckling stre
   (−5.3 % and +1.4 % for class A, −3.4 % for class C).
 - **Mesh and dent direction change the answer by less than 1 %.**
 - **First natural frequency:** 0.179 Hz for tower + monopile clamped at the seabed (NREL report: 0.170 Hz).
+- **Fatigue (step 8):** at the tower base the door, not a girth weld, limits the fatigue life. With the wind on the
+  door side, the door with a frame can take only 59 % of the moment range of the worst girth weld (5–14 times shorter
+  life at the same load). The frame lowers the peak stress by 32 %, but its weld is a weaker detail than a cut edge, so
+  in fatigue the framed and the bare door end up close (83 against 76 MNm allowed at 10⁷ cycles).
 - **Door opening:** the peak stress at a bare door is about 3 times the stress without a door (3.04 with the finest
   mesh; it still rises a little with mesh refinement), and an assumed door frame lowers it by about a quarter
   (24-26 % on the same mesh). In the buckling check (spread wind, class A dent at every weld) the bare door lowers the
@@ -307,6 +311,81 @@ with the door (339 399 elements), Riks, 2 cores on the server:
 - The class C runs reached their peak at increment 33-34 and then followed the collapse until the solver stopped
   (door with frame) or the watcher stopped the run 15 % below the peak (bare door). Both are normal after the peak.
 
+## 10b. Step 8 – fatigue of the door and the girth welds (DNV-RP-C203, L22, 15 Dec 2026)
+
+**Question:** at the tower base, which detail limits the fatigue life: the door (with or without a frame) or a girth
+weld? No fatigue load set for the IEA 15 MW tower is assumed. Instead, for each detail the result is the largest
+**damage-equivalent base-moment range at 10⁷ cycles** that it can carry (constant amplitude, fatigue design factor 1).
+
+**Model:** the step 7 / L21 model, linear, with the **bending load only** (thrust at the top + spread wind, 415 MNm at
+the base, no self-weight and no rotor weight: they are constant and do not change the stress range). In a linear
+model, stress range = stress × (moment range / 415 MNm). 7 runs on the laptop (4 cores, about 40 minutes in total):
+no door, bare door and door with a frame with 20 mm and 10 mm edge elements, and the two 10 mm models with the wind
+turned by 90°. The script writes node stresses around the door; the fatigue check is plain Python.
+
+**Checks:** base reaction 415.0 MNm in every run (+0.00 %); axial stress without a door at the door height 130.71 MPa
+against 130.70 MPa from beam theory $M/(\pi r^2 t)$; at the girth welds the FE stress is within 2 % of beam theory
+(5 % at the cylinder–cone joint at 41 m, where the larger value is used). Halving the door-edge elements from 20 to
+10 mm changes the bare-door edge stress by 3.0 % and the frame hot-spot stress by less than 0.1 %.
+For the bare door, the stress along the straight sides is 2.45 × the nominal stress, close to the flat-plate value
+of about 2.4 read from DNV-RP-C203 Fig. 3-2 (b/a = 0.5, r/b = 0.5); the peak of 2.97 × nominal sits where the
+straight side meets the round end, where the edge curvature changes suddenly.
+
+**DNV-RP-C203 rules used** (formulas read from the pages of the 2014 edition, DNVGL-RP-0005:2014-06):
+
+| Detail | Stress | S-N curve (Table 2-1) |
+|---|---|---|
+| Bare door: flame-cut edge, no weld | stress at the edge from the FE model (includes the door SCF), Table A-1 | C (manual cut) or B2 (machine cut) |
+| Door frame welded to the shell | hot-spot stress, method A: read-out at 0.5t and 1.5t from the edge, extrapolated to the edge, eq. (4.3.1) with α = 0.90 (manual weld, stress parallel to the weld, C2) | D |
+| Girth welds with a thickness step | nominal axial stress × SCF from eq. (3.3.5) (one side flush, weld width L = t, misalignment equal to the 0.1 t already inside the curve) | D (welded in flat position), $t_{eff}$ from eq. (2.4.4) |
+
+Thickness effect eq. (2.4.3) with $t_{ref}$ = 25 mm (door wall 39.5 mm: factor 1.096 for curve D, 1.023 for C).
+
+**Results** (wind on the door side, 10 mm edge elements):
+
+| Detail | Stress range per 415 MNm | Allowed range at 10⁷ cycles | Allowed base-moment range at 10⁷ cycles |
+|---|---:|---:|---:|
+| Door, no frame, manual flame-cut edge (C) | 387.8 MPa | 71.4 MPa | **76 MNm** |
+| Door with a frame, weld hot spot (D) | 240.2 MPa | 48.0 MPa | **83 MNm** |
+| Door, no frame, machine flame-cut edge (B2) | 387.8 MPa | 93.6 MPa | 100 MNm |
+| Worst girth weld, 106 m, with 2 mm extra misalignment (SCF 1.386) | 175.1 MPa | 52.6 MPa | 125 MNm |
+| Worst girth weld, 28 m (SCF 1.111) | 143.3 MPa | 48.8 MPa | 141 MNm |
+| Door, no frame, wind turned 90° (C) | 113.9 MPa | 71.4 MPa | 260 MNm |
+| Door with a frame, wind turned 90° (D) | 47.7 MPa | 48.0 MPa | 418 MNm |
+
+![The door decides the fatigue life at the tower base](figures/chart_L22_fatigue_details.png)
+
+- **The door decides, not the girth welds.** With the wind on the door side, the door with a frame can take only 59 %
+  of the moment range of the worst girth weld. At the same load, the fatigue life changes with this ratio to the power
+  m = 3 to 5, so the door lasts about **5 to 14 times shorter**.
+- **A frame lowers the peak stress by 32 %, but it does not make the door much better in fatigue.** The frame needs a
+  weld, and a weld (curve D, plus the thickness effect) is a weaker detail than a cut edge (curve C). Net result:
+  83 MNm with a frame against 76 MNm for a bare door with a manual cut edge (and 100 MNm with a machine-cut edge).
+  The frame is still needed for buckling (Section 10).
+- **Where:** for the bare door the peak is at the corner where the straight side meets the round end; with a frame
+  the peak moves onto the round ends (about 45° from the sides), and the sides carry only about the nominal stress.
+- **Wind direction matters a lot:** with the wind turned by 90° the door is 3.4 × (bare) and 5.0 × (frame) less
+  critical. A real check needs the moment ranges in all directions.
+- **Girth welds:** the seven welds from 28 m to 106 m have almost the same allowed range (141–160 MNm), because the
+  tower wall is sized for a nearly constant bending stress along the height (about 117–133 MPa at 415 MNm). The thickness steps
+  are small (1.5–3.2 mm), so the SCFs are 1.07–1.20; 2 mm more misalignment than the curve contains raises the worst
+  SCF to 1.39 and costs 12 % of the allowed range.
+
+![Stress along the door edge](figures/chart_L22_door_edge.png)
+
+![Stress around the door, bare door vs frame, wind 0° vs 90°, same colour scale](figures/chart_L22_door_compare.png)
+
+The four pictures above use one colour scale (largest principal stress magnitude on the worse shell surface, 415 MNm,
+10 mm edge mesh). Bare door, wind 0°: the vertical sides carry 388 MPa (3.0 × nominal) and the bottom/top apex about
+237 MPa on one surface (local shell bending at the cut-out). With the frame the peak drops to 264 MPa (2.0 ×) and moves
+to the corners where the arcs meet the straight sides. With the wind turned 90° the door sits near the neutral axis and
+carries mainly shear: 114 MPa (bare) and 53 MPa (frame), at the 45° corners. Script: `make_L22_compare.py`.
+
+**Limits:** door, frame, weld width and misalignment are **assumed**; linear shell model without the weld geometry;
+one moment shape (spread wind) and two wind directions; no fatigue design factor and no fatigue load spectrum. The
+2024 edition of DNV-RP-C203 adds a new D curve for monopile girth welds (Mehmanparast & Lotsberg 2025); it is not used
+here (the tower welds use the generic curve).
+
 ## 11. What the results mean
 
 1. **The load shape matters more than the dent.** With the same base moment, moving the load from the top into the
@@ -318,6 +397,8 @@ with the door (339 399 elements), Riks, 2 cores on the server:
    buckling-shape dent differ by −5.3 % to +1.4 %, and the pass/fail answer is the same.
 4. **The numbers are stable.** Mesh and dent direction change the load factor by less than 1 %.
 5. **Frequencies are reasonable.** 0.179 Hz against 0.170 Hz in the report, with a simpler (clamped) foundation.
+6. **In fatigue the door is the weak point at the tower base.** Even with a frame it can take only 59 % of the
+   moment range of the worst girth weld (5–14 times shorter life at the same load), when the wind is on the door side.
 
 ## 12. What went wrong on the way (and how it was fixed)
 
@@ -328,6 +409,7 @@ with the door (339 399 elements), Riks, 2 cores on the server:
 | MNA did not reach a clear peak | 100 increments, still rising by 1e-4 per increment | reported as the value at increment 100, as in the 8-MW paper |
 | First door script could not find the door edges to cut | geometry selection of the cut edges | rewritten (versions kept in `_archive`) |
 | Large spread-wind dent (27.96 mm) looked wrong | the mode is very smooth, so the gauge sees only 0.247 of its peak | checked: the gauge depth is exactly the class A tolerance; the finest mesh gives the same shape |
+| L22: girth-weld stresses on the cones looked wrong (56 MPa instead of about 120 MPa at 41 m) | on the conical sections the default shell axes are not hoop/axial and differ between neighbouring elements, so averaging S11 or S22 at a node mixes directions | use S11 + S22 (does not depend on the axes; hoop stress is about 0 there); then FE and beam theory agree within 2 % |
 
 ## 13. Files and how to run
 
@@ -340,6 +422,7 @@ with the door (339 399 elements), Riks, 2 cores on the server:
 | 5 | `iea15mw_step5_video.py` | re-runs with more frames; LBA spread wind on the finest mesh | `results_step5/` |
 | 6 | `iea15mw_step6_weld.py` | weld dents, 6 GMNIA runs | `results_step6/` (incl. `step6_buckle_location.csv`) |
 | 7 | `iea15mw_step7_door.py` | door with and without a frame: LA (with the mesh study: `IEA_STAGE=LA`, jobs `DOOR_LA_fine4`, `DOORFR_LA_fine`; table `results_step7_LA/door_la_mesh_study.csv`), and GMNIA with class A and class C weld dents | `results_step7_LA/`, `results_step7/`, `results_step7_C/` |
+| 8 | `iea15mw_L22_fatigue.py` (`IEA_STAGE=FAT`), `post_L22_fatigue.py`, `make_L22_charts.py`, `make_L22_compare.py` | fatigue: linear runs with the bending load only, stress tables, DNV-RP-C203 check (plain Python + numpy/scipy) | `results_L22/` (`fatigue_L22.csv`, `girth_welds_L22.csv`, `fatigue_summary_L22.txt`, `door_edge_*.csv`) |
 | charts | `make_iea_charts.py`, `make_load_shape_chart.py`, `make_freq_chart.py`, `make_iea_step3_6_7_charts.py` | charts in `figures/` from the result tables (Python + matplotlib) | `figures/` |
 | pictures | `make_iea_pictures_v4.py`, `make_iea_freq_pictures.py` | stress frames and mode shapes from the `.odb` files (`abaqus python`); the pictures and the video in `figures/` are made from these frames | `figures/` |
 
@@ -365,6 +448,10 @@ and decided how each problem in Section 12 was fixed.
    shell structures.*
 5. J.M. Rotter, J.G. Teng (1989). *Elastic stability of cylindrical shells with weld depressions.*
    Journal of Structural Engineering 115(5), 1244–1263.
+6. DNV GL (2014). *DNVGL-RP-0005 (RP-C203): Fatigue design of offshore steel structures*, June 2014 edition
+   (S-N curves Table 2-1, eq. 2.4.3/2.4.4, 3.3.5, 4.3.1, Tables A-1 and A-3). Newer editions exist (2021, 2024).
+7. A. Mehmanparast, I. Lotsberg (2025). *Advances in fatigue design of circumferential welds in offshore wind turbine
+   monopile support structures.* Open access (University of Strathclyde repository).
 
 All figures in this folder are my own, made from my own results.
 

@@ -1,4 +1,4 @@
-# Case 16 – Stress around a hole in a composite laminate: Abaqus vs Lekhnitskii
+# Case 16 – Carbon/epoxy laminate with a hole: stress concentration vs. Lekhnitskii
 
 **Status (5 Dec 2026): done** (6 plates, real ply stack check, mesh and width check).
 

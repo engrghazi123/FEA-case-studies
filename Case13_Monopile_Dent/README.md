@@ -1,4 +1,4 @@
-# Case 13 – Ship impact on a 10 m monopile: local denting in LS-DYNA against the DNV curve
+# Case 13 – Ship impact on an offshore wind monopile: denting in LS-DYNA vs. DNV-RP-C204
 
 **Status (4 Dec 2026): done.** Step 1 (plain tubes), the length study (S10b, S10c) and step 2 (ship impact on the
 real IEA 15 MW monopile) are done; the strain-rate check is in [Case 13c](../Case13c_Impact_StrainRate/), the mesh check

@@ -1,4 +1,4 @@
-# Case 21 – Ring-stiffened cylinder under outside water pressure: Abaqus against DNVGL-RP-C202
+# Case 21 – Ring-stiffened cylinder under external pressure: collapse strength vs. DNVGL-RP-C202
 
 **Status (14 Dec 2026): complete – S25, S26 and L20 (laptop) results; ready for GitHub and posting.** The first runs (S23, S24) let every node of the
 loaded end move along the axis on its own; the pictures showed that the cylinder then crumpled at that end, so their

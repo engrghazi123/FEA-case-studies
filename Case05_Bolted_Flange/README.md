@@ -1,4 +1,4 @@
-# Case 05 – Bolted L-flange: how much of the tower load reaches the bolt?
+# Case 05 – Bolted L-flange of a wind turbine tower: bolt load transfer and bolt fatigue (EN 1993-1-9)
 
 **Question.** A wind-turbine tower or monopile is joined by a ring flange with many preloaded bolts.
 When the wall pulls on the flange, how much of that pull goes into the bolt?

@@ -1,4 +1,4 @@
-# Case 07: Buckling of a perfect cylinder under axial compression, checked against the textbook
+# Case 07 – Cylinder under axial compression: linear buckling verified against classical theory
 
 **Short version:** before trusting a shell model for a tower or a monopile, I checked it on the oldest test in shell buckling: a perfect cylinder under uniform axial compression. Abaqus gives the classical buckling stress to within **2.5 %** for 8 cylinders (r/t = 50 to 400, two kinds of end support). The mesh study settles at **1.002 × classical**. The same run also shows **why cylinders are so sensitive to small dents**: 11 different buckle shapes buckle within 1.9 % of the same load.
 

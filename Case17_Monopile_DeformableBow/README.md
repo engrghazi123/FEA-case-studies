@@ -1,4 +1,4 @@
-# Case 17 – Ship impact on the IEA 15 MW monopile with a bow that can crumple (LS-DYNA)
+# Case 17 – Ship impact on the IEA 15 MW monopile in LS-DYNA: deformable bow and shared energy (DNV-RP-C204)
 
 **Status (7 Dec 2026): done.** 5 runs on the server (S18), post-processing and charts on the laptop.
 

@@ -1,4 +1,4 @@
-# Case 04: When the reference formula is the less accurate one: K<sub>I</sub> of a cracked 3-point bend specimen
+# Case 04 – Cracked bend specimen: stress intensity factor (J-integral), BS 7910 assessment and fatigue crack growth
 
 **Short version:** my Abaqus model of a cracked bend test specimen gave a stress intensity factor up to **2.7 % lower** than the formula in the ASTM E399 test standard (Srawley 1976). I tested the model three ways, and none of the tests changed the result. Then I compared it with a more exact published solution (Bakker, 1995). The model agrees with that solution to within **0.07 %** for every crack length from a/W = 0.1 to 0.7.
 

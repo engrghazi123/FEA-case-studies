@@ -1,4 +1,4 @@
-# Case 18 – Dropped object on a steel tube (brace or deck leg): LS-DYNA against the DNV denting curve
+# Case 18 – Dropped object on an offshore brace: denting in LS-DYNA vs. DNV-RP-C204
 
 **Status (7 Dec 2026): done.** 14 runs on the server (S19), post-processing and charts on the laptop.
 

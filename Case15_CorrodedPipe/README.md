@@ -1,4 +1,4 @@
-# Case 15 – Burst pressure of a corroded pipe: Abaqus vs DNV-RP-F101
+# Case 15 – Corroded pipeline: burst pressure by elastic-plastic FE vs. DNV-RP-F101
 
 **Status (4 Dec 2026): done** (7 pipes + mesh check).
 

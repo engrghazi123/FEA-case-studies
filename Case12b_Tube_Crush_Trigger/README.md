@@ -1,4 +1,4 @@
-# Case 12b – Tube crushing with a top "trigger": do the folds start in the right place? (LS-DYNA)
+# Case 12b – Tube crushing in LS-DYNA: trigger imperfection and where the folds start
 
 **Status (4 Dec 2026): done.** A follow-up of [Case 12](../Case12_Tube_Crush/) (run S16).
 

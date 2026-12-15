@@ -1,4 +1,4 @@
-# Case 06 – Tubular T-joint: stress concentration factor (SCF) against the Efthymiou equations
+# Case 06 – Offshore tubular T-joint: hot-spot stress concentration factors vs. Efthymiou (DNV-RP-C203)
 
 **Question:** a brace (small tube) is welded onto a chord (main tube) at 90°, as in an offshore jacket or a
 foundation. When the brace is pulled, how much higher is the stress at the weld than the nominal stress in the

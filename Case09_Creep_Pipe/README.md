@@ -1,4 +1,4 @@
-# Case 09: Creep of a thick P91 steam pipe, checked against the textbook
+# Case 09 – P91 steam pipe at 650 °C: creep stress redistribution verified against the textbook solution
 
 **Short version:** a P91 steam pipe at 650 °C under constant pressure. At first the highest hoop stress is at the **inside** of the wall. As the steel creeps, the stress moves to the **outside**: after about 3 000 hours the inner stress has dropped from 39.9 to 23.0 MPa and the outer stress has risen from 23.3 to 35.0 MPa (final steady state 22.9 and 35.5 MPa). The final (steady-state) stresses from Abaqus match the textbook solution within **0.04 %**. There is also one point in the wall, the **skeleton point**, where the stress hardly depends on the creep law at all.
 

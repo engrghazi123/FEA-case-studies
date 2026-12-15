@@ -1,4 +1,4 @@
-# Case 02 – Buckling of an 8-MW wind turbine tower shell: replication of an international benchmark
+# Case 02 – 8 MW wind turbine tower: shell buckling benchmark to EN 1993-1-6 (LBA to GMNIA)
 
 **In one sentence:** I rebuilt the published 8-MW tower shell-buckling benchmark in Abaqus with Python scripts,
 ran all 11 analyses of the reference solution (linear, plastic, nonlinear, nonlinear with dents),

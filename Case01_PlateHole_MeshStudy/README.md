@@ -1,4 +1,4 @@
-# Case 01 – Plate with a central hole: FE vs. textbook stress concentration
+# Case 01 – Plate with a hole: stress concentration and mesh convergence, checked against Peterson
 
 ## Problem
 A flat steel plate with a central circular hole is pulled with a uniform stress.

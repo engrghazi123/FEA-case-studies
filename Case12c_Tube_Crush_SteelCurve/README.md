@@ -1,4 +1,4 @@
-# Case 12c – Tube crushing: does the steel curve after the tensile strength matter? (LS-DYNA)
+# Case 12c – Tube crushing in LS-DYNA: effect of the steel curve after the tensile strength
 
 **Status (7 Dec 2026): done, with 4 of the 6 tubes.** A follow-up of [Case 12](../Case12_Tube_Crush/) and
 [Case 12b](../Case12b_Tube_Crush_Trigger/) (run S17).

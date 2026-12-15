@@ -1,4 +1,4 @@
-# Case 10b – The Case 10 axial tubes again, in LS-DYNA: does a second solver give the same buckling strength?
+# Case 10b – Monopile tubes in axial compression: LS-DYNA vs. Abaqus solver cross-check (EN 1993-1-6)
 
 **Status (7 Dec 2026): done.** 15 runs on the server (S11), post-processing and charts on the laptop.
 

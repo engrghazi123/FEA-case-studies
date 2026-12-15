@@ -1,4 +1,4 @@
-# Case 12 – Axial crushing of square steel tubes in LS-DYNA, checked against 6 tests
+# Case 12 – Crashworthiness: axial crushing of square steel tubes in LS-DYNA, validated against 6 tests
 
 **Status (4 Dec 2026): done**, including the follow-up Case 12b (S16): with a top "trigger" imperfection the folds start
 at the pushed end as in the tests and the peak force is within 4 %, but the mean force stays 6–21 % below the tests.

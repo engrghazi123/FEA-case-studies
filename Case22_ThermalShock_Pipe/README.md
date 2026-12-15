@@ -1,4 +1,4 @@
-# Case 22 – Thermal shock in a thick steel pipe: Abaqus against the exact solution
+# Case 22 – Thick-walled pipe under thermal shock: transient thermal stress verified against the exact solution
 
 **Status (8 Dec 2026): done.** 3 runs (Abaqus/Standard, coupled temperature–displacement), exact solution in Python,
 charts on the laptop.

@@ -1,0 +1,35 @@
+L22 fatigue check (DNV-RP-C203), stresses at base moment 415 MNm, results per MNm of moment range
+Nominal axial stress at the door height (no door, y = 3453 mm): 130.71 MPa = 0.3150 MPa/MNm
+Sign of S12 in the (hoop, axial) frame chosen from the free-edge traction check: -1
+DOOR_FAT_fine         334 edge points | edge stress max   376.6 MPa (SCF 2.88) at pos  28.7 deg, y   4210, z   647, surface 1 | hot spot s_eff max   345.0 MPa at pos  28.7 deg, y   4210, z   647, surface 1
+DOOR_FAT_fine4        668 edge points | edge stress max   387.8 MPa (SCF 2.97) at pos  28.4 deg, y   4200, z   648, surface 1 | hot spot s_eff max   350.8 MPa at pos 150.9 deg, y   4220, z  -646, surface 1
+DOORFR_FAT_fine       334 edge points | edge stress max   262.0 MPa (SCF 2.00) at pos 221.9 deg, y   2508, z  -553, surface 1 | hot spot s_eff max   240.3 MPa at pos 223.0 deg, y   2491, z  -542, surface 1
+DOORFR_FAT_fine4      668 edge points | edge stress max   264.4 MPa (SCF 2.02) at pos  41.9 deg, y   4492, z   553, surface 1 | hot spot s_eff max   240.2 MPa at pos  41.9 deg, y   4492, z   553, surface 1
+DOOR_FAT_fine4_Z      668 edge points | edge stress max   113.9 MPa (SCF 0.87) at pos  32.7 deg, y   4309, z   630, surface 1 | hot spot s_eff max   103.9 MPa at pos 146.1 deg, y   4338, z  -622, surface 1
+DOORFR_FAT_fine4_Z    668 edge points | edge stress max    52.7 MPa (SCF 0.40) at pos  51.0 deg, y   4617, z   452, surface 1 | hot spot s_eff max    47.7 MPa at pos  51.6 deg, y   4624, z   445, surface 1
+
+Girth welds (nominal from NODOOR_FAT, SCF eq. 3.3.5 with misalignment = the 0.1 t inside the curve, L = t, curve D):
+  (nominal = axial membrane stress 150-600 mm into the thinner plate; hand = M(y) / (pi r^2 t) at 375 mm)
+  S01/S02  z   28.0 m  t/T  36.5/ 39.5 mm  nominal  128.0 MPa (hand  129.0,  -0.7 %)  SCF 1.111  t_eff 36.5  -> dM_allow    141 MNm
+  S02/S03  z   41.0 m  t/T  33.8/ 36.5 mm  nominal  117.4 MPa (hand  123.8,  -5.2 %)  SCF 1.106  t_eff 33.8  -> dM_allow    150 MNm
+  S03/S04  z   54.0 m  t/T  32.2/ 33.8 mm  nominal  121.8 MPa (hand  123.7,  -1.5 %)  SCF 1.068  t_eff 32.2  -> dM_allow    157 MNm
+  S04/S05  z   67.0 m  t/T  30.7/ 32.2 mm  nominal  124.3 MPa (hand  125.1,  -0.7 %)  SCF 1.066  t_eff 30.7  -> dM_allow    157 MNm
+  S05/S06  z   80.0 m  t/T  29.1/ 30.7 mm  nominal  126.4 MPa (hand  127.3,  -0.7 %)  SCF 1.075  t_eff 29.1  -> dM_allow    155 MNm
+  S06/S07  z   93.0 m  t/T  27.2/ 29.1 mm  nominal  132.8 MPa (hand  130.1,  +2.1 %)  SCF 1.093  t_eff 27.2  -> dM_allow    148 MNm
+  S07/S08  z  106.0 m  t/T  24.0/ 27.2 mm  nominal  126.3 MPa (hand  123.8,  +2.0 %)  SCF 1.172  t_eff 24.0  -> dM_allow    148 MNm
+  S08/S09  z  119.0 m  t/T  20.8/ 24.0 mm  nominal   97.1 MPa (hand   97.1,  -0.0 %)  SCF 1.195  t_eff 20.8  -> dM_allow    188 MNm
+  S09/S10  z  132.0 m  t/T  20.8/ 24.0 mm  nominal   51.7 MPa (hand   51.5,  +0.5 %)  SCF 1.194  t_eff 20.8  -> dM_allow    354 MNm
+  Sensitivity: 2 mm more misalignment than the 0.1 t inside the curve -> worst weld S07/S08, SCF 1.386, dM_allow 125 MNm
+
+Allowable damage-equivalent BASE-moment range at 1e7 cycles (DFF = 1):
+     76.5 MNm  Bare door, cut edge, manual gas cut                     DOOR_FAT_fine4       wind on the door side  (387.8 MPa at 415 MNm, curve C, allowed 71.4 MPa)
+     78.7 MNm  Bare door, cut edge, manual gas cut                     DOOR_FAT_fine        wind on the door side  (376.6 MPa at 415 MNm, curve C, allowed 71.4 MPa)
+     82.9 MNm  Door frame weld, hot spot (method A, alpha 0.90)        DOORFR_FAT_fine      wind on the door side  (240.3 MPa at 415 MNm, curve D, allowed 48.0 MPa)
+     83.0 MNm  Door frame weld, hot spot (method A, alpha 0.90)        DOORFR_FAT_fine4     wind on the door side  (240.2 MPa at 415 MNm, curve D, allowed 48.0 MPa)
+    100.1 MNm  Bare door, cut edge, machine gas cut                    DOOR_FAT_fine4       wind on the door side  (387.8 MPa at 415 MNm, curve B2, allowed 93.6 MPa)
+    103.1 MNm  Bare door, cut edge, machine gas cut                    DOOR_FAT_fine        wind on the door side  (376.6 MPa at 415 MNm, curve B2, allowed 93.6 MPa)
+    124.7 MNm  Girth weld S07/S08 (z 106 m), +2 mm misalignment, SCF 1.386 NODOOR_FAT           sensitivity  (175.1 MPa at 415 MNm, curve D, allowed 52.6 MPa)
+    141.3 MNm  Girth weld S01/S02 (z 28 m), SCF 1.111                  NODOOR_FAT           worst girth weld, wind any side  (143.3 MPa at 415 MNm, curve D, allowed 48.8 MPa)
+    260.3 MNm  Bare door, cut edge, manual gas cut                     DOOR_FAT_fine4_Z     wind 90 deg  (113.9 MPa at 415 MNm, curve C, allowed 71.4 MPa)
+    341.0 MNm  Bare door, cut edge, machine gas cut                    DOOR_FAT_fine4_Z     wind 90 deg  (113.9 MPa at 415 MNm, curve B2, allowed 93.6 MPa)
+    417.5 MNm  Door frame weld, hot spot (method A, alpha 0.90)        DOORFR_FAT_fine4_Z   wind 90 deg  (47.7 MPa at 415 MNm, curve D, allowed 48.0 MPa)

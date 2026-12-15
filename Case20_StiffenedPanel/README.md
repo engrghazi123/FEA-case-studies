@@ -1,4 +1,4 @@
-# Case 20 – Stiffened panel in compression: Abaqus against the DNV-CG-0128 strength curves
+# Case 20 – Stiffened steel deck panel: ultimate strength in compression vs. DNV-CG-0128
 
 **Status (8 Dec 2026): done.** 9 runs (Abaqus/Standard, Riks), post-processing and charts on the laptop.
 

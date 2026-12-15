@@ -1,4 +1,4 @@
-# Case 08: Membrane + bending + peak: how many elements through a pressure-vessel wall?
+# Case 08 – Pressure vessel wall: stress linearization (ASME VIII-2 / EN 13445-3) and elements through the thickness
 
 **Short version:** pressure-vessel codes (ASME VIII-2, EN 13445-3) do not check the raw FE stress. They split the stress through the wall into a **membrane** part (constant), a **bending** part (a straight line) and a **peak** (the rest), and they check each part against its own limit. I did this split ("stress linearization") on a thick pipe under internal pressure, where the exact answer (Lamé) is known, for 3 wall thicknesses, 2 element types and 1 to 16 elements through the wall (30 Abaqus runs).
 

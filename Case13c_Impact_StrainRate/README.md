@@ -1,4 +1,4 @@
-# Case 13c – Ship impact on the IEA 15 MW monopile: does strain rate change the dent? (LS-DYNA)
+# Case 13c – Ship impact on the IEA 15 MW monopile in LS-DYNA: strain-rate effect (Cowper–Symonds)
 
 **Status (4 Dec 2026): done.** Chart and pictures added 10 Dec 2026. A check of [Case 13](../Case13_Monopile_Dent/) step 2.
 

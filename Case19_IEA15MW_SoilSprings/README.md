@@ -1,4 +1,4 @@
-# Case 19 – IEA 15 MW tower and monopile: how much does the soil change the first natural frequency?
+# Case 19 – IEA 15 MW tower and monopile: soil–structure interaction and natural frequency (p-y springs)
 
 **Status (8 Dec 2026): done.** 7 frequency runs (Abaqus/Standard), a beam check in Python, charts on the laptop.
 

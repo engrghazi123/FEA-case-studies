@@ -1,4 +1,4 @@
-# Case 11 – Before I trust a nozzle model, I test it against measurements: 456 strain gauges
+# Case 11 – Pressure vessel nozzle: shell FE model validated against 456 strain gauges (ORNL test)
 
 **Why this case.** Nozzle-to-shell junctions are where pressure vessels and piping have their highest stresses, and
 the finite-element models used for them today are rarely checked against real measurements. Oak Ridge National

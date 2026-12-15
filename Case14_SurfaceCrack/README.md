@@ -1,4 +1,4 @@
-# Case 14 – Surface crack in a plate: K along the crack front, Abaqus vs Newman–Raju
+# Case 14 – Surface crack in a plate: 3D stress intensity factors vs. Newman–Raju and NASA results
 
 **Status (5 Dec 2026): done** (9 crack shapes, 2 loads, mesh check, and a second check against the original NASA
 3D finite-element results, Section 4.4).

@@ -1,0 +1,12 @@
+detail,job,stress_at_415MNm_MPa,MPa_per_MNm,SN_curve,thickness_factor,allowed_stress_range_1e7_MPa,dM_allow_base_1e7_MNm,note
+"Bare door, cut edge, manual gas cut",DOOR_FAT_fine,376.5890,0.9074,C,1.0231,71.4474,78.7349,wind on the door side
+"Bare door, cut edge, machine gas cut",DOOR_FAT_fine,376.5890,0.9074,B2,1.0000,93.5900,103.1359,wind on the door side
+"Bare door, cut edge, manual gas cut",DOOR_FAT_fine4,387.8347,0.9345,C,1.0231,71.4474,76.4519,wind on the door side
+"Bare door, cut edge, machine gas cut",DOOR_FAT_fine4,387.8347,0.9345,B2,1.0000,93.5900,100.1454,wind on the door side
+"Door frame weld, hot spot (method A, alpha 0.90)",DOORFR_FAT_fine,240.3402,0.5791,D,1.0958,48.0298,82.9339,wind on the door side
+"Door frame weld, hot spot (method A, alpha 0.90)",DOORFR_FAT_fine4,240.1700,0.5787,D,1.0958,48.0298,82.9927,wind on the door side
+"Bare door, cut edge, manual gas cut",DOOR_FAT_fine4_Z,113.9138,0.2745,C,1.0231,71.4474,260.2905,wind 90 deg
+"Bare door, cut edge, machine gas cut",DOOR_FAT_fine4_Z,113.9138,0.2745,B2,1.0000,93.5900,340.9581,wind 90 deg
+"Door frame weld, hot spot (method A, alpha 0.90)",DOORFR_FAT_fine4_Z,47.7458,0.1151,D,1.0958,48.0298,417.4681,wind 90 deg
+"Girth weld S01/S02 (z 28 m), SCF 1.111",NODOOR_FAT,143.3069,0.3453,D,1.0784,48.8054,141.3346,"worst girth weld, wind any side"
+"Girth weld S07/S08 (z 106 m), +2 mm misalignment, SCF 1.386",NODOOR_FAT,175.1075,0.4219,D,1.0000,52.6300,124.7317,sensitivity
