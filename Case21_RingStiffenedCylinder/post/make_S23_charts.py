@@ -43,7 +43,7 @@ a.set_xlabel('size of the starting dimple between the rings (mm)')
 a.set_ylabel('outside water pressure at collapse (MPa)')
 a.grid(color='#e6e6e6'); a.legend(frameon=True, framealpha=0.95, edgecolor='none', fontsize=12, loc='lower left')
 a.annotate('%.3f MPa' % fe['RC_TEE_300_MID20'], (20.0, fe['RC_TEE_300_MID20']), xytext=(-95, 6), textcoords='offset points', fontsize=12, color=BLUE)
-a.set_title('Case 21 - collapse pressure against the size of the starting dimple\n'
+a.set_title('Collapse pressure against the size of the starting dimple\n'
             '(r 4 m, t 20 mm, T 300 rings 1 m apart, bulkhead ends)', loc='left', color=INK)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S23_dimple_size.png'), dpi=150); plt.close(fig)
@@ -67,6 +67,6 @@ a.scatter([x[0] - w / 2, x[1] - w / 2], [fe['RC_FLAT_180x20_OVAL20'], fe['RC_TEE
 a.set_xticks(x); a.set_xticklabels([l for _, l in RINGS])
 a.set_ylim(0, 2.5); a.set_ylabel('outside water pressure at collapse (MPa)')
 a.grid(axis='y', color='#e6e6e6'); a.legend(frameon=False, fontsize=12, loc='upper right')
-a.set_title('Case 21 - four ring designs: Abaqus (bulkhead ends) against DNVGL-RP-C202', loc='left', color=INK)
+a.set_title('Four ring designs: Abaqus (bulkhead ends) against DNVGL-RP-C202', loc='left', color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, 'chart_S23_fe_vs_dnv.png'), dpi=150)
 print('saved')
