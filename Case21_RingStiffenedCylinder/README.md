@@ -1,8 +1,8 @@
 # Case 21 – Ring-stiffened cylinder under external pressure: collapse strength vs. DNVGL-RP-C202
 
-**Status (14 Dec 2026): complete – S25, S26 and L20 (laptop) results; ready for GitHub and posting.** The first runs (S23, S24) let every node of the
+**Status (14 Dec 2026): complete – S25, S26 and L20 (laptop) results.** The first runs (S23, S24) let every node of the
 loaded end move along the axis on its own; the pictures showed that the cylinder then crumpled at that end, so their
-collapse pressures were 20–33 % too low. S25 keeps the loaded end plane (a rigid bulkhead, as in reality). The
+collapse pressures were 17–25 % too low (the plane end gives 21–33 % more). S25 keeps the loaded end plane (a rigid bulkhead, as in reality). The
 numbers below are from S25 and S26 (the 10 mm dimple and the two oval runs, same plane end) and L20 (14 Dec: T 450
 re-run with the plane end, and the 20 mm dimple moved to a middle bay).
 
@@ -70,7 +70,7 @@ Eq. (3.5.14) – (3.5.28). The formulas were read from the guideline pages (8 De
 
 **Size of the dimple (T 300, rings 1 m apart):**
 
-| Dimple | Abaqus collapse (S25) | Abaqus / DNV (0.956 MPa) | S23/S24 (free end, replaced) |
+| Dimple | Abaqus collapse (S25, S26) | Abaqus / DNV (0.956 MPa) | S23/S24 (free end, replaced) |
 |---:|---:|---:|---:|
 | 20 mm | 1.050 MPa | 1.10 | 0.820 MPa |
 | 10 mm | 1.093 MPa | 1.14 | 0.873 MPa |
@@ -81,7 +81,7 @@ Eq. (3.5.14) – (3.5.28). The formulas were read from the guideline pages (8 De
   (0.449 MPa), which assumes exactly this oval shape.
 - TEE_300: 1.726 MPa, reached as a sudden buckle without a clear peak (more than 100 negative eigenvalues) – an upper
   limit, close to the buckling load of the perfect cylinder (1.895 MPa).
-- The free-end values (S24: 1.757 and 1.740 MPa) are replaced; the plane end changes the oval runs by only 1–1.4 %,
+- The free-end values (S24: 1.757 and 1.740 MPa) are replaced; the plane end changes the oval runs by only 0.8–1.4 %,
   because the oval shape is largest in the middle of the cylinder, far from the ends.
 
 ![Collapse pressure against the dimple size](figures/chart_S23_dimple_size.png)
@@ -113,7 +113,7 @@ All five dimple runs (S25, S26) and the flat-bar oval run have a clear peak with
 **What this shows:**
 
 1. **The end condition matters a lot.** Letting each node of the loaded end move on its own made the cylinder
-   20–33 % weaker, with the collapse at the wrong place. A plane end (rigid bulkhead) is the realistic model.
+   17–25 % weaker, with the collapse at the wrong place. A plane end (rigid bulkhead) is the realistic model.
 2. **For the T rings Abaqus and DNV are close.** With a 20 mm dimple Abaqus is 10 % (T 300) and 13 % (T 450) above
    DNV with 1 m rings, and 4 % below with 0.75 m rings. A much heavier ring (T 450 instead of T 300) adds only 3 %
    (1.050 → 1.086 MPa), and DNV agrees (0.956 → 0.960 MPa): the shell between the rings decides, not the ring. The 20 mm dimple is my pick (equal to the DNV out-of-roundness of the whole ring); for a
