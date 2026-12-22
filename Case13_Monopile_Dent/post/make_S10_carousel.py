@@ -84,7 +84,7 @@ def slide1():
     ax.grid(color=GRID)
     ax.set_axisbelow(True)
     top = max(float(r['ratio_11MJ']) for r in rows)
-    fig.text(0.06, 0.125, 'Far from stiff ends (seabed, flange) the dent is\nup to %.2f x deeper than the formula says.' % top,
+    fig.text(0.06, 0.125, 'Far from stiff ends (seabed, flange) the dent is\nup to %.2f x the dent from the formula.' % top,
              fontsize=20, color=INK, weight='bold', va='top', linespacing=1.4)
     save(fig, 'slide1_length.png')
 
@@ -113,7 +113,7 @@ def rings(job, scale):
 
 
 def slide2():
-    fig = slide(2, 'Why? A long tube flattens', 'over its whole length',
+    fig = slide(2, 'Why? A long tube flattens', 'over a long length',
                 'Cross-sections when 11 MJ has been taken in (D/t 160).\nThe deformation is drawn 3 x larger, so you can see it.')
     th = np.linspace(0, 2 * np.pi, 300)
     for i, (job, lab) in enumerate((('DT160_B0p5', 'Fixed ends 2 D from the dent'),
