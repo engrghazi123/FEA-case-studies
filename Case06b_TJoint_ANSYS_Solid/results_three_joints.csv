@@ -1,0 +1,15 @@
+joint,beta,gamma,tau,solver,chord_wall,weld,chord_saddle,chord_crown,brace_saddle,brace_crown
+Efthymiou,0.4,12,0.5,equation,-,-,5.972,2.635,6.186,2.705
+Efthymiou,0.6,12,0.5,equation,-,-,6.107,2.488,6.198,2.525
+Efthymiou,0.8,20,0.7,equation,-,-,11.818,4.080,8.830,2.020
+J1,0.4,12,0.5,Abaqus (Case 06),open,concave t,4.571,2.328,8.413,2.561
+J1,0.4,12,0.5,CalculiX,open,concave t,4.576,2.334,8.423,2.574
+J1,0.4,12,0.5,CalculiX,intact,concave t,5.472,2.700,6.050,1.661
+J2,0.6,12,0.5,Abaqus (Case 06),open,concave t,5.505,1.618,10.124,2.360
+J2,0.6,12,0.5,ANSYS,open,concave t,5.502,1.625,10.051,2.369
+J2,0.6,12,0.5,ANSYS,intact,concave t,5.384,2.640,6.770,1.509
+J2,0.6,12,0.5,ANSYS,intact,flat t,5.003,2.703,6.418,1.755
+J2,0.6,12,0.5,ANSYS (finer mesh),intact,flat t,5.016,2.700,6.443,1.753
+J8,0.8,20,0.7,Abaqus (Case 06),open,concave t,12.681,2.142,18.581,2.914
+J8,0.8,20,0.7,CalculiX,open,concave t,12.292,2.167,17.898,2.960
+J8,0.8,20,0.7,CalculiX,intact,concave t,11.862,3.738,12.559,1.456

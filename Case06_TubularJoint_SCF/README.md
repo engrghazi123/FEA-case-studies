@@ -1,5 +1,16 @@
 # Case 06 – Offshore tubular T-joint: hot-spot stress concentration factors vs. Efthymiou (DNV-RP-C203)
 
+> **Correction, 24 December 2026.** All models in this case (shell and solid) have the chord wall **cut open under the
+> brace**. In a normal tubular joint the chord wall runs through. This was found while rebuilding the joint in ANSYS
+> ([Case 06b](../Case06b_TJoint_ANSYS_Solid/)). For the solid models under axial load, with the wall intact:
+> - brace saddle: 0.98–1.42 × the equation, instead of 1.36–2.10;
+> - chord crown: 0.92–1.06, instead of 0.53–0.88;
+> - brace crown: 0.60–0.72, instead of 0.93–1.44;
+> - chord saddle: 0.88–1.00, instead of 0.77–1.07.
+>
+> The shell models and the bending load cases have **not** been run again, so their numbers below are for a joint with this
+> opening. The text and numbers below are the original ones; points that the correction changes are marked.
+
 **Question:** a brace (small tube) is welded onto a chord (main tube) at 90°, as in an offshore jacket or a
 foundation. When the brace is pulled, how much higher is the stress at the weld than the nominal stress in the
 brace? This ratio, the **stress concentration factor (SCF)**, is what goes into the fatigue check of the joint
@@ -25,6 +36,7 @@ The brace side comes out much too high in a shell model (2.0–2.7 × the equati
 | Chord | outer diameter D = 1000 mm, wall T = D/(2γ), length L = 8 D (α = 2L/D = 16, so the short-chord factor is 1) |
 | Brace | outer diameter d = βD, wall t = τT, length 3 d above the chord |
 | Elements | S4R shells on the mid-surfaces, weld not modelled; fine mesh at the intersection (min(t, T)/3), coarser away from it |
+| Chord wall under the brace | cut open (**not** as in a normal joint, see the correction at the top) |
 | Supports | both chord ends fully fixed ("chord ends fixed" case of the equations) |
 | Loads | (1) axial pull on the brace end, (2) in-plane bending moment, (3) out-of-plane bending moment – each through a kinematic coupling at the brace end, sized to give a nominal brace stress of 100 MPa (axial: P/A; bending: M/Z, Z = brace section modulus) |
 | Steel | linear elastic, E = 210 GPa, ν = 0.3 |
@@ -104,6 +116,7 @@ For out-of-plane bending, J2 and J8 were run again in the same way: the chord sa
 2. **Chord crown: the FE gives less than the equations** (0.79 on average). The equation for the crown includes a
    term for bending of the whole chord; with both chord ends fixed and a long chord, this bending is small in the
    model, so the equation is on the safe side here.
+   *Corrected 24 Dec 2026: in the solid models the low value came from the opening in the chord wall (Case 06b).*
 3. **In-plane bending, chord crown: very good agreement** – 1.00 on average.
 4. **Out-of-plane bending, chord saddle: the FE gives about 20 % less than the equation** (0.80 on average; mesh
    checked). The equations are curve fits meant for design; for these joints the out-of-plane equation is on the
@@ -112,6 +125,8 @@ For out-of-plane bending, J2 and J8 were run again in the same way: the chord sa
    the toe on the chord's outer surface). In a shell model the brace is joined to the middle of the chord wall and
    there is no weld to spread the load, so the stress at the brace side of the junction is overestimated.
    For the brace side, a solid model with the weld is the right tool (Section 7).
+   *Corrected 24 Dec 2026: the opening in the chord wall also raises the brace saddle stress. How much in the shell models
+   is not checked.*
 
 ## 7. Solid model with the weld (joints J1, J2, J8, axial load)
 
@@ -159,8 +174,11 @@ The values in the table are FE / Efthymiou. The full numbers are in `results_tjo
    - A 1.5 × bigger fillet on J2 lowers the brace saddle from 1.63 to 1.47. So the weld size explains **part** of
      the difference, but not all of it. A weld profile that follows a real weld procedure (for example AWS D1.1)
      would be the next step.
+   - *Corrected 24 Dec 2026: the main cause is the opening in the chord wall, not the weld size. With the wall intact and the
+     same fillet the brace saddle is 0.98, 1.09 and 1.42 for J1, J2 and J8 (Case 06b).*
 3. **The chord side stays close to the equations.** The chord saddle gives 0.77–1.07. The chord crown is below the
    equation, because the stress there is mostly bending of the whole chord. The equation is on the safe side there.
+   *Corrected 24 Dec 2026: the low chord crown came from the opening; with the wall intact it is 0.92–1.06.*
 4. **Limits.**
    - Abaqus flags about 8 % of the tetrahedra as distorted, which is normal next to a curved fillet. The stress
      lines are smooth, but no finer-mesh run was done, because J2 already has 576 000 elements in a quarter model.

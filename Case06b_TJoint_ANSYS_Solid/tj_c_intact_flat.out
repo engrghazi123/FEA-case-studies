@@ -1,0 +1,207 @@
+
+ Ansys Mechanical Enterprise Academic Student      
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2027 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright (c) 2026 Synopsys, Inc. and ANSYS, Inc.           *
+ * All rights reserved.                                        *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2027 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2027 R1 
+ Discovery (full install) 2027 R1
+ Core WB Files 2027 R1   
+ optiSLang UI 2027 R1
+ Dynamic Reporting 2027 R1   
+ Aqwa 2027 R1
+ Autodyn 2027 R1 
+ Material Calibration App 2027 R1
+ Mechanical APDL 2027 R1 
+ Mechanical Products (includes Mechanical APDL) 2027 R1  
+ Motion 2027 R1  
+ Academic Student 2027 R1
+ ACIS Geometry Interface 2027 R1 
+ AutoCAD Geometry Interface 2027 R1  
+ Catia, Version 4 Geometry Interface 2027 R1 
+ Catia, Version 5 Geometry Interface 2027 R1 
+ Catia, Version 6 Geometry Interface 2027 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2027 R1
+ Creo Parametric Geometry Interface 2027 R1  
+ Inventor Geometry Interface 2027 R1 
+ JTOpen Geometry Interface 2027 R1   
+ NX Geometry Interface 2027 R1   
+ Parasolid Geometry Interface  2027 R1   
+ Solid Edge Geometry Interface 2027 R1   
+ SOLIDWORKS Geometry Interface 2027 R1   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = TJ_C_intact_flat                                                                                                                                                                                                                                        
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+  INPUT FILE NAME              = D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid\TJ_C_intact_flat.inp
+  OUTPUT FILE NAME             = D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid\TJ_C_intact_flat.out
+
+ RELEASE= 2027 R1              BUILD= 27.1      UP20261109   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=TJ_C_intact_flat0  07:12:46  DEC 24, 2026  Elapsed Time=       0.078
+
+
+ RUN SETUP PROCEDURE FROM FILE= C:\Program Files\ANSYS Inc\ANSYS Student\v271\Ansys\apdl\start.ans
+
+ /INPUT FILE= C:\Program Files\ANSYS Inc\ANSYS Student\v271\Ansys\apdl\start.ans  LINE=       0
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= TJ_C_intact_flat.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2027 R1            Build: 27.1       Update: UP20261109   Platform: WINDOWS x64 
+Date Run: 12/24/2026   Time: 07:12     Process ID: 476
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+
+Compiler: Intel(R) oneAPI Fortran Compiler Version 20250302  (Build: 20260112)
+          Intel(R) oneAPI C/C++ Compiler Version 20250302
+          Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007
+
+Number of machines requested            :    1
+Total number of cores available         :   16
+Number of physical cores available      :    8
+Number of processes requested           :    4
+Number of threads per process requested :    1
+Total number of cores requested         :    4 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.18.1 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: TJ_C_intact_flat0
+Input File: TJ_C_intact_flat.inp
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0                   Amer-Dell   D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid
+     1                   Amer-Dell   D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid
+     2                   Amer-Dell   D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid
+     3                   Amer-Dell   D:\GitHub\FEA-case-studies\Case06b_TJoint_ANSYS_Solid
+ 
+Latency time from master to core     1 =    1.600 microseconds
+Latency time from master to core     2 =    1.633 microseconds
+Latency time from master to core     3 =    1.922 microseconds
+ 
+Communication speed from master to core     1 =  9748.01 MB/sec
+Communication speed from master to core     2 = 11588.49 MB/sec
+Communication speed from master to core     3 = 10660.13 MB/sec
+
+Total CPU time for main thread                    :        0.9 seconds
+Total CPU time summed for all threads             :        0.4 seconds
+
+Elapsed time spent obtaining a license            :        6.6 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time in element formation & assembly      :        0.0 seconds
+Elapsed time in equation solver                   :        0.0 seconds
+Elapsed time in element result calculations       :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+
+Sum of disk space used on all processes           :        0.1 MB
+
+Sum of memory used on all processes               :       39.0 MB
+Sum of memory allocated on all processes          :     2880.0 MB
+Physical memory available                         :         32 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2027 R1         Build 27.1         UP20261109    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
+ |  Max Database Used(Master)      1 MB     Max Scratch Used(Master)     11 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)     8 MB |
+ |  Sum Database Used(All)         4 MB     Sum Scratch Used(All)        35 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          0.422       Time  =  07:12:57          |
+ |        Elapsed Time (sec) =         17.220       Date  =  12/24/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

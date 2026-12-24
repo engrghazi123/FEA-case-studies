@@ -1,6 +1,6 @@
 # FEA case studies – AI-assisted finite element analysis
 
-Short, fully scripted finite element (FE) case studies in **Abaqus/Standard** (implicit) and **LS-DYNA** (explicit),
+Short, fully scripted finite element (FE) case studies in **Abaqus/Standard** (implicit), **ANSYS** (implicit) and **LS-DYNA** (explicit),
 written with Python. Every case follows the same steps:
 
 1. **Problem** – the part, the load and the design rule or reference solution.
@@ -21,7 +21,7 @@ written with Python. Every case follows the same steps:
 | 03 | [IEA 15 MW wind turbine tower: shell buckling (EN 1993-1-6), door opening and weld fatigue (DNV-RP-C203)](Case03_IEA15MW_Tower/) | GMNIA to EN 1993-1-6 with code dents, load spread, dents at the welds, door opening; natural frequency vs. the NREL report | Passes by 0.07 % without a dent; class A dent −10 %, class C −28 %; spreading the wind load +23 %; bare door −3.2 %; f<sub>1</sub> 0.179 Hz (NREL 0.170 Hz) |
 | 04 | [Cracked bend specimen: stress intensity factor (J-integral), BS 7910 assessment and fatigue crack growth](Case04_Crack_SENB/) | J-integral K<sub>I</sub> vs. the ASTM E399 formula and Bakker (1995); Part 2: BS 7910 failure assessment diagram and fatigue crack growth | Within 0.07 % of Bakker; explains a 2.7 % gap to the ASTM formula; Part 2: 5 mm crack grows to the critical ~30 mm in about 2.65 million cycles (4.5 % shorter with the handbook K) |
 | 05 | [Bolted L-flange of a wind turbine tower: bolt load transfer and bolt fatigue (EN 1993-1-9)](Case05_Bolted_Flange/) | Share of the wall force that reaches the preloaded bolt vs. the Schmidt–Neuper hand method; tapered gap; bolt fatigue | Before the flange opens the bolt sees about 2.8 % of the wall force (hand method 17 %); at the highest load the FE bolt force is 19 % lower |
-| 06 | [Offshore tubular T-joint: hot-spot stress concentration factors vs. Efthymiou (DNV-RP-C203)](Case06_TubularJoint_SCF/) | Hot-spot stress concentration factors of 9 joints × 3 loads vs. the Efthymiou equations (DNV-RP-C203); shell and solid with weld | Chord side FE / equation 1.07 (axial), 1.00 (in-plane), 0.80 (out-of-plane); a solid model with the weld is needed for the brace side |
+| 06 | [Offshore tubular T-joint: hot-spot stress concentration factors vs. Efthymiou (DNV-RP-C203)](Case06_TubularJoint_SCF/) | Hot-spot stress concentration factors of 9 joints × 3 loads vs. the Efthymiou equations (DNV-RP-C203); shell and solid with weld | Chord side FE / equation 1.07 (axial), 1.00 (in-plane), 0.80 (out-of-plane); a solid model with the weld is needed for the brace side. **Corrected in 06b:** the chord wall was cut open under the brace |
 | 07 | [Cylinder under axial compression: linear buckling verified against classical theory](Case07_Cylinder_LBA/) | Linear buckling of 8 cylinders (r/t 50–400) vs. the classical formula; mesh study | Within 2.5 % of the classical stress (mesh study 1.002 ×); 11 buckle shapes within 1.9 % of the same load |
 | 08 | [Pressure vessel wall: stress linearization (ASME VIII-2 / EN 13445-3) and elements through the thickness](Case08_Pipe_Linearization/) | Membrane + bending stress (ASME VIII-2 / EN 13445-3 method) vs. the exact Lamé solution, elements through the wall | 8-node elements: 2–4 through the wall within 0.2 %; 4-node elements: 1 element up to 26 % too low (unsafe), 8–16 needed |
 | 09 | [P91 steam pipe at 650 °C: creep stress redistribution verified against the textbook solution](Case09_Creep_Pipe/) | Creep stress redistribution through the wall vs. the textbook steady-state solution | The peak stress moves from the inside to the outside wall; steady state within 0.04 % of the textbook |
@@ -36,6 +36,12 @@ written with Python. Every case follows the same steps:
 | 22 | [Thick-walled pipe under thermal shock: transient thermal stress verified against the exact solution](Case22_ThermalShock_Pipe/) | Transient temperature and thermal stress (coupled temperature–displacement) vs. the exact Bessel-series solution; mesh and time-step check | Within 0.7 % of the exact stress at all times with small time steps; larger steps gave up to +5 % late in the cooling |
 | 23 | [Subsea pipe under outside water pressure: collapse vs. 11 published tests and DNV-OS-F101](Case23_PipelineCollapse/) | Collapse (Riks, uniform ovality) of 11 tested steel pipes (Xu et al. 2022, D/t 24–82) and an X65-type pipe (D/t 15–45, ovality 0.25–2 %) vs. the DNV-OS-F101 system-collapse equation; model length and end-cap force | Abaqus 0.84–1.02 × test (mean 0.96); 3–4 % above DNV for D/t 25–45, 14 % above at D/t 15; DNV ovality floor 0.5 % adds 13 % margin at 0.25 % ovality |
 | 24 | [Rotating steel disc: centrifugal stresses and Campbell diagram (critical speeds) vs. closed form and Ritz](Case24_RotatingDisc_Campbell/) | Stresses of a spinning disc (free and clamped bore) vs. the closed form; natural frequencies 0–10 500 rpm with stress stiffening vs. a Rayleigh-Ritz solution; critical speeds; 3 meshes; NLGEOM=NO pitfall | Stresses within 0.2 %, frequencies within 0.5 %, critical speeds within 0.6 % (lowest 4720 rpm, n = 2); without NLGEOM the first critical speed comes out 35 % too low |
+
+### ANSYS
+
+| # | Case | What is checked | Result |
+|---|------|-----------------|--------|
+| 06b | [Welded tubular T-joint: hot-spot stress with a solid ANSYS model, and a correction of Case 06](Case06b_TJoint_ANSYS_Solid/) | Hot-spot stress of a solid T-joint with weld (SOLID186) vs. the Efthymiou equations, Abaqus and CalculiX; chord wall under the brace open / intact; weld shape; mesh check | The hole in the Case 06 model was the main cause of the high brace saddle: 1.62 × the equation with the hole (Abaqus 1.63), 1.09 × with the wall intact; brace crown 0.60 × |
 
 ### LS-DYNA
 
@@ -69,7 +75,7 @@ Results (CSV tables, summaries, charts and pictures) are stored in each case fol
 
 ## Notes
 
-- Abaqus and LS-DYNA were used under university licences for educational, non-commercial work.
+- Abaqus and LS-DYNA were used under university licences for educational, non-commercial work. ANSYS was used with the free Ansys Student version for self-learning.
 - All figures and results in this repository are my own. Textbook and paper sources are cited in each case; copyrighted papers are not stored here.
 
 Author: Amer Riaz Ghazi – mechanical engineer, PhD researcher in nonlinear finite element simulation. [LinkedIn](https://www.linkedin.com/in/amer-riaz-ghazi-311440108)

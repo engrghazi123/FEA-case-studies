@@ -1,0 +1,13 @@
+Eft        {'chord_saddle': 6.107, 'chord_crown': 2.488, 'brace_saddle': 6.198, 'brace_crown': 2.525}
+TJ_A_open_fillet {'chord_saddle': 5.501, 'chord_crown': 1.625, 'brace_saddle': 10.051, 'brace_crown': 2.368} {'chord_saddle': 0.901, 'chord_crown': 0.653, 'brace_saddle': 1.622, 'brace_crown': 0.938} max uy 8.67081
+   brace saddle line [1288, 1018, 883, 769, 665, 570, 485, 408, 340, 281, 230, 186, 148]
+   chord saddle line [795, 570, 507, 472, 442, 415, 389, 365, 341, 319, 297, 276, 256]
+TJ_B_intact_fillet {'chord_saddle': 5.384, 'chord_crown': 2.64, 'brace_saddle': 6.77, 'brace_crown': 1.509} {'chord_saddle': 0.882, 'chord_crown': 1.061, 'brace_saddle': 1.092, 'brace_crown': 0.598} max uy 7.59922
+   brace saddle line [716, 622, 592, 552, 503, 454, 407, 365, 327, 294, 264, 237, 214]
+   chord saddle line [688, 551, 491, 449, 415, 384, 355, 327, 301, 275, 250, 227, 204]
+TJ_C_intact_flat {'chord_saddle': 5.002, 'chord_crown': 2.702, 'brace_saddle': 6.418, 'brace_crown': 1.755} {'chord_saddle': 0.819, 'chord_crown': 1.086, 'brace_saddle': 1.036, 'brace_crown': 0.695} max uy 7.52566
+   brace saddle line [848, 644, 576, 520, 470, 422, 378, 338, 302, 270, 242, 218, 196]
+   chord saddle line [713, 532, 460, 414, 379, 349, 321, 295, 270, 246, 223, 201, 179]
+TJ_D_intact_flat_fine {'chord_saddle': 5.016, 'chord_crown': 2.701, 'brace_saddle': 6.443, 'brace_crown': 1.754} {'chord_saddle': 0.821, 'chord_crown': 1.086, 'brace_saddle': 1.04, 'brace_crown': 0.694} max uy 7.52682
+   brace saddle line [918, 686, 618, 573, 535, 499, 464, 431, 399, 370, 342, 317, 293, 272, 252, 234, 217, 202]
+   chord saddle line [768, 576, 501, 456, 424, 398, 375, 354, 334, 315, 297, 280, 263, 246, 230, 215, 200, 185]

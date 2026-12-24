@@ -1,0 +1,5 @@
+run,chord_saddle_ANSYS,chord_saddle_ratio_Efthymiou,chord_crown_ANSYS,chord_crown_ratio_Efthymiou,brace_saddle_ANSYS,brace_saddle_ratio_Efthymiou,brace_crown_ANSYS,brace_crown_ratio_Efthymiou
+TJ_A_open_fillet,5.502,0.901,1.625,0.653,10.051,1.622,2.369,0.938
+TJ_B_intact_fillet,5.384,0.882,2.640,1.061,6.770,1.092,1.509,0.598
+TJ_C_intact_flat,5.003,0.819,2.703,1.086,6.418,1.035,1.755,0.695
+TJ_D_intact_flat_fine,5.016,0.821,2.700,1.085,6.443,1.040,1.753,0.694
