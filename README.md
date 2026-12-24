@@ -41,6 +41,7 @@ written with Python. Every case follows the same steps:
 
 | # | Case | What is checked | Result |
 |---|------|-----------------|--------|
+| 05b | [Bolted L-flange with a solid bolt: bolt force, bolt bending and fatigue](Case05b_BoltedFlange_ANSYS/) | Case 05 again with a solid bolt, contact with friction and preload (SOLID186) vs. Abaqus and CalculiX; flat flange / 2 mm gap; bolt life with and without bending; mesh check | Bolt force within 1.2 % (flat) and 1.9 % (gap) of Abaqus. With the bolt bending included, the calculated bolt life is 3 to 5 times shorter for wall forces of 800 to 1200 kN |
 | 06b | [Welded tubular T-joint: hot-spot stress with a solid ANSYS model, and a correction of Case 06](Case06b_TJoint_ANSYS_Solid/) | Hot-spot stress of a solid T-joint with weld (SOLID186) vs. the Efthymiou equations, Abaqus and CalculiX; chord wall under the brace open / intact; weld shape; mesh check | The hole in the Case 06 model was the main cause of the high brace saddle: 1.62 × the equation with the hole (Abaqus 1.63), 1.09 × with the wall intact; brace crown 0.60 × |
 
 ### LS-DYNA

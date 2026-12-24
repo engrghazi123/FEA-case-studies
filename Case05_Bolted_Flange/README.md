@@ -1,5 +1,9 @@
 # Case 05 – Bolted L-flange of a wind turbine tower: bolt load transfer and bolt fatigue (EN 1993-1-9)
 
+> **Update, 24 Dec 2026.** [Case 05b](../Case05b_BoltedFlange_ANSYS/) repeats this flange in ANSYS with a solid bolt. The bolt force agrees
+> within 2 %. The fatigue lives below use the axial bolt stress only. With the bolt bending included they are about 3 to 5 times shorter
+> for wall forces of 800 to 1200 kN, and the "no damage" wall force is lower.
+
 **Question.** A wind-turbine tower or monopile is joined by a ring flange with many preloaded bolts.
 When the wall pulls on the flange, how much of that pull goes into the bolt?
 This decides the bolt's fatigue life.

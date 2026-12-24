@@ -66,3 +66,20 @@ _to_server/
 
 # CalculiX check inputs are small and part of the report
 !Case09_Creep_Pipe/calculix_check/*.inp
+
+# ANSYS working files (large or temporary) - not stored in this repository
+*.db
+*.rdb
+*.dbb
+*.rst
+*.r001
+*.esav
+*.emat
+*.full
+*.ldhi
+*.mntr
+*.err
+*.out
+*.DSP
+*.cdb
+run_status.txt
