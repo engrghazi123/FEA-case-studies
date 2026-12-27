@@ -71,7 +71,7 @@ a1.legend(loc='upper left', fontsize=9, ncol=2, title='nodal diameters')
 a2.set(xlim=(0, 11000), ylim=(0, 1000), xlabel='speed (rpm)', ylabel='frequency seen from the fixed frame (Hz)',
        title='(b) Fixed frame: forward (solid) and backward (dashed) waves\nbackward wave reaches 0 Hz = stands still = critical speed')
 for a in (a1, a2): a.grid(alpha=0.3)
-fig.suptitle('L24 – steel disc 500 mm, 4 mm thick, clamped at a 100 mm bore: Campbell diagram (Abaqus mesh M vs Rayleigh-Ritz)', fontsize=12)
+fig.suptitle('Steel disc 500 mm, 4 mm thick, clamped at a 100 mm bore: Campbell diagram (Abaqus mesh M vs Rayleigh-Ritz)', fontsize=12)
 fig.tight_layout(rect=(0, 0, 1, 0.95)); fig.savefig(os.path.join(OUT, 'chart_L24_campbell.png'), dpi=150); plt.close(fig)
 
 # ---------- 2. stresses ----------
@@ -89,7 +89,7 @@ for ax, (job, bore, ttl) in zip(axs, [('FREE', 'free', '(a) free bore (classical
         ax.plot(q.r_mm, q.sr_FE, m, color='#1f77b4', ms=s, mfc='none', label='radial, Abaqus mesh %s' % k)
     ax.set(xlabel='radius r (mm)', title=ttl, xlim=(40, 260)); ax.grid(alpha=0.3)
 axs[0].set_ylabel('stress at 6000 rpm (MPa)'); axs[0].legend(fontsize=8, ncol=2)
-fig.suptitle('L24 – stresses in the spinning disc: Abaqus (element centroids, 3 meshes) vs closed form', fontsize=12)
+fig.suptitle('Stresses in the spinning disc: Abaqus (element centroids, 3 meshes) vs closed form', fontsize=12)
 fig.tight_layout(rect=(0, 0, 1, 0.94)); fig.savefig(os.path.join(OUT, 'chart_L24_stress.png'), dpi=150); plt.close(fig)
 
 # ---------- 3. NLGEOM lesson ----------
@@ -105,7 +105,7 @@ ax.bar(ns + wdt, no, wdt, color='#d62728', label='Abaqus, static step NLGEOM=NO'
 for n in ns:
     ax.text(n + wdt, no[n] + 12, '%+.0f%%' % (100 * (no[n] / rz[n] - 1)), ha='center', fontsize=8.5, color='#d62728')
 ax.set(xticks=ns, xlabel='nodal diameters n', ylabel='frequency at 9000 rpm, rotating frame (Hz)',
-       title='L24 – the frequency step sees the spin only with NLGEOM=YES in the static step\n'
-             '(NLGEOM=NO gives the 0 rpm frequencies: critical speed for n = 2 at about 3080 rpm instead of about 4730 rpm)')
+       title='The frequency step sees the spin only with NLGEOM=YES in the static step\n'
+             '(NLGEOM=NO gives the 0 rpm frequencies: critical speed for n = 2\nat about 3080 rpm instead of about 4730 rpm)')
 ax.legend(fontsize=9); ax.grid(axis='y', alpha=0.3)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'chart_L24_nlgeom.png'), dpi=150); plt.close(fig)

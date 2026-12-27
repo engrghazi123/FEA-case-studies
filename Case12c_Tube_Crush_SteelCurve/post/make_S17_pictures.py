@@ -39,10 +39,10 @@ def at_crush(run_dir, job, dx):
 if __name__ == '__main__':
     os.makedirs(FIG, exist_ok=True)
     ms, labs = [], []
-    for i, (run_dir, job, lab) in enumerate([(RUNS_16, 'US1_HD_R2CT', 'US1, flat\n(Case 12b)'),
-                                             (RUNS_17, 'US1_HX_R2CT', 'US1, hardening\n(Case 12c)'),
-                                             (RUNS_16, 'US4_HD_R2CT', 'US4, flat\n(Case 12b)'),
-                                             (RUNS_17, 'US4_HX_R2CT', 'US4, hardening\n(Case 12c)')]):
+    for i, (run_dir, job, lab) in enumerate([(RUNS_16, 'US1_HD_R2CT', 'US1, flat'),
+                                             (RUNS_17, 'US1_HX_R2CT', 'US1, hardening'),
+                                             (RUNS_16, 'US4_HD_R2CT', 'US4, flat'),
+                                             (RUNS_17, 'US4_HX_R2CT', 'US4, hardening')]):
         m, c = at_crush(run_dir, job, 230.0 * i + (60.0 if i >= 2 else 0.0))
         ms.append(m)
         labs.append(lab)

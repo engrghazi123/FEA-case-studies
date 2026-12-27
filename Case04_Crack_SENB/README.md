@@ -69,6 +69,11 @@ $$f_K(\alpha) = \frac{1.0731 - \alpha(1-\alpha)\left(1.1980 - 5.1240\,\alpha + 7
 - **Element type:** reduced integration (CPE8R) gives 598.03, a 0.007 % difference.
 - **Abaqus' own K<sub>I</sub>** agrees with the K from J within 0.04 % on the mesh used (0.05 mm).
 
+![Stress in the cracked beam and around the crack tip](figures/picture_crack_stress_field.png)
+*The stress for a/W = 0.5: tension opens the crack at the bottom, the top of the beam is in compression. Below, an
+8 mm wide window around the crack tip with the mesh. The model is linear elastic, so the stress at the tip itself is not a
+real value; the result used here is K from the J-integral.*
+
 ### 4.2 All crack lengths (tip element 0.05 mm)
 
 | a/W | K from J | ASTM E399 (Srawley) | Bakker 1995 | FE vs ASTM | FE vs Bakker |

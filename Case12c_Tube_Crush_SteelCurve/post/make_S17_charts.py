@@ -31,22 +31,22 @@ for a, s in zip(ax.ravel(), ['US1', 'US2', 'US3', 'US4']):
     r = rows[s]
     d6, F6 = curve(os.path.join(S16, s + '_HD_R2CT'))
     d7, F7 = curve(os.path.join(CASE, 'runs', s + '_HX_R2CT'))
-    a.plot(d6, F6, color=C16, lw=1.2, label='S16: flat after tensile strength')
-    a.plot(d7, F7, color=C17, lw=1.2, label='S17: rising after tensile strength')
+    a.plot(d6, F6, color=C16, lw=1.2, label='flat after tensile strength')
+    a.plot(d7, F7, color=C17, lw=1.2, label='rising after tensile strength')
     a.plot([0, 235], [float(r['S16_Pm_235'])] * 2, color=C16, lw=2.5, ls=(0, (6, 2)))
     a.plot([0, 235], [float(r['S17_Pm_235'])] * 2, color=C17, lw=2.5, ls=(0, (2, 1.5)))
     a.axhline(float(r['test_Pm_kN']), color=RED, lw=2, label='test mean force')
-    a.text(0.98, 0.97, 'mean force to 235 mm (dashed):\nS16 %s kN, S17 %s kN\ntest %s kN' % (r['S16_Pm_235'], r['S17_Pm_235'], r['test_Pm_kN']),
+    a.text(0.98, 0.97, 'mean force to 235 mm (dashed):\nflat %s kN, rising %s kN\ntest %s kN' % (r['S16_Pm_235'], r['S17_Pm_235'], r['test_Pm_kN']),
            transform=a.transAxes, ha='right', va='top', fontsize=11, color=INK,
            bbox=dict(facecolor='white', edgecolor='#cccccc', boxstyle='round,pad=0.4'))
     a.set_xlim(0, 300); a.set_ylim(0, 1.25 * float(r['test_Pu_kN']))
     p16 = float(r['S17_vs_S16_235_pct']) + 0.0
-    a.set_title('%s (%s mm): S17 mean %s %% vs S16, %+.1f %% vs test' % (s, SIZE[s], ('%+.1f' % p16).replace('-0.0', '0.0'),
+    a.set_title('%s (%s mm): rising curve %s %% vs flat, %+.1f %% vs test' % (s, SIZE[s], ('%+.1f' % p16).replace('-0.0', '0.0'),
                 float(r['S17_vs_test_235_pct'])), loc='left', color=INK, fontsize=13)
     a.set_xlabel('plate travel (mm)'); a.set_ylabel('force (kN)'); a.grid(color='#e6e6e6')
 h, l = ax[0, 0].get_legend_handles_labels()
 fig.legend(h, l, loc='lower center', ncol=3, frameon=False, fontsize=12)
-fig.suptitle('Case 12c - does steel hardening after the tensile strength raise the crushing force?  (hardly: 0-1 %)',
+fig.suptitle('Does steel hardening after the tensile strength raise the crushing force?  (hardly: 0-1 %)',
              x=0.01, ha='left', color=INK, fontsize=15)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(os.path.join(CASE, 'figures', 'chart_S17_force_crush.png'), dpi=150)

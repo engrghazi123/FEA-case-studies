@@ -50,7 +50,7 @@ for a, (p, title) in zip(ax.flat, PANELS):
     a.set_xlabel('end shortening / yield shortening'); a.set_ylabel('average stress (MPa)')
     a.grid(color='#e6e6e6'); a.set_title(title, loc='left', color=INK, fontsize=14)
     a.legend(frameon=False, fontsize=11, loc='lower right')
-fig.suptitle('Case 20 - stiffened panels in compression: Abaqus (GMNIA) and the DNV-CG-0128 ultimate stress',
+fig.suptitle('Stiffened panels in compression: Abaqus (GMNIA) and the DNV-CG-0128 ultimate stress',
              x=0.01, ha='left', color=INK)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S22_curves.png'), dpi=150); plt.close(fig)
@@ -70,7 +70,7 @@ for xi, s_, d_ in zip(x, bs, dv):
 a.set_xticks(x); a.set_xticklabels([p.split('_')[0] for p, _ in PANELS])
 a.set_ylim(0, 360); a.set_ylabel('ultimate average stress (MPa)')
 a.grid(axis='y', color='#e6e6e6'); a.legend(frameon=False, fontsize=12, loc='upper left', ncol=3)
-a.set_title('Case 20 - ultimate stress of 4 stiffened panels (S355): Abaqus against DNV\n'
+a.set_title('Ultimate stress of 4 stiffened panels (S355): Abaqus against DNV\n'
             '(numbers at the top: weaker FE case against DNV)', loc='left', color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, 'chart_S22_fe_vs_dnv.png'), dpi=150)
 print('saved')

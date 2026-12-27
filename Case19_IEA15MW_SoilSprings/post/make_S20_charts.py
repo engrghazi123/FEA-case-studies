@@ -36,7 +36,7 @@ a.axhline(0.170, color=C_REP, lw=1.8, ls='--', label='NREL report: 0.170 Hz')
 a.set_xticks(x); a.set_xticklabels([l for _, l in JOBS], fontsize=12)
 a.set_ylim(0.150, 0.186); a.set_xlim(-0.5, len(JOBS) - 0.3); a.set_ylabel('first natural frequency (Hz)')
 a.grid(color='#e6e6e6'); a.legend(frameon=False, fontsize=12, loc='upper right', ncol=3)
-a.set_title('Case 19 - IEA 15 MW tower + monopile: how the foundation model changes the first natural frequency',
+a.set_title('IEA 15 MW tower + monopile: how the foundation model changes the first natural frequency',
             loc='left', color=INK, fontsize=14)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S20_soil_frequency.png'), dpi=150)

@@ -26,6 +26,8 @@ S4R shells (element size 0.172 $\sqrt{Rt}$ along and 0.344 $\sqrt{Rt}$ around, �
 7 % extra mass for outfitting, rotor and nacelle as one mass of 1 017 t with its inertia at the top, transition piece
 100 t. Water depth 30 m. Frequency step, 10 modes.
 
+![The tower and the three foundation models](figures/chart_S20_model_sketch.png)
+
 **Foundations:**
 
 | Run | Foundation |
@@ -70,6 +72,10 @@ the pile moves 0.8–1.3 % of the top movement at the seabed and bends in the so
 seabed; at the sea surface it moves about twice as much as with the seabed springs. This extra flexibility at the
 bottom is what lowers the frequency.
 
+Video, both towers swaying at their own frequency (seabed springs next to the pile with p-y springs, φ 38°):
+[`figures/video_sway_two_soils.mp4`](figures/video_sway_two_soils.mp4) (18 s, 3 × faster than real time; the size of the sway is
+chosen and drawn much larger than in reality).
+
 5. **The shell model and the beam check agree within 0.4–1.7 %.** The shell model is always a little lower,
    probably because the thin shell cross-sections can ovalize a little, which a beam cannot.
 
@@ -107,6 +113,7 @@ bottom is what lowers the frequency.
 | `post/make_S20_charts.py` | draws the frequency chart in `figures/` |
 | `read_mode_shapes.py`, `run_mode_shapes_S20.bat` | read mode 1 along one line of nodes from the `.odb` files → `results_soil/mode1_shape_<job>.csv` (no new analysis) |
 | `post/make_S20_mode_chart.py` | draws the mode shape chart in `figures/` |
+| `post/make_S20_sway.py` | draws the model sketch and the sway video in `figures/` (needs ffmpeg) |
 
 ```
 abaqus python iea15mw_soil_frequency.py
@@ -114,6 +121,7 @@ python beam_soil_check.py
 python post/make_S20_charts.py
 abaqus python read_mode_shapes.py
 python post/make_S20_mode_chart.py
+python post/make_S20_sway.py
 ```
 
 ## 8. What AI did and what I did

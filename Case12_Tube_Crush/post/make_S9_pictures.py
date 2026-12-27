@@ -90,7 +90,7 @@ def stages():
 
 def us3():
     ms = [mesh(load('US3_HD_R2'), -1), mesh(load('US3_HD_R2C'), -1, dx=230.0)]
-    scene('pic_S9_US3_R2_vs_R2C.png', ms, ['US3, rounded corners\n(S9b)', 'US3, rounded + stronger\ncorners (S9c)'],
+    scene('pic_S9_US3_R2_vs_R2C.png', ms, ['US3, rounded corners', 'US3, rounded + stronger\ncorners'],
           (1500, 1100), label_z=215.0)
 
 

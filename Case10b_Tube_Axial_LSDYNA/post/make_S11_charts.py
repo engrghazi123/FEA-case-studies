@@ -24,7 +24,7 @@ fig, a = plt.subplots(figsize=(10, 6.5))
 for k in ('GMNA', 'A', 'C'):
     rr = sorted([r for r in rows if r['kind'] == k], key=lambda r: int(r['D_over_t']))
     x = [int(r['D_over_t']) for r in rr]
-    a.plot(x, [float(r['Abaqus_Nmax_Npl']) for r in rr], color=COL[k], lw=2, label='Abaqus (Case 10), %s' % NAME[k])
+    a.plot(x, [float(r['Abaqus_Nmax_Npl']) for r in rr], color=COL[k], lw=2, label='Abaqus, %s' % NAME[k])
     a.scatter(x, [float(r['LSDYNA_Nmax_Npl']) for r in rr], s=110, facecolor='white', edgecolor=COL[k], lw=2.2,
               zorder=3, label='LS-DYNA, %s' % NAME[k])
     if k != 'GMNA':
@@ -32,7 +32,7 @@ for k in ('GMNA', 'A', 'C'):
 a.set_xlabel('D / t'); a.set_ylabel('peak axial force / squash load'); a.set_xticks([80, 120, 160, 200, 240])
 a.set_ylim(0.6, 1.03); a.grid(color='#e6e6e6')
 a.legend(frameon=False, fontsize=11, loc='lower left', ncol=1)
-a.set_title('Case 10b - axial compression of a 10 m tube: LS-DYNA against Abaqus\n(the two solvers agree within -0.1 % to +1.1 %)',
+a.set_title('Axial compression of a 10 m tube: LS-DYNA against Abaqus\n(the two solvers agree within -0.1 % to +1.1 %)',
             loc='left', color=INK, fontsize=14)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S11_peak_vs_dt.png'), dpi=150); plt.close(fig)
@@ -50,7 +50,7 @@ for a, dt in zip(ax, (80, 160, 240)):
 ax[0].set_ylabel('axial force / squash load')
 h, l = ax[0].get_legend_handles_labels()
 fig.legend(h, l, loc='lower center', ncol=4, frameon=False, fontsize=12)
-fig.suptitle('Case 10b - force against shortening: LS-DYNA (thin line) on top of Abaqus (wide pale line)', x=0.01, ha='left', color=INK)
+fig.suptitle('Force against shortening: LS-DYNA (thin line) on top of Abaqus (wide pale line)', x=0.01, ha='left', color=INK)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig(os.path.join(FIG, 'chart_S11_curves.png'), dpi=150)
 print('saved')

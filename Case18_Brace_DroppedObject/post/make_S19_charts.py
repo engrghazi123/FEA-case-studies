@@ -38,7 +38,7 @@ for r in rows:
 a.set_xlim(0, lim); a.set_ylim(0, lim); a.set_aspect('equal')
 a.set_xlabel('dent from DNV-RP-C204 Eq. 3.6 (mm)'); a.set_ylabel('dent from LS-DYNA (mm)')
 a.grid(color='#e6e6e6'); a.legend(frameon=False, fontsize=12, loc='upper left')
-a.set_title('Case 18 - dropped object on a tube D = 1 m:\nLS-DYNA dent against the DNV dent (same energy)', loc='left', color=INK)
+a.set_title('Dropped object on a tube D = 1 m:\nLS-DYNA dent against the DNV dent (same energy)', loc='left', color=INK)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S19_fe_vs_dnv.png'), dpi=150); plt.close(fig)
 
@@ -58,6 +58,6 @@ for a, dt in zip(ax, (40, 80)):
     a.set_xlim(0, 0.26); a.set_ylim(0)
     a.set_xlabel('dent / D'); a.set_ylabel('force (MN)'); a.grid(color='#e6e6e6'); a.legend(frameon=False, fontsize=12)
     a.set_title('D/t %d (t = %g mm)' % (dt, D / dt), loc='left', color=INK)
-fig.suptitle('Case 18 - force against dent: LS-DYNA (largest energy) and the DNV curve', x=0.01, ha='left', color=INK)
+fig.suptitle('Force against dent: LS-DYNA (largest energy) and the DNV curve', x=0.01, ha='left', color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, 'chart_S19_force_dent.png'), dpi=150)
 print('saved')

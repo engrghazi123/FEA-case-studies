@@ -91,9 +91,11 @@ tubes were made longer.
 
 ![Cross-sections: 4 D against 16 D tube](figures/chart_S10_cross_sections.png)
 
-![Dent of the 16 D tube at 11 MJ, plastic strain](figures/pic_S10_dent_16D_11MJ.png)
+| 4 D tube: dent 747 mm | 16 D tube: dent 1198 mm |
+|---|---|
+| ![Dent of the 4 D tube at 11 MJ, plastic strain](figures/pic_S10_dent_4D_11MJ.png) | ![Dent of the 16 D tube at 11 MJ, plastic strain](figures/pic_S10_dent_16D_11MJ.png) |
 
-Plastic strain at 11 MJ (16 D tube; the 4 D tube looks the same at the dent, `figures/pic_S10_dent_4D_11MJ.png`):
+Plastic strain at 11 MJ (D/t 160). The pattern at the dent is the same in both tubes:
 plastic hinge lines along the two plate edges (up to about 8 %), a yielded ring around the flattened patch, and small
 yielded spots further along the top of the tube where the whole tube flattens.
 - The answer settles at about 12 D for D/t 80 and 16 D for D/t 160 (16 D and 24 D give the same dent). D/t 240 still
@@ -132,6 +134,8 @@ yielded spots further along the top of the tube where the whole tube flattens.
 ![Step 2: the whole monopile at the deepest dent (bow, 11 MJ)](figures/pic_S10_step2_whole_11MJ.png)
 
 ![Step 2: the dent at the waterline, plastic strain](figures/pic_S10_step2_dent_11MJ.png)
+
+Video of the impact (bow, 11 MJ, true scale): [`figures/video_monopile_dent.mp4`](figures/video_monopile_dent.mp4) (15 s).
 
 Pictures at 0.85 s (deepest dent, bow 11 MJ), seabed at the bottom, flange at the top: plastic hinge lines along the
 upper and lower edges of the ship plate (largest plastic strain 0.15), yielded zones at the sides of the dent, and a
@@ -192,7 +196,7 @@ seabed, a rigid flange ring, the impact exactly at a can joint (z = 0) with the 
 | `post/post_S10_step2.py` | step 2: dent, force and energy checks from the `binout` files; writes `results_S10s2/S10_step2_results.csv` |
 | `post/make_S10_charts.py` | draws the four charts (length study, cross-sections, step 2) from the tables, the `binout` files and, for the cross-sections, the `d3plot` files |
 | `post/make_S10_pictures.py` | the plastic-strain pictures straight from the `d3plot` files (Python: lasso-python + pyvista; the quarter models are mirrored to the full tube) |
-| `figures/` | the charts and pictures in this README |
+| `figures/` | the charts, pictures and the video in this README |
 | `post/make_S10_carousel.py`, `linkedin/` | four portrait slides (1080 × 1350) and a PDF for a LinkedIn carousel |
 
 To rebuild the tables and figures from the run folders `runs/<job>/` (run from the case folder, Python 3 with numpy, matplotlib,

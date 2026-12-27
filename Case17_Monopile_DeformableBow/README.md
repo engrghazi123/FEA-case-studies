@@ -84,6 +84,8 @@ value through the thickness; rigid parts see-through blue):
 *Soft bow, 24.75 MJ, at the end of the impact: the bow has crumpled by 2.6 m and taken 69 % of the energy; the
 monopile keeps a dent of 1.08 m.*
 
+Video, rigid bow next to soft bow at 24.75 MJ: [`figures/video_strong_vs_soft_bow.mp4`](figures/video_strong_vs_soft_bow.mp4) (16 s).
+
 ## 4. Checks
 
 | Check | Result |

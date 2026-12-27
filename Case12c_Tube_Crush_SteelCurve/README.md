@@ -71,6 +71,8 @@ reaches its tensile strength.
 *Tubes US1 and US4 after 235 mm of crushing: flat steel curve after the tensile strength (Case 12b) next to the curve
 that keeps hardening (Case 12c). The folds are the same; only the colours (plastic strain, 0 to 0.5) differ a little.*
 
+Video of tube US3 being crushed by 295 mm, with the force: [`figures/video_tube_crushing.mp4`](figures/video_tube_crushing.mp4) (17 s).
+
 ## Checks
 
 | Check | Result |

@@ -17,6 +17,9 @@ it wants to shrink, the hot wall behind it holds it, and the hoop stress at the 
 up to 254 MPa compression further out. After 50 s the cold layer is thicker and the inside hoop stress has dropped
 to 364 MPa.*
 
+Video, temperature and hoop stress in the wall from 0.1 s to 200 s: [`figures/video_thermal_shock.mp4`](figures/video_thermal_shock.mp4)
+(17 s; colours from the exact solution, dots from Abaqus).
+
 ---
 
 ## 1. Why this problem
@@ -119,11 +122,13 @@ Hoop stress at the inside surface:
 | `exact_thermal_shock.py` | the exact solution → `results_shock/exact_fields.csv` (numpy, scipy) |
 | `run_S21_ALL.bat` | runs the jobs on Windows (1 core, about 2.5 minutes for all three) |
 | `post/make_S21_charts.py` | draws the two charts in `figures/` |
+| `post/make_S21_video.py` | makes the video in `figures/` from the exact solution and the Abaqus results (needs ffmpeg) |
 
 ```
 abaqus python thermal_shock_pipe.py
 python exact_thermal_shock.py
 python post/make_S21_charts.py
+python post/make_S21_video.py
 ```
 
 ## 9. What AI did and what I did

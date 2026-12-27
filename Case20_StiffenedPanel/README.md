@@ -61,6 +61,14 @@ the same quantity as in Abaqus.
 
 ![Load against end shortening](figures/chart_S22_curves.png)
 
+**At the peak load** (von Mises stress in MPa, bow towards the stiffeners, deformation × 10, same colour scale 0 to 355):
+
+| P1, 15 mm plate | P2, thinner plate |
+|---|---|
+| ![P1 at the peak load](figures/pic_S22_P1_BS_peak_mises.png) | ![P2 at the peak load](figures/pic_S22_P2_BS_peak_mises.png) |
+
+Most of the plate has reached the yield stress (red), and the plate between the stiffeners has buckled in waves.
+
 **What the collapse looks like** (Abaqus, end of the run, bow towards the stiffeners, deformation × 3, colour =
 plastic strain PEEQ, largest value through the thickness):
 
@@ -70,6 +78,12 @@ and the plate yields around each fold (largest plastic strain 0.116).*
 
 ![P3 after collapse](figures/pic_S22_P3_BS_after_peeq.png)
 *P3 (flat bars): the same kind of buckle; the flat bars bend sideways with less yielding (largest plastic strain 0.045).*
+
+| P2 (thinner plate) after collapse | P4 (longer span) after collapse |
+|---|---|
+| ![P2 after collapse](figures/pic_S22_P2_BS_after_peeq.png) | ![P4 after collapse](figures/pic_S22_P4_BS_after_peeq.png) |
+
+P2 and P4 fail in the same way: one buckle line across all three stiffeners (largest plastic strain 0.159 and 0.097).
 
 **What this shows:**
 

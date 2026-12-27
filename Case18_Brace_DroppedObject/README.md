@@ -93,6 +93,8 @@ quarter model is mirrored to the whole tube; colour = plastic strain; the object
 The box flattens the top of the tube over its whole width; the pipe makes a narrow, deeper dent across the tube. Both
 spread plastic strain in an X shape towards the fixed ends.
 
+Video of both impacts side by side: [`figures/video_dropped_objects.mp4`](figures/video_dropped_objects.mp4) (14 s).
+
 ## 4. Checks
 
 | Check | Result |

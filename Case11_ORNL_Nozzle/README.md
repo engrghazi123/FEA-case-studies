@@ -28,6 +28,8 @@ from the junction the stress is about 3000 psi, as the hand value $p R_m / t$ = 
 has no weld or fillet there, so this peak depends on the mesh. The comparison with the strain gauges, a little away from
 that line, is the result of this case.*
 
+Video, a walk over the junction with the test gauges: [`figures/video_junction_walk.mp4`](figures/video_junction_walk.mp4) (17 s).
+
 ## 1. The test (ORNL-5021, Model 2)
 
 | Item | Value (inches, as in the report) |

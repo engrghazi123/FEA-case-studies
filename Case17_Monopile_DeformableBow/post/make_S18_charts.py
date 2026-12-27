@@ -31,7 +31,7 @@ for xs, e in (((-0.4, 2.4), '11'), ((2.6, 4.4), '25')):
     a.plot(xs, [float(r['DNV_dent_mm'])] * 2, color=RED, lw=2, ls='--')
     a.plot(xs, [float(r['case13_rigid_plate_dent_mm'])] * 2, color=GREY, lw=2, ls=':')
 a.plot([], [], color=RED, lw=2, ls='--', label='DNV-RP-C204 dent')
-a.plot([], [], color=GREY, lw=2, ls=':', label='Case 13: rigid flat plate')
+a.plot([], [], color=GREY, lw=2, ls=':', label='rigid flat plate')
 a.set_xticks(x); a.set_xticklabels([lab(j) for j in order]); a.set_ylabel('largest dent (mm)')
 a.set_ylim(0, 2600); a.legend(frameon=False, fontsize=12, loc='upper left'); a.grid(axis='y', color='#e6e6e6')
 a.set_title('dent in the monopile', loc='left', color=INK)
@@ -46,7 +46,7 @@ for k, j in enumerate(o2):
 a.set_yticks(y); a.set_yticklabels([lab(j).replace('\n', ' ') for j in o2]); a.invert_yaxis()
 a.set_xlabel('energy taken (internal energy, MJ)'); a.set_xlim(0, 30); a.legend(frameon=False, fontsize=12, loc='upper right')
 a.grid(axis='x', color='#e6e6e6'); a.set_title('where the energy goes', loc='left', color=INK)
-fig.suptitle('Case 17 - ship bow against the IEA 15 MW monopile: rigid, strong and soft bow', x=0.01, ha='left', color=INK)
+fig.suptitle('Ship bow against the IEA 15 MW monopile: rigid, strong and soft bow', x=0.01, ha='left', color=INK)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S18_dent_energy.png'), dpi=150); plt.close(fig)
 
@@ -57,6 +57,6 @@ for j in order:
     a.plot(h['dent_mm'][:i], h['contact_force_MN'][:i], color=COL[j.split('_')[1]], lw=2.2,
            ls='-' if '11MJ' in j else (0, (6, 2)), label=lab(j).replace('\n', ' '))
 a.set_xlabel('dent (mm)'); a.set_ylabel('contact force (MN)'); a.grid(color='#e6e6e6'); a.legend(frameon=False, fontsize=12)
-a.set_title('Case 17 - contact force against dent (up to the largest dent)', loc='left', color=INK)
+a.set_title('Contact force against dent (up to the largest dent)', loc='left', color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, 'chart_S18_force_dent.png'), dpi=150)
 print('saved')

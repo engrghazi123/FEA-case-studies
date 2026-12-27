@@ -31,6 +31,9 @@ the same weld, the brace saddle drops to **0.98, 1.09 and 1.42 ×** Efthymiou fo
 
 ![Section and stress](figures/chart_section_and_stress.png)
 
+![Mesh of the quarter model with the flat weld](figures/ansys_mesh_intact_flat_weld.png)
+*The ANSYS mesh near the joint (quarter model, chord wall intact, flat weld).*
+
 ## 2. Results for J2 (hot-spot SCF)
 
 | | Chord saddle | Chord crown | Brace saddle | Brace crown |
@@ -41,6 +44,16 @@ the same weld, the brace saddle drops to **0.98, 1.09 and 1.42 ×** Efthymiou fo
 | B – ANSYS, wall intact | 5.38 | 2.64 | 6.77 | 1.51 |
 | C – ANSYS, wall intact, flat weld | 5.00 | 2.70 | 6.42 | 1.76 |
 | D – as C, finer mesh | 5.02 | 2.70 | 6.44 | 1.75 |
+
+**The stress in ANSYS** (largest principal stress in MPa, brace pulled with 100 MPa, same colour scale 0 to 800; grey =
+above 800):
+
+| Chord wall cut open, concave weld (run A) | Chord wall intact, concave weld (run B) | Chord wall intact, flat weld (run C) |
+|---|---|---|
+| ![Wall open](figures/ansys_wall_open_concave_weld.png) | ![Wall intact, concave weld](figures/ansys_wall_intact_concave_weld.png) | ![Wall intact, flat weld](figures/ansys_wall_intact_flat_weld.png) |
+
+With the wall cut open the overstressed (grey) area at the saddle is much larger. The highest value in each picture (`SMX`) is
+the peak stress in the weld; the table above uses the hot-spot stress, read at the DNV distances from the weld toe.
 
 ## 3. Checks
 

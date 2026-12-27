@@ -48,7 +48,7 @@ ax[1].text(0.055, -29.5, 'seabed', color='#a0522d', fontsize=13, va='bottom')
 ax[0].set_title('Whole height', loc='left', color=INK)
 ax[1].set_title('Close-up: monopile in the water and the soil', loc='left', color=INK)
 ax[1].legend(frameon=False, fontsize=12, loc='lower right')
-fig.suptitle('Case 19 - first mode shape of the IEA 15 MW tower + monopile (Abaqus shell model)', x=0.01, ha='left',
+fig.suptitle('First mode shape of the IEA 15 MW tower + monopile (Abaqus shell model)', x=0.01, ha='left',
              color=INK)
 fig.tight_layout(); os.makedirs(os.path.join(CASE, 'figures'), exist_ok=True)
 fig.savefig(os.path.join(CASE, 'figures', 'chart_S20_mode_shapes.png'), dpi=150)

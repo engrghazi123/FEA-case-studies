@@ -28,6 +28,6 @@ for row, rpm in enumerate((0, 9000)):
     axs[row, 0].text(-330, 0, '%d rpm' % rpm, rotation=90, va='center', ha='center', fontsize=12, fontweight='bold')
 cb = fig.colorbar(tc, ax=axs, orientation='horizontal', fraction=0.04, pad=0.03, aspect=50)
 cb.set_label('out-of-plane displacement U3 / largest |U3| of the mode (same scale for all pictures; black line = node line)')
-fig.suptitle('L24 – mode shapes of the hub-clamped disc (Abaqus, mesh M; grey = clamped hub, frequencies in the rotating disc)', fontsize=12)
+fig.suptitle('Mode shapes of the hub-clamped disc (Abaqus, mesh M; grey = clamped hub, frequencies in the rotating disc)', fontsize=12)
 fig.subplots_adjust(left=0.04, right=0.99, top=0.88, bottom=0.17, wspace=0.05, hspace=0.25)
 fig.savefig(os.path.join(OUT, 'chart_L24_modes.png'), dpi=150)

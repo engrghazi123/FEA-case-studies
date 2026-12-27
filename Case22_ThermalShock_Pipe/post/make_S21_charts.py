@@ -54,7 +54,7 @@ a.set_xscale('log'); a.set_xlim(0.08, 250)
 a.set_xlabel('time after the shock (s)'); a.set_ylabel('Abaqus / exact - 1 (%)')
 a.grid(color='#e6e6e6', which='both'); a.legend(frameon=False, fontsize=12, loc='upper left')
 a.set_title('Difference from the exact value (up to 200 s)', loc='left', color=INK)
-fig.suptitle('Case 22 - thermal shock in a thick pipe (300 °C → 20 °C inside): Abaqus against the exact solution',
+fig.suptitle('Thermal shock in a thick pipe (300 °C → 20 °C inside): Abaqus against the exact solution',
              x=0.01, ha='left', color=INK)
 fig.tight_layout(); os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S21_inside_stress.png'), dpi=150); plt.close(fig)
@@ -75,7 +75,7 @@ for a, ttl in zip(ax, ('Temperature through the wall', 'Hoop stress through the 
 ax[1].axhline(0, color=INK2, lw=1)
 h, l = ax[1].get_legend_handles_labels()
 ax[1].legend(h, l, frameon=False, fontsize=10, ncol=2, loc='upper right')
-fig.suptitle('Case 22 - through the wall: exact solution (lines) and Abaqus, 120 elements, small time steps (circles)',
+fig.suptitle('Through the wall: exact solution (lines) and Abaqus, 120 elements, small time steps (circles)',
              x=0.01, ha='left', color=INK)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, 'chart_S21_through_wall.png'), dpi=150)
 print('saved')

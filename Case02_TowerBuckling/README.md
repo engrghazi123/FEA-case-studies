@@ -125,6 +125,19 @@ The class C run was followed far past the peak: the load drops in steps as the w
 (the arc-length method can trace this "snap-back").
 The load–deflection data of every run is in `post_figures/curve_<run>.csv`.
 
+**What the collapse looks like** (class C, colour = plastic strain):
+
+![Four stages of the collapse, from peak load to a folded wall](figures/tower_collapse_4_stages.png)
+
+At the peak (load factor 0.82) almost nothing can be seen from outside. After the peak a fold forms at the dent and
+grows around the tower while the load drops, down to a load factor of 0.12 in the last picture. The model has no
+self-contact, so the last stage only shows the shape of the folds.
+
+Video: [`figures/tower_collapse_animation.mp4`](figures/tower_collapse_animation.mp4) (8 s).
+
+![The dent shape: first buckling mode of the tower segment](figures/tower_dent_shape.png)
+*The starting dent: the first buckling mode, about 8 m above the base (drawn 300 × larger).*
+
 ### 4.3 Coarse mesh (load case LC1)
 
 The same GMNA and GMNIA runs were repeated on the coarser mesh (67,208 elements instead of 266,513).

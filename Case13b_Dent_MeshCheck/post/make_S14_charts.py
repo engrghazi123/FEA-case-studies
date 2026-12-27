@@ -43,7 +43,7 @@ def dnv(head, w):
 fig, ax = plt.subplots(1, 2, figsize=(15, 6.2))
 w = np.linspace(0, 0.25, 200)
 a = ax[0]
-for (root, job, lab, c) in ((C13, 'DT160_B0p5', 'mesh h (Case 13)', BLUES[0]), (RUNS, 'DT160_B0p5_M2', 'mesh h / 2', BLUES[1]),
+for (root, job, lab, c) in ((C13, 'DT160_B0p5', 'mesh h (normal)', BLUES[0]), (RUNS, 'DT160_B0p5_M2', 'mesh h / 2', BLUES[1]),
                             (RUNS, 'DT160_B0p5_M4', 'mesh h / 4', BLUES[2])):
     x, y, head = curve(root, job)
     a.plot(x, y, color=c, lw=2.2, label=lab)
@@ -62,7 +62,7 @@ a.set_title('tubes 16 D long', loc='left', color=INK)
 a.set_xlim(0, 0.25); a.set_ylim(0, 60)
 for a in ax:
     a.set_xlabel('dent / D'); a.set_ylabel('force (MN)'); a.grid(color='#e6e6e6'); a.legend(frameon=False, fontsize=12)
-fig.suptitle('Case 13b - is the dent mesh-converged?  (D = 10 m, plate B = 0.5 D)', x=0.01, ha='left', color=INK)
+fig.suptitle('Is the dent mesh-converged?  (D = 10 m, plate B = 0.5 D)', x=0.01, ha='left', color=INK)
 fig.tight_layout()
 os.makedirs(FIG, exist_ok=True)
 fig.savefig(os.path.join(FIG, 'chart_S14_force_dent.png'), dpi=150)

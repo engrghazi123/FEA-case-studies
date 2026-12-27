@@ -76,7 +76,7 @@ fig.subplots_adjust(left=0.08, right=0.98, top=0.915, bottom=0.11, hspace=0.24, 
 cax = fig.add_axes([0.15, 0.045, 0.7, 0.018])
 cb = fig.colorbar(cf, cax=cax, orientation='horizontal', ticks=np.arange(0, VMAX + 1, 50))
 cb.set_label('largest principal stress magnitude, worse shell surface (MPa), base moment 415 MNm')
-fig.suptitle('Case 03 tower door: stress around the opening, same scale in all four pictures\n'
+fig.suptitle('Tower door: stress around the opening, same scale in all four pictures\n'
              'linear shell model, 10 mm door-edge mesh; thick black line = assumed 300 x 80 mm frame',
              fontsize=12.5)
 os.makedirs(OUT, exist_ok=True)
